@@ -125,58 +125,78 @@ export function SiteHeader() {
   useEffect(() => {
     if (!isHome) return;
 
+    const heroEl = document.querySelector<HTMLElement>(".hero");
     const projectsEl = document.getElementById("projects");
     const stackEl = document.getElementById("stack");
     const grafiduEl = document.getElementById("grafidu");
     const duoEl = document.querySelector<HTMLElement>(".duo-section");
     const sideEl = document.querySelector<HTMLElement>(".side-shelf");
-    const targets = [projectsEl, stackEl, grafiduEl, duoEl, sideEl].filter(
-      (el): el is HTMLElement => el !== null,
-    );
+    const targets = [
+      heroEl,
+      projectsEl,
+      stackEl,
+      grafiduEl,
+      duoEl,
+      sideEl,
+    ].filter((el): el is HTMLElement => el !== null);
+
+    const latestEntries = new Map<Element, IntersectionObserverEntry>();
 
     function resolveSection() {
       if (Date.now() < clickLockUntilRef.current) return;
 
-      if (window.scrollY < 240) {
+      const heroEntry = heroEl ? latestEntries.get(heroEl) : undefined;
+      if (
+        heroEntry &&
+        heroEntry.isIntersecting &&
+        heroEntry.intersectionRatio >= 0.35
+      ) {
         setHomeSection("home");
         return;
       }
 
-      const anchorLine = Math.min(200, Math.max(110, window.innerHeight * 0.22));
-
-      if (grafiduEl && grafiduEl.getBoundingClientRect().top <= anchorLine) {
-        setHomeSection("projects");
-        return;
-      }
+      const grafiduEntry = grafiduEl ? latestEntries.get(grafiduEl) : undefined;
+      const duoEntry = duoEl ? latestEntries.get(duoEl) : undefined;
+      const sideEntry = sideEl ? latestEntries.get(sideEl) : undefined;
+      const projectsEntry = projectsEl
+        ? latestEntries.get(projectsEl)
+        : undefined;
+      const stackEntry = stackEl ? latestEntries.get(stackEl) : undefined;
 
       if (
-        (duoEl && duoEl.getBoundingClientRect().top <= anchorLine) ||
-        (sideEl && sideEl.getBoundingClientRect().top <= anchorLine)
+        (grafiduEntry?.isIntersecting &&
+          grafiduEntry.boundingClientRect.top <= 240) ||
+        duoEntry?.isIntersecting ||
+        sideEntry?.isIntersecting
       ) {
         setHomeSection("projects");
         return;
       }
 
-      if (stackEl && projectsEl) {
-        const stackTop = stackEl.getBoundingClientRect().top;
-        const projectsTop = projectsEl.getBoundingClientRect().top;
-        if (
-          stackTop <= anchorLine + 24 &&
-          Math.abs(stackTop - 88) <= Math.abs(projectsTop - 88)
-        ) {
-          setHomeSection("stack");
-        } else {
-          setHomeSection("projects");
-        }
-        return;
-      }
-
-      if (stackEl && stackEl.getBoundingClientRect().top <= anchorLine + 24) {
+      if (stackEntry?.isIntersecting && !projectsEntry?.isIntersecting) {
         setHomeSection("stack");
         return;
       }
 
-      setHomeSection("projects");
+      if (stackEntry?.isIntersecting && projectsEntry?.isIntersecting) {
+        const stackDist = Math.abs(stackEntry.boundingClientRect.top - 88);
+        const projectsDist = Math.abs(
+          projectsEntry.boundingClientRect.top - 88,
+        );
+        setHomeSection(stackDist <= projectsDist ? "stack" : "projects");
+        return;
+      }
+
+      if (projectsEntry?.isIntersecting) {
+        setHomeSection("projects");
+        return;
+      }
+
+      if (!heroEntry || heroEntry.boundingClientRect.top >= 0) {
+        setHomeSection("home");
+      } else {
+        setHomeSection("projects");
+      }
     }
 
     function syncFromHash() {
@@ -194,21 +214,20 @@ export function SiteHeader() {
 
     const initFrame = window.requestAnimationFrame(syncFromHash);
 
-    let scrollRaf = 0;
-    function scheduleResolve() {
-      if (scrollRaf) return;
-      scrollRaf = window.requestAnimationFrame(() => {
-        scrollRaf = 0;
-        resolveSection();
-      });
-    }
-
     const observer =
       targets.length > 0
-        ? new IntersectionObserver(scheduleResolve, {
-            rootMargin: "-12% 0px -55% 0px",
-            threshold: [0, 0.25],
-          })
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                latestEntries.set(entry.target, entry);
+              }
+              resolveSection();
+            },
+            {
+              rootMargin: "-10% 0px -30% 0px",
+              threshold: [0, 0.2, 0.35, 0.65],
+            },
+          )
         : null;
 
     for (const el of targets) {
@@ -216,16 +235,11 @@ export function SiteHeader() {
     }
 
     window.addEventListener("hashchange", syncFromHash);
-    window.addEventListener("scroll", scheduleResolve, { passive: true });
-    window.addEventListener("resize", scheduleResolve, { passive: true });
 
     return () => {
       window.cancelAnimationFrame(initFrame);
-      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       observer?.disconnect();
       window.removeEventListener("hashchange", syncFromHash);
-      window.removeEventListener("scroll", scheduleResolve);
-      window.removeEventListener("resize", scheduleResolve);
     };
   }, [isHome]);
 
@@ -269,6 +283,7 @@ export function SiteHeader() {
         <div className="site-header__bar">
           <Link
             href="/"
+            prefetch={false}
             className="brand-mark"
             onClick={() => handleNavClick("home")}
           >
@@ -291,6 +306,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={false}
                   className={`site-nav__link${active ? " site-nav__link--active" : ""}`}
                   aria-current={ariaCurrent}
                   onClick={() => handleNavClick(item.match)}
@@ -331,6 +347,7 @@ export function SiteHeader() {
               isResume ? (
                 <Link
                   href="/"
+                  prefetch={false}
                   className="btn btn--secondary btn--sm"
                   onClick={() => setMenuOpen(false)}
                 >
@@ -340,6 +357,7 @@ export function SiteHeader() {
               ) : isProject ? (
                 <Link
                   href="/#projects"
+                  prefetch={false}
                   className="btn btn--secondary btn--sm"
                   onClick={() => setMenuOpen(false)}
                 >
@@ -349,6 +367,7 @@ export function SiteHeader() {
               ) : (
                 <Link
                   href="/resume/"
+                  prefetch={false}
                   className="btn btn--secondary btn--sm"
                   onClick={() => setMenuOpen(false)}
                 >
@@ -380,6 +399,7 @@ export function SiteHeader() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      prefetch={false}
                       className={`mobile-drawer__link${active ? " mobile-drawer__link--active" : ""}`}
                       aria-current={ariaCurrent}
                       onClick={() => handleNavClick(item.match)}

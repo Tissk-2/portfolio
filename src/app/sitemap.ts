@@ -3,7 +3,8 @@ import { featuredProjects } from "@/data/projects";
 
 export const dynamic = "force-static";
 
-const BASE_URL = "https://tissk-2.github.io";
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-phainon1.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectEntries: MetadataRoute.Sitemap = featuredProjects.map(

@@ -114,6 +114,7 @@ export default function ResumePage() {
                   <div className="resume-row__head">
                     <Link
                       href={`/projects/${project.slug}/`}
+                      prefetch={false}
                       className="resume-row__title"
                     >
                       {project.title}

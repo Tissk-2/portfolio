@@ -1,5 +1,6 @@
 export interface ProjectMedia {
   src: string;
+  srcSet?: string;
   width: number;
   height: number;
   alt: string;
@@ -110,34 +111,38 @@ export const featuredProjects: FeaturedProject[] = [
       "Bilingual Laravel and Vue 3 booking engine with MySQL REPEATABLE-READ isolation, 2s transactional outbox, and two-way Telegram webhooks.",
     repoUrl: "https://github.com/Tissk-2/Shin-Joy-Spa-Website",
     cover: {
-      src: "/images/shin-joy-storefront.png",
-      width: 1440,
-      height: 900,
+      src: "/images/shin-joy-storefront.webp",
+      srcSet:
+        "/images/shin-joy-storefront-720.webp 720w, /images/shin-joy-storefront.webp 1280w",
+      width: 1280,
+      height: 800,
       alt: "Shin Joy Spa live storefront with Indonesian and English switcher and reservation buttons",
       caption:
         "Bilingual Indonesian and English storefront with direct treatment catalog and online booking.",
     },
     gallery: [
       {
-        src: "/images/shin-joy-storefront.png",
-        width: 1440,
-        height: 900,
+        src: "/images/shin-joy-storefront.webp",
+        srcSet:
+          "/images/shin-joy-storefront-720.webp 720w, /images/shin-joy-storefront.webp 1280w",
+        width: 1280,
+        height: 800,
         alt: "Shin Joy Spa live storefront with Indonesian and English switcher and reservation buttons",
         caption:
           "Bilingual Indonesian and English storefront with direct treatment catalog and online booking.",
       },
       {
-        src: "/images/shin-joy-booking.png",
-        width: 1280,
-        height: 1358,
+        src: "/images/shin-joy-booking.webp",
+        width: 960,
+        height: 1019,
         alt: "Shin Joy Spa admin booking creation screen showing package selection, therapist count, and approval toggle",
         caption:
           "Automated Playwright E2E fixture capture of front-desk reservation intake supporting walk-in, phone, and WhatsApp bookings alongside online requests.",
       },
       {
-        src: "/images/shin-joy-schedule.png",
-        width: 1440,
-        height: 1521,
+        src: "/images/shin-joy-schedule.webp",
+        width: 1024,
+        height: 1082,
         alt: "Shin Joy Spa daily room schedule showing Anggrek and Melati room reservations, cleaning windows, and maintenance blocks",
         caption:
           "Automated Playwright E2E fixture capture (using the 01/12/2099 test fixture date) of the daily room schedule tracking Anggrek and Melati suite assignments, cleaning buffers, and maintenance windows.",
@@ -246,34 +251,38 @@ export const featuredProjects: FeaturedProject[] = [
       "Role-split XI RPL student and teacher LMS built with Next.js App Router, shared postgres.js pool, hashed sessions, and AI study guidance.",
     repoUrl: "https://github.com/Tissk-2/Grafidu",
     cover: {
-      src: "/images/grafidu-landing.png",
-      width: 2160,
-      height: 1150,
+      src: "/images/grafidu-landing.webp",
+      srcSet:
+        "/images/grafidu-landing-720.webp 720w, /images/grafidu-landing.webp 1280w",
+      width: 1280,
+      height: 681,
       alt: "Grafidu landing hero pairing the headline Know where you are, Know what to do next with grade tracking previews",
       caption:
         "Grafidu public overview introducing subject grade visibility, teacher materials, and AI study planning.",
     },
     gallery: [
       {
-        src: "/images/grafidu-landing.png",
-        width: 2160,
-        height: 1150,
+        src: "/images/grafidu-landing.webp",
+        srcSet:
+          "/images/grafidu-landing-720.webp 720w, /images/grafidu-landing.webp 1280w",
+        width: 1280,
+        height: 681,
         alt: "Grafidu landing hero pairing the headline Know where you are, Know what to do next with grade tracking previews",
         caption:
           "Grafidu public overview introducing subject grade visibility, teacher materials, and AI study planning.",
       },
       {
-        src: "/images/grafidu-teacher.png",
-        width: 2160,
-        height: 1350,
+        src: "/images/grafidu-teacher.webp",
+        width: 1280,
+        height: 800,
         alt: "Grafidu teacher workspace showing XI RPL classes, student grade averages, and AI quiz prompts",
         caption:
           "Teacher workspace surfacing class averages, ungraded submissions, and subject-grounded quiz generation.",
       },
       {
-        src: "/images/grafidu-student.png",
-        width: 2160,
-        height: 1350,
+        src: "/images/grafidu-student.webp",
+        width: 1280,
+        height: 800,
         alt: "Grafidu student dashboard with calendar, subject grades, and AI recommendation panel",
         caption:
           "Student dashboard linking subject averages, teacher classes, calendar tasks, and AI study prompts.",
@@ -384,17 +393,21 @@ const [session] = await sql\`
     secondaryRepoLabel: "Animated experiment repo",
     liveUrl: "https://sinom-ara-experiment-website.vercel.app",
     cover: {
-      src: "/images/ara-sinom-home.png",
-      width: 2880,
-      height: 1800,
+      src: "/images/ara-sinom-home.webp",
+      srcSet:
+        "/images/ara-sinom-home-720.webp 720w, /images/ara-sinom-home.webp 1280w",
+      width: 1280,
+      height: 800,
       alt: "Sinom ARA live website hero showing chilled herbal drink photography",
       caption: "Full-bleed drink photography opening the scroll-driven experiment build live on Vercel.",
     },
     gallery: [
       {
-        src: "/images/ara-sinom-home.png",
-        width: 2880,
-        height: 1800,
+        src: "/images/ara-sinom-home.webp",
+        srcSet:
+          "/images/ara-sinom-home-720.webp 720w, /images/ara-sinom-home.webp 1280w",
+        width: 1280,
+        height: 800,
         alt: "Sinom ARA live website hero showing chilled herbal drink photography",
         caption: "Full-bleed drink photography opening the scroll-driven experiment build live on Vercel.",
       },
@@ -488,26 +501,28 @@ pnpm lint
     secondaryRepoLabel: "PHP backend repo",
     liveUrl: "https://tissk-2.github.io/ALNU-/Landing-Page2.html",
     cover: {
-      src: "/images/alnu-live.png",
-      width: 2880,
-      height: 1800,
+      src: "/images/alnu-live.webp",
+      srcSet: "/images/alnu-live-720.webp 720w, /images/alnu-live.webp 1280w",
+      width: 1280,
+      height: 800,
       alt: "ALNU Alam Nusantara homepage showing Komodo dragons and species search bar",
       caption:
         "ALNU public landing page hosted on GitHub Pages featuring Nusantara wildlife and direct species search.",
     },
     gallery: [
       {
-        src: "/images/alnu-live.png",
-        width: 2880,
-        height: 1800,
+        src: "/images/alnu-live.webp",
+        srcSet: "/images/alnu-live-720.webp 720w, /images/alnu-live.webp 1280w",
+        width: 1280,
+        height: 800,
         alt: "ALNU Alam Nusantara homepage showing Komodo dragons and species search bar",
         caption:
           "ALNU public landing page hosted on GitHub Pages featuring Nusantara wildlife and direct species search.",
       },
       {
-        src: "/images/alnu-detail.jpg",
-        width: 500,
-        height: 500,
+        src: "/images/alnu-detail.webp",
+        width: 360,
+        height: 360,
         alt: "Alam Nusantara bird and tropical leaf emblem",
         caption: "Alam Nusantara bird and tropical leaf emblem designed for the Indonesian flora and fauna archive.",
         compact: true,
@@ -601,9 +616,9 @@ export const secondaryProjects: SecondaryProject[] = [
       "Mobile app for Indonesian folklore stories including Timun Mas, Malin Kundang, Jaka Tarub, and Si Pitung with narrated audio playback, collections, and achievements.",
     repoUrl: "https://github.com/Tissk-2/SuaRasa",
     thumb: {
-      src: "/images/suarasa-cover.png",
-      width: 756,
-      height: 342,
+      src: "/images/suarasa-cover.webp",
+      width: 384,
+      height: 174,
       alt: "SuaRasa folklore story illustration for Timun Mas",
     },
   },
@@ -618,9 +633,9 @@ export const secondaryProjects: SecondaryProject[] = [
     repoUrl: "https://github.com/Tissk-2/GlitchCalc",
     liveUrl: "https://glitch-calc.vercel.app",
     thumb: {
-      src: "/images/glitchcalc-thumb.png",
-      width: 640,
-      height: 400,
+      src: "/images/glitchcalc-thumb.webp",
+      width: 384,
+      height: 240,
       alt: "GlitchCalc arithmetic puzzle display and operation keypad",
     },
   },
@@ -635,9 +650,9 @@ export const secondaryProjects: SecondaryProject[] = [
     repoUrl: "https://github.com/Tissk-2/24-Possibilities",
     liveUrl: "https://24-possibilities.vercel.app",
     thumb: {
-      src: "/images/24-possibilities-thumb.png",
-      width: 640,
-      height: 400,
+      src: "/images/24-possibilities-thumb.webp",
+      width: 384,
+      height: 240,
       alt: "24 Possibilities math card browser game title and play screen",
     },
   },

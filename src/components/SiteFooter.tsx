@@ -14,8 +14,12 @@ export function SiteFooter() {
 
         <div className="site-footer__groups site-footer__links">
           <nav className="site-footer__nav" aria-label="Footer navigation">
-            <Link href="/">Home</Link>
-            <Link href="/resume/">Resume</Link>
+            <Link href="/" prefetch={false}>
+              Home
+            </Link>
+            <Link href="/resume/" prefetch={false}>
+              Resume
+            </Link>
           </nav>
 
           <div className="site-footer__contact" aria-label="Contact links">

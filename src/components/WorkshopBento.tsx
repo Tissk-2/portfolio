@@ -181,6 +181,7 @@ export function WorkshopBento() {
                     <Link
                       key={project.slug}
                       href={`/projects/${project.slug}/`}
+                      prefetch={false}
                       className="inline-link"
                     >
                       Inspect {project.title}
@@ -215,16 +216,20 @@ export function WorkshopBento() {
 
               <Link
                 href={`/projects/${shinJoy.slug}/`}
+                prefetch={false}
                 className="bento-flagship__media"
                 aria-label="Open Shin Joy Spa engineering case study"
               >
                 <img
-                  src="/images/shin-joy-booking-live.png"
-                  width={1280}
-                  height={736}
+                  src="/images/shin-joy-booking-live.webp"
+                  srcSet="/images/shin-joy-booking-live-640.webp 640w, /images/shin-joy-booking-live.webp 1120w"
+                  sizes="(max-width: 1080px) 90vw, 590px"
+                  width={1120}
+                  height={644}
                   alt="Shin Joy Spa live reservation form and December 2026 slot checker"
                   className="bento-flagship__img"
                   loading="lazy"
+                  decoding="async"
                 />
               </Link>
 
@@ -235,6 +240,7 @@ export function WorkshopBento() {
                 </p>
                 <Link
                   href={`/projects/${shinJoy.slug}/`}
+                  prefetch={false}
                   className="btn btn--on-blue"
                 >
                   Read case study

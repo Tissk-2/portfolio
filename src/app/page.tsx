@@ -25,6 +25,7 @@ export default function HomePage() {
           <div className="hero__actions">
             <Link
               href={`/projects/${shinJoy.slug}/`}
+              prefetch={false}
               className="btn btn--primary"
             >
               Inspect flagship booking engine
@@ -52,14 +53,18 @@ export default function HomePage() {
         <div className="collage-stage__grid">
           <Link
             href={`/projects/${grafidu.slug}/`}
+            prefetch={false}
             className="collage-card collage-card--left"
             aria-label="Inspect Grafidu vocational LMS case study"
           >
             <img
               src={grafidu.cover.src}
+              srcSet={grafidu.cover.srcSet}
+              sizes="(max-width: 679px) 1px, (max-width: 1080px) 30vw, 310px"
               width={grafidu.cover.width}
               height={grafidu.cover.height}
               alt={grafidu.cover.alt}
+              decoding="async"
               className="collage-card__img"
             />
             <span className="collage-card__tag">Grafidu LMS</span>
@@ -67,11 +72,14 @@ export default function HomePage() {
 
           <Link
             href={`/projects/${shinJoy.slug}/`}
+            prefetch={false}
             className="collage-card collage-card--center"
             aria-label="Inspect Shin Joy Spa booking engine case study"
           >
             <img
               src={shinJoy.cover.src}
+              srcSet={shinJoy.cover.srcSet}
+              sizes="(max-width: 679px) 92vw, (max-width: 1080px) 42vw, 420px"
               width={shinJoy.cover.width}
               height={shinJoy.cover.height}
               alt={shinJoy.cover.alt}
@@ -83,14 +91,18 @@ export default function HomePage() {
 
           <Link
             href={`/projects/${sinomAra.slug}/`}
+            prefetch={false}
             className="collage-card collage-card--right"
             aria-label="Inspect Sinom ARA storefront case study"
           >
             <img
               src={sinomAra.cover.src}
+              srcSet={sinomAra.cover.srcSet}
+              sizes="(max-width: 679px) 1px, (max-width: 1080px) 30vw, 310px"
               width={sinomAra.cover.width}
               height={sinomAra.cover.height}
               alt={sinomAra.cover.alt}
+              decoding="async"
               className="collage-card__img"
             />
             <span className="collage-card__tag">Sinom ARA</span>
@@ -118,16 +130,20 @@ export default function HomePage() {
         <div className="band-inner grafidu-split">
           <Link
             href={`/projects/${grafidu.slug}/`}
+            prefetch={false}
             className="lifted-plate"
             aria-label="Open Grafidu vocational LMS case study"
           >
             <img
               src={grafidu.cover.src}
+              srcSet={grafidu.cover.srcSet}
+              sizes="(max-width: 1080px) 92vw, 620px"
               width={grafidu.cover.width}
               height={grafidu.cover.height}
               alt={grafidu.cover.alt}
               className="lifted-plate__img"
               loading="lazy"
+              decoding="async"
             />
           </Link>
 
@@ -148,6 +164,7 @@ export default function HomePage() {
             <div className="grafidu-copy__actions">
               <Link
                 href={`/projects/${grafidu.slug}/`}
+                prefetch={false}
                 className="btn btn--primary"
               >
                 Open Grafidu case study
@@ -175,16 +192,20 @@ export default function HomePage() {
           <article className="duo-item">
             <Link
               href={`/projects/${sinomAra.slug}/`}
+              prefetch={false}
               className="duo-item__media"
               aria-label="Read Sinom ARA case study"
             >
               <img
                 src={sinomAra.cover.src}
+                srcSet={sinomAra.cover.srcSet}
+                sizes="(max-width: 900px) 92vw, 540px"
                 width={sinomAra.cover.width}
                 height={sinomAra.cover.height}
                 alt={sinomAra.cover.alt}
                 className="duo-item__img"
                 loading="lazy"
+                decoding="async"
               />
             </Link>
 
@@ -203,7 +224,11 @@ export default function HomePage() {
             </p>
 
             <div className="duo-item__links">
-              <Link href={`/projects/${sinomAra.slug}/`} className="inline-link">
+              <Link
+                href={`/projects/${sinomAra.slug}/`}
+                prefetch={false}
+                className="inline-link"
+              >
                 Read Sinom ARA case study
               </Link>
               {sinomAra.liveUrl ? (
@@ -223,16 +248,20 @@ export default function HomePage() {
           <article className="duo-item">
             <Link
               href={`/projects/${alnu.slug}/`}
+              prefetch={false}
               className="duo-item__media"
               aria-label="Read ALNU case study"
             >
               <img
                 src={alnu.cover.src}
+                srcSet={alnu.cover.srcSet}
+                sizes="(max-width: 900px) 92vw, 540px"
                 width={alnu.cover.width}
                 height={alnu.cover.height}
                 alt={alnu.cover.alt}
                 className="duo-item__img"
                 loading="lazy"
+                decoding="async"
               />
             </Link>
 
@@ -250,7 +279,11 @@ export default function HomePage() {
             </p>
 
             <div className="duo-item__links">
-              <Link href={`/projects/${alnu.slug}/`} className="inline-link">
+              <Link
+                href={`/projects/${alnu.slug}/`}
+                prefetch={false}
+                className="inline-link"
+              >
                 Read ALNU case study
               </Link>
               {alnu.liveUrl ? (
@@ -299,6 +332,7 @@ export default function HomePage() {
                     alt={item.thumb.alt}
                     className="side-row__img"
                     loading="lazy"
+                    decoding="async"
                   />
                 </a>
 

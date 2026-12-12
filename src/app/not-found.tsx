@@ -20,10 +20,10 @@ export default function NotFound() {
             open the printable resume, or jump straight to a shipped case study.
           </p>
           <div className="notfound__actions">
-            <Link href="/" className="btn btn--primary">
+            <Link href="/" prefetch={false} className="btn btn--primary">
               Return home
             </Link>
-            <Link href="/resume/" className="btn btn--secondary">
+            <Link href="/resume/" prefetch={false} className="btn btn--secondary">
               Open printable resume
             </Link>
           </div>
@@ -35,6 +35,7 @@ export default function NotFound() {
               <Link
                 key={project.slug}
                 href={`/projects/${project.slug}/`}
+                prefetch={false}
                 className="inline-link"
               >
                 {project.title}

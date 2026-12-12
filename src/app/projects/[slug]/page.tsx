@@ -61,7 +61,7 @@ export default async function ProjectCaseStudyPage({
       {/* Split Case Study Header + 2x2 Spec Ledger */}
       <header className="case-hero">
         <div className="band-inner">
-          <Link href="/#projects" className="case-back">
+          <Link href="/#projects" prefetch={false} className="case-back">
             <ArrowLeftIcon width={15} height={15} />
             <span>Back to projects</span>
           </Link>
@@ -136,6 +136,8 @@ export default async function ProjectCaseStudyPage({
             <div className="case-stage__frame">
               <img
                 src={heroShot.src}
+                srcSet={heroShot.srcSet}
+                sizes="(max-width: 1080px) 92vw, 1080px"
                 width={heroShot.width}
                 height={heroShot.height}
                 alt={heroShot.alt}
@@ -183,6 +185,7 @@ export default async function ProjectCaseStudyPage({
                           height={shot.height}
                           alt={shot.alt}
                           loading="lazy"
+                          decoding="async"
                         />
                         <figcaption>{shot.caption}</figcaption>
                       </figure>
@@ -197,10 +200,13 @@ export default async function ProjectCaseStudyPage({
                         >
                           <img
                             src={shot.src}
+                            srcSet={shot.srcSet}
+                            sizes="(max-width: 1080px) 92vw, 720px"
                             width={shot.width}
                             height={shot.height}
                             alt={shot.alt}
                             loading="lazy"
+                            decoding="async"
                             className="case-figure__img"
                           />
                         </div>
@@ -307,11 +313,16 @@ export default async function ProjectCaseStudyPage({
             <div className="next-banner__actions">
               <Link
                 href={`/projects/${nextProject.slug}/`}
+                prefetch={false}
                 className="btn btn--primary"
               >
                 Read {nextProject.title} case study
               </Link>
-              <Link href="/#projects" className="btn btn--secondary">
+              <Link
+                href="/#projects"
+                prefetch={false}
+                className="btn btn--secondary"
+              >
                 Back to all projects
               </Link>
             </div>
@@ -319,15 +330,19 @@ export default async function ProjectCaseStudyPage({
 
           <Link
             href={`/projects/${nextProject.slug}/`}
+            prefetch={false}
             className="lifted-plate"
             aria-label={`Preview ${nextProject.title}`}
           >
             <img
               src={nextProject.cover.src}
+              srcSet={nextProject.cover.srcSet}
+              sizes="(max-width: 1080px) 92vw, 480px"
               width={nextProject.cover.width}
               height={nextProject.cover.height}
               alt={nextProject.cover.alt}
               loading="lazy"
+              decoding="async"
               className="lifted-plate__img"
             />
           </Link>

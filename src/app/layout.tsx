@@ -7,28 +7,26 @@ import "./globals.css";
 
 const onest = Onest({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
   display: "swap",
   variable: "--font-onest",
 });
 
 const firaSans = Fira_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400"],
   display: "swap",
   variable: "--font-fira-sans",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-jetbrains-mono",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://tissk-2.github.io",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-phainon1.vercel.app",
   ),
   title: {
     default: `${profile.fullName} · Full-Stack Developer`,
@@ -44,9 +42,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/images/shin-joy-storefront.png",
-        width: 1440,
-        height: 900,
+        url: "/images/og-cover.jpg",
+        width: 1200,
+        height: 630,
         alt: "Shin Joy Spa bilingual booking platform built by Arfan Akbar Dwinarta",
       },
     ],
@@ -56,7 +54,7 @@ export const metadata: Metadata = {
     title: `${profile.fullName} · Full-Stack Developer`,
     description:
       "Full-stack Laravel, Next.js, PostgreSQL, and Flutter builds from Malang, Indonesia.",
-    images: ["/images/shin-joy-storefront.png"],
+    images: ["/images/og-cover.jpg"],
   },
 };
 

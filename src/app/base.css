@@ -12,7 +12,6 @@ html {
   line-height: 1.6;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
   scrollbar-color: var(--rule-strong) var(--bg-page);
   scrollbar-width: thin;
 }
