@@ -1,0 +1,6 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+fetchTimeout: 600000
+networkConcurrency: 1
+fetchRetries: 5

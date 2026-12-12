@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light;
+
+  --bg-page: #ffffff;
+  --bg-gutter: #eef4fa;
+  --bg-soft: #f5f9fe;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-glass-strong: rgba(255, 255, 255, 0.96);
+
+  --ink-primary: #15214d;
+  --ink-secondary: #42547e;
+  --ink-muted: #52648c;
+
+  --sky-50: #eff9ff;
+  --sky-100: #dbf2ff;
+  --sky-300: #7dd8ff;
+  --sky-500: #0273bd;
+  --sky-550: #0364a3;
+  --sky-600: #035e9c;
+
+  --sakura-50: #fff2f8;
+  --sakura-100: #ffe1ef;
+  --sakura-300: #ff98c8;
+  --sakura-500: #c8176b;
+  --sakura-600: #b5115e;
+
+  --mint-100: #ccf8e5;
+  --mint-700: #077352;
+
+  --gold-50: #fffbeb;
+  --gold-500: #c27d00;
+
+  --error-bg: #fef2f2;
+  --error-ink: #b91c1c;
+
+  --rim-surface: rgba(2, 115, 189, 0.16);
+  --rim-pink-surface: rgba(200, 23, 107, 0.16);
+  --rim-control: #5a89bd;
+  --rim-white: rgba(255, 255, 255, 0.95);
+
+  --shadow-cloud: 0 18px 46px -18px rgba(14, 130, 214, 0.18), 0 4px 12px -4px rgba(21, 33, 77, 0.05);
+  --shadow-card: 0 14px 34px -16px rgba(14, 130, 214, 0.15), 0 2px 8px -2px rgba(21, 33, 77, 0.04);
+  --shadow-pink: 0 12px 26px -10px rgba(200, 23, 107, 0.42);
+  --shadow-sky: 0 12px 24px -10px rgba(2, 115, 189, 0.34);
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --container: 1280px;
+}
