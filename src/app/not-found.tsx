@@ -1,28 +1,48 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { featuredProjects } from "@/data/projects";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+};
 
 export default function NotFound() {
   return (
-    <main id="main" tabIndex={-1} className="not-found-page">
-      <div className="container">
-        <div className="not-found-card">
-          <p className="section-kicker">404 · Route not found</p>
-          <h1 className="not-found-card__title">
-            This stop isn’t on the map yet.
+    <main id="main" tabIndex={-1} className="shell-main">
+      <section className="notfound-band" aria-labelledby="notfound-heading">
+        <div className="band-inner">
+          <p className="notfound__code tabular">404</p>
+          <h1 id="notfound-heading" className="notfound__title">
+            That page is not here
           </h1>
-          <p className="not-found-card__lead">
-            The link may have moved or been mistyped. Head back to the main
-            portfolio or browse the four featured project case studies.
+          <p className="notfound__desc">
+            The requested route does not exist or may have moved. Return home,
+            open the printable resume, or jump straight to a shipped case study.
           </p>
-          <div className="not-found-card__actions">
-            <Link href="/" className="btn-candy btn-candy--pink">
-              Back to portfolio
+          <div className="notfound__actions">
+            <Link href="/" className="btn btn--primary">
+              Return home
             </Link>
-            <Link href="/#work" className="btn-candy btn-candy--sky">
-              Browse builds
+            <Link href="/resume/" className="btn btn--secondary">
+              Open printable resume
             </Link>
           </div>
+          <nav
+            aria-label="Featured projects"
+            className="notfound__links"
+          >
+            {featuredProjects.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}/`}
+                className="inline-link"
+              >
+                {project.title}
+              </Link>
+            ))}
+          </nav>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

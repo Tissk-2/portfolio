@@ -1,16 +1,30 @@
 "use client";
 
-import { FileIcon } from "@/components/Icons";
+import { PrinterIcon } from "./Icons";
 
-export function PrintResumeButton() {
+interface PrintResumeButtonProps {
+  size?: "md" | "sm";
+  className?: string;
+}
+
+export function PrintResumeButton({
+  size = "md",
+  className = "",
+}: PrintResumeButtonProps) {
+  const classes = [
+    "btn",
+    "btn--primary",
+    size === "sm" ? "btn--sm" : "",
+    "no-print",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <button
-      type="button"
-      className="btn-candy btn-candy--pink"
-      onClick={() => window.print()}
-    >
-      <FileIcon className="icon-xs" />
-      <span>Print or save PDF</span>
+    <button type="button" className={classes} onClick={() => window.print()}>
+      <PrinterIcon width={15} height={15} />
+      <span>Print PDF</span>
     </button>
   );
 }

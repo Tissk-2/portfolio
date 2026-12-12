@@ -12,29 +12,37 @@ export interface StackGroup {
   note: string;
 }
 
+export interface ToolboxItem {
+  id: string;
+  code: string;
+  label: string;
+  shortLabel: string;
+  summary: string;
+  pairedTools: readonly string[];
+  projectSlugs: readonly string[];
+  sideProjectTitle?: string;
+}
+
 export const profile = {
   fullName: "Arfan Akbar Dwinarta",
   shortName: "Arfan",
+  monogram: "AD",
   handle: "Tissk",
   githubUsername: "Tissk-2",
   role: "Full-Stack Web Developer",
-  availability: "Open for internship (PKL) and junior developer roles",
+  availability: "Open for PKL and junior roles",
+  availabilityDetail: "Malang, Indonesia (WIB), remote or on-site",
   location: "Malang, Indonesia",
   school: "SMKN 4 Malang",
   program: "Software Engineering (RPL), Class XI",
+  classLabel: "SMKN 4 Malang (Class XI RPL)",
   email: "Ajaarpan2@gmail.com",
   discord: "tissk2",
-  avatar: {
-    src: "/images/avatar.jpg",
-    width: 460,
-    height: 460,
-    alt: "Arfan’s GitHub avatar, a chibi Kafka character reading a book",
-  },
-  colophonNote:
-    "Half-built things live on my disk before GitHub.",
+  githubUrl: "https://github.com/Tissk-2",
+  linkedinUrl: "https://www.linkedin.com/in/arfan-akbar-dwinarta-8b068a399/",
   competitions: [
     {
-      name: "Storytelling",
+      name: "English Storytelling",
       detail: "Spoken English narrative delivery on stage.",
     },
     {
@@ -42,38 +50,102 @@ export const profile = {
       detail: "Live script reading and clear on-camera pacing.",
     },
   ],
+  toolbox: [
+    {
+      id: "laravel",
+      code: "LV",
+      label: "Laravel & PHP",
+      shortLabel: "Laravel",
+      summary:
+        "PHP 8.4 backends with MySQL REPEATABLE-READ room locks, transactional outbox queues, Telegram webhooks, and modular PHP/SQL species APIs.",
+      pairedTools: ["PHP 8.4", "Laravel", "Inertia.js", "PHPUnit 80%", "SQL"],
+      projectSlugs: ["shin-joy-spa", "alnu"],
+    },
+    {
+      id: "nextjs-vue",
+      code: "NX",
+      label: "Next.js & Vue",
+      shortLabel: "Next & Vue",
+      summary:
+        "App Router, React 19, Server Actions, typed Vue 3 Inertia interfaces, Tailwind CSS v4, and Framer Motion.",
+      pairedTools: [
+        "Next.js 16",
+        "React 19",
+        "Vue 3",
+        "TypeScript",
+        "Tailwind v4",
+        "Framer Motion",
+      ],
+      projectSlugs: ["grafidu", "sinom-ara", "shin-joy-spa"],
+    },
+    {
+      id: "postgres-sql",
+      code: "PG",
+      label: "Postgres & SQL",
+      shortLabel: "Postgres",
+      summary:
+        "Shared postgres.js server pools, hashed session tables, MySQL concurrency locks, SQLite fixtures, and automated browser checks.",
+      pairedTools: [
+        "PostgreSQL",
+        "postgres.js",
+        "MySQL",
+        "SQLite",
+        "Vitest",
+        "Playwright",
+      ],
+      projectSlugs: ["grafidu", "shin-joy-spa", "alnu"],
+    },
+    {
+      id: "flutter-web",
+      code: "FL",
+      label: "Flutter & Web",
+      shortLabel: "Flutter",
+      summary:
+        "Cross-platform Dart mobile apps with audio playback plus static web deployments on Vercel and GitHub Pages.",
+      pairedTools: [
+        "Flutter",
+        "Dart",
+        "audioplayers",
+        "Git",
+        "Vercel",
+        "GitHub Pages",
+      ],
+      projectSlugs: ["sinom-ara", "alnu"],
+      sideProjectTitle: "SuaRasa",
+    },
+  ] satisfies ToolboxItem[],
   stack: [
     {
-      area: "Backend",
-      tools: "PHP, Laravel, Inertia, Telegram webhooks",
-      note: "Bookings, auth, outbox queues, admin panels",
+      area: "Backend and APIs",
+      tools: "PHP 8.4, Laravel, Inertia, Server Actions, Telegram Webhooks",
+      note: "Bookings, hashed sessions, transactional outbox queues, and admin workflows",
     },
     {
       area: "Frontend",
-      tools: "TypeScript, React, Next.js, Vue 3, Tailwind CSS",
-      note: "Interactive UIs, responsive layouts, animations",
+      tools: "TypeScript, React 19, Next.js 16, Vue 3, Tailwind CSS, Framer Motion",
+      note: "Accessible layouts, responsive systems, and interactive product interfaces",
     },
     {
-      area: "Data",
-      tools: "PostgreSQL, Prisma, SQLite, MySQL",
-      note: "Schemas, migrations, concurrency-safe locks",
+      area: "Data and testing",
+      tools: "PostgreSQL, MySQL, SQLite, PHPUnit, Vitest, Playwright",
+      note: "Schemas, migrations, concurrency locks, coverage gates, and browser E2E",
     },
     {
-      area: "Mobile & Shipping",
-      tools: "Flutter, Dart, Git, Vercel, Playwright",
-      note: "Cross-platform mobile apps, E2E checks, deploys",
+      area: "Mobile and shipping",
+      tools: "Flutter, Dart, Git, Vercel, GitHub Pages",
+      note: "Cross-platform mobile apps, static exports, and continuous deployment",
     },
   ] satisfies StackGroup[],
   socials: [
     {
       label: "GitHub",
-      handle: "@Tissk-2",
+      handle: "github.com/Tissk-2",
       href: "https://github.com/Tissk-2",
       group: "primary",
     },
     {
       label: "LinkedIn",
-      handle: "Arfan Akbar Dwinarta",
+      handle: "arfan-akbar-dwinarta-8b068a399",
       href: "https://www.linkedin.com/in/arfan-akbar-dwinarta-8b068a399/",
       group: "primary",
     },
@@ -85,6 +157,12 @@ export const profile = {
       group: "primary",
     },
     {
+      label: "Discord",
+      handle: "tissk2",
+      copyValue: "tissk2",
+      group: "casual",
+    },
+    {
       label: "YouTube",
       handle: "@arfanypkzt",
       href: "https://www.youtube.com/@arfanypkzt",
@@ -94,12 +172,6 @@ export const profile = {
       label: "Instagram",
       handle: "@arfanypkzt",
       href: "https://www.instagram.com/arfanypkzt/",
-      group: "casual",
-    },
-    {
-      label: "Discord",
-      handle: "tissk2",
-      copyValue: "tissk2",
       group: "casual",
     },
   ] satisfies SocialLink[],

@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CodeSnippetCard } from "@/components/CodeSnippetCard";
+import {
+  ArrowLeftIcon,
+  ArrowUpRightIcon,
+  CheckIcon,
+} from "@/components/Icons";
 import { featuredProjects, getFeaturedProject } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -21,7 +27,7 @@ export async function generateMetadata({
     title: project.title,
     description: project.oneLiner,
     openGraph: {
-      title: `${project.title} | Arfan Akbar Dwinarta`,
+      title: `${project.title} · Arfan Akbar Dwinarta`,
       description: project.oneLiner,
       images: [
         {
@@ -47,146 +53,286 @@ export default async function ProjectCaseStudyPage({
   const currentIndex = featuredProjects.findIndex((p) => p.slug === slug);
   const nextProject =
     featuredProjects[(currentIndex + 1) % featuredProjects.length];
+  const heroShot = project.gallery[0] ?? project.cover;
+  const hasLongPills = project.highlightCard.pills.some((p) => p.length > 6);
 
   return (
-    <main id="main" tabIndex={-1} className="case-page">
-      <article className="container">
-        <div className="case-top">
-          <Link href="/#work" className="text-link">
-            Back to selected work
+    <main id="main" tabIndex={-1} className="shell-main">
+      {/* Split Case Study Header + 2x2 Spec Ledger */}
+      <header className="case-hero">
+        <div className="band-inner">
+          <Link href="/#projects" className="case-back">
+            <ArrowLeftIcon width={15} height={15} />
+            <span>Back to projects</span>
           </Link>
+
+          <div className="case-hero__grid">
+            <div>
+              <h1 className="case-hero__title">{project.title}</h1>
+              <p className="case-hero__lead">{project.oneLiner}</p>
+
+              <div className="case-hero__actions">
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn--primary"
+                >
+                  <span>Inspect source on GitHub</span>
+                  <ArrowUpRightIcon width={15} height={15} />
+                </a>
+
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn--secondary"
+                  >
+                    <span>Open live site</span>
+                    <ArrowUpRightIcon width={15} height={15} />
+                  </a>
+                ) : (
+                  <a href="#architecture" className="btn btn--secondary">
+                    Skip to architecture code
+                  </a>
+                )}
+
+                {project.secondaryRepoUrl ? (
+                  <a
+                    href={project.secondaryRepoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-link"
+                  >
+                    <span>
+                      {project.secondaryRepoLabel ?? "Companion repository"}
+                    </span>
+                    <ArrowUpRightIcon width={14} height={14} />
+                  </a>
+                ) : null}
+              </div>
+            </div>
+
+            <dl className="spec-ledger" aria-label={`${project.title} specs`}>
+              {project.specs.map((spec) => (
+                <div key={spec.label} className="spec-ledger__cell">
+                  <dt className="spec-ledger__label">{spec.label}</dt>
+                  <dd className="spec-ledger__value">{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
+      </header>
 
-        <header className="case-header">
-          <h1 className="case-header__title">{project.title}</h1>
-          <p className="case-header__lead">{project.oneLiner}</p>
+      {/* Soft Ice-Sky Hero Stage */}
+      <section
+        className="case-stage"
+        aria-label={`${project.title} primary screenshot`}
+      >
+        <div className="band-inner">
+          <figure>
+            <div className="case-stage__frame">
+              <img
+                src={heroShot.src}
+                width={heroShot.width}
+                height={heroShot.height}
+                alt={heroShot.alt}
+                fetchPriority="high"
+                className="case-stage__img"
+              />
+            </div>
+            <figcaption className="case-stage__caption">
+              {heroShot.caption}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-          <div className="case-header__actions">
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn--primary"
-            >
-              Inspect GitHub repo
-            </a>
-            {project.liveUrl ? (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn--secondary"
-              >
-                Open live site
-              </a>
-            ) : null}
-            {project.secondaryRepoUrl ? (
-              <a
-                href={project.secondaryRepoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-link"
-              >
-                {project.secondaryRepoLabel ?? "Related repository"}
-              </a>
-            ) : null}
+      {/* 8 / 4 Deep-Dive Body + Verification Sidebar */}
+      <section className="case-body" aria-label="Engineering deep dive">
+        <div className="band-inner case-body__grid">
+          <div className="case-narrative">
+            {project.deepDive.map((block) => {
+              const shot =
+                typeof block.galleryIndex === "number"
+                  ? project.gallery[block.galleryIndex]
+                  : undefined;
+
+              return (
+                <section
+                  key={block.id}
+                  id={block.id}
+                  aria-labelledby={`heading-${block.id}`}
+                >
+                  <h2
+                    id={`heading-${block.id}`}
+                    className="case-block__heading"
+                  >
+                    {block.heading}
+                  </h2>
+                  <p className="case-block__body">{block.body}</p>
+
+                  {shot ? (
+                    shot.compact ? (
+                      <figure className="case-figure case-figure__emblem">
+                        <img
+                          src={shot.src}
+                          width={shot.width}
+                          height={shot.height}
+                          alt={shot.alt}
+                          loading="lazy"
+                        />
+                        <figcaption>{shot.caption}</figcaption>
+                      </figure>
+                    ) : (
+                      <figure className="case-figure">
+                        <div
+                          className={`case-figure__frame${
+                            shot.height > shot.width
+                              ? " case-figure__frame--tall"
+                              : ""
+                          }`}
+                        >
+                          <img
+                            src={shot.src}
+                            width={shot.width}
+                            height={shot.height}
+                            alt={shot.alt}
+                            loading="lazy"
+                            className="case-figure__img"
+                          />
+                        </div>
+                        <figcaption className="case-figure__caption">
+                          {shot.caption}
+                        </figcaption>
+                      </figure>
+                    )
+                  ) : null}
+
+                  {block.showSnippet ? (
+                    <CodeSnippetCard
+                      filename={project.codeSnippet.filename}
+                      meta={project.codeSnippet.meta}
+                      code={project.codeSnippet.code}
+                    />
+                  ) : null}
+                </section>
+              );
+            })}
+
+            <section aria-labelledby="heading-shipped">
+              <h2 id="heading-shipped" className="case-block__heading">
+                Scope shipped
+              </h2>
+              <p className="case-block__body">{project.overview}</p>
+              <ul className="case-checklist">
+                {project.whatWasBuilt.map((point) => (
+                  <li key={point} className="case-checklist__item">
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
 
-          <dl className="case-meta">
-            <div className="case-meta__item">
-              <dt>Role</dt>
-              <dd>{project.role}</dd>
-            </div>
-            <div className="case-meta__item">
-              <dt>Year</dt>
-              <dd>{project.year}</dd>
-            </div>
-            <div className="case-meta__item">
-              <dt>Category</dt>
-              <dd>{project.category}</dd>
-            </div>
-            <div className="case-meta__item">
-              <dt>Stack</dt>
-              <dd>{project.stackList.join(", ")}</dd>
-            </div>
-          </dl>
-        </header>
+          <aside className="case-sidebar" aria-label="Verification and stack notes">
+            <section className="verify-card" aria-labelledby="verify-heading">
+              <h2 id="verify-heading" className="verify-card__title">
+                {project.verificationHeading}
+              </h2>
+              <ul className="verify-list">
+                {project.verificationItems.map((item) => (
+                  <li key={item.title} className="verify-item">
+                    <span className="verify-item__icon" aria-hidden="true">
+                      <CheckIcon width={13} height={13} />
+                    </span>
+                    <div>
+                      <p className="verify-item__title">{item.title}</p>
+                      <p className="verify-item__detail">
+                        {item.href ? (
+                          <a
+                            className="verify-item__link"
+                            href={item.href}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {item.linkLabel ?? item.detail}
+                          </a>
+                        ) : (
+                          item.detail
+                        )}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-        <section className="case-gallery" aria-label={`${project.title} screens`}>
-          {project.gallery.map((shot, idx) => (
-            <figure key={shot.src} className="capture-plate" data-kind="product">
-              <div className="capture-plate__frame">
-                <img
-                  src={shot.src}
-                  width={shot.width}
-                  height={shot.height}
-                  alt={shot.alt}
-                  fetchPriority={idx === 0 ? "high" : undefined}
-                  loading={idx === 0 ? undefined : "lazy"}
-                />
-              </div>
-              <figcaption className="capture-plate__caption">
-                {shot.caption}
-              </figcaption>
-            </figure>
-          ))}
-        </section>
-
-        <div className="case-body">
-          <section className="case-section" aria-labelledby="case-overview">
-            <h2 id="case-overview" className="case-section__title">
-              Context
-            </h2>
-            <div className="case-section__content">
-              <p>{project.overview}</p>
-              <p className="case-context-note">{project.context}.</p>
-            </div>
-          </section>
-
-          <section className="case-section" aria-labelledby="case-built">
-            <h2 id="case-built" className="case-section__title">
-              What shipped
-            </h2>
-            <ul className="case-list">
-              {project.whatWasBuilt.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="case-section" aria-labelledby="case-arch">
-            <h2 id="case-arch" className="case-section__title">
-              Architecture notes
-            </h2>
-            <ul className="case-list">
-              {project.architectureNotes.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="case-section" aria-labelledby="case-verify">
-            <h2 id="case-verify" className="case-section__title">
-              Verification
-            </h2>
-            <ul className="case-list">
-              {project.verificationNotes.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </section>
+            <section
+              className="highlight-card"
+              aria-labelledby="highlight-heading"
+            >
+              <h2 id="highlight-heading" className="highlight-card__title">
+                {project.highlightCard.title}
+              </h2>
+              <p className="highlight-card__desc">
+                {project.highlightCard.description}
+              </p>
+              <ul
+                className={`highlight-card__pills${
+                  hasLongPills ? " highlight-card__pills--two" : ""
+                }`}
+              >
+                {project.highlightCard.pills.map((pill) => (
+                  <li key={pill} className="highlight-pill">
+                    {pill}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </aside>
         </div>
+      </section>
 
-        <nav className="case-next" aria-label="Next case study">
-          <span className="case-next__label">Next case study</span>
+      {/* Cool Mist Next Case Study Visual Banner */}
+      <nav className="next-banner" aria-label="Next case study">
+        <div className="band-inner next-banner__grid">
+          <div>
+            <h2 className="next-banner__title">
+              Next case study: {nextProject.title}
+            </h2>
+            <p className="next-banner__desc">{nextProject.nextSummary}</p>
+            <div className="next-banner__actions">
+              <Link
+                href={`/projects/${nextProject.slug}/`}
+                className="btn btn--primary"
+              >
+                Read {nextProject.title} case study
+              </Link>
+              <Link href="/#projects" className="btn btn--secondary">
+                Back to all projects
+              </Link>
+            </div>
+          </div>
+
           <Link
             href={`/projects/${nextProject.slug}/`}
-            className="case-next__link"
+            className="lifted-plate"
+            aria-label={`Preview ${nextProject.title}`}
           >
-            {nextProject.title}
+            <img
+              src={nextProject.cover.src}
+              width={nextProject.cover.width}
+              height={nextProject.cover.height}
+              alt={nextProject.cover.alt}
+              loading="lazy"
+              className="lifted-plate__img"
+            />
           </Link>
-        </nav>
-      </article>
+        </div>
+      </nav>
     </main>
   );
 }

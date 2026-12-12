@@ -1,664 +1,340 @@
 import Link from "next/link";
-import { CopyAction } from "@/components/CopyAction";
-import {
-  ArrowUpRightIcon,
-  DatabaseIcon,
-  DiscordIcon,
-  FileIcon,
-  GitHubIcon,
-  InstagramIcon,
-  LayoutIcon,
-  LinkedInIcon,
-  MailIcon,
-  MicIcon,
-  MobileIcon,
-  ServerIcon,
-  StarFourIcon,
-  TrophyIcon,
-  YouTubeIcon,
-} from "@/components/Icons";
-import { MarqueeBar } from "@/components/MarqueeBar";
-import { QuestShowcase } from "@/components/QuestShowcase";
+import { ArrowUpRightIcon } from "@/components/Icons";
+import { WorkshopBento } from "@/components/WorkshopBento";
 import { profile } from "@/data/profile";
 import { featuredProjects, secondaryProjects } from "@/data/projects";
 
-const marqueeItems = [
-  "Laravel",
-  "Next.js",
-  "Vue 3",
-  "TypeScript",
-  "PostgreSQL",
-  "Flutter",
-  "Tailwind CSS",
-  "Playwright",
-  "Malang to Production",
-  "Honkai: Star Rail",
-];
-
-const mosaicConfig = [
-  {
-    tone: "mosaic-card--sky-solid",
-    Icon: ServerIcon,
-    badges: ["PHP", "LRV"],
-    href: "/projects/shin-joy-spa/",
-    cta: "Shin Joy Spa",
-  },
-  {
-    tone: "mosaic-card--pink-solid",
-    Icon: LayoutIcon,
-    badges: ["TS", "NX"],
-    href: "/projects/sinom-ara/",
-    cta: "Sinom ARA",
-  },
-  {
-    tone: "mosaic-card--sky-soft",
-    Icon: DatabaseIcon,
-    badges: ["PG", "SQL"],
-    href: "/projects/grafidu/",
-    cta: "Grafidu",
-  },
-  {
-    tone: "mosaic-card--pink-soft",
-    Icon: MobileIcon,
-    badges: ["FLT", "E2E"],
-    href: "/#arcade",
-    cta: "Side quests",
-  },
-];
-
 export default function HomePage() {
-  const [featuredSideQuest, ...arcadeGames] = secondaryProjects;
+  const [shinJoy, grafidu, sinomAra, alnu] = featuredProjects;
 
   return (
-    <main id="main" tabIndex={-1} className="page-sheets">
-      <div className="sheet-frame">
-        <div className="sheet sheet--hero">
-          <section className="hero" aria-labelledby="hero-heading">
-            <div className="hero__backdrop" aria-hidden="true">
-              <img
-                src="/images/hero-sky-express.jpg"
-                width={1344}
-                height={756}
-                alt=""
-                className="hero__art"
-                fetchPriority="high"
-              />
-              <div className="hero__fade-left" />
-              <div className="hero__fade-bottom" />
-            </div>
-
-            <div className="container hero__inner">
-              <div className="hero__copy">
-                <p className="hero__status">
-                  <span className="hero__status-open">Open for PKL</span>
-                  <span>Class XI RPL, SMKN 4 Malang</span>
-                </p>
-
-                <h1 id="hero-heading" className="hero__title">
-                  Hey, I’m Arfan,
-                  <span className="hero__alias-line">
-                    known online as{" "}
-                    <span className="hero__alias">
-                      Tissk!
-                      <StarFourIcon className="hero__star" />
-                    </span>
-                  </span>
-                </h1>
-
-                <p className="hero__lead">
-                  Full-stack developer building{" "}
-                  <strong>Laravel backends</strong>,{" "}
-                  <strong>Next.js &amp; Vue apps</strong>, and{" "}
-                  <strong>Flutter tools</strong> in Malang when I’m not playing
-                  Honkai: Star Rail.
-                </p>
-
-                <div className="hero__actions">
-                  <a
-                    className="btn-candy btn-candy--pink"
-                    href={`mailto:${profile.email}`}
-                  >
-                    <MailIcon className="icon-xs" />
-                    <span>Say hi by email</span>
-                  </a>
-
-                  <Link className="btn-candy btn-candy--sky" href="/resume/">
-                    <FileIcon className="icon-xs" />
-                    <span>Grab my resume</span>
-                  </Link>
-
-                  <div className="hero__socials" aria-label="Quick social links">
-                    <a
-                      href="https://github.com/Tissk-2"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="icon-pill"
-                      aria-label="GitHub @Tissk-2"
-                      title="GitHub @Tissk-2"
-                    >
-                      <GitHubIcon className="icon-sm" />
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/in/arfan-akbar-dwinarta-8b068a399/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="icon-pill"
-                      aria-label="LinkedIn"
-                      title="LinkedIn"
-                    >
-                      <LinkedInIcon className="icon-sm" />
-                    </a>
-                    <a
-                      href="https://www.youtube.com/@arfanypkzt"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="icon-pill"
-                      aria-label="YouTube @arfanypkzt"
-                      title="YouTube @arfanypkzt"
-                    >
-                      <YouTubeIcon className="icon-sm" />
-                    </a>
-                    <a
-                      href="https://www.instagram.com/arfanypkzt/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="icon-pill"
-                      aria-label="Instagram @arfanypkzt"
-                      title="Instagram @arfanypkzt"
-                    >
-                      <InstagramIcon className="icon-sm" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <MarqueeBar items={marqueeItems} />
+    <main id="main" tabIndex={-1} className="shell-main">
+      {/* Section 1: Centered Hero + Soft Ice-Sky Fanned 3-Build Collage */}
+      <section className="hero" aria-labelledby="hero-heading">
+        <div className="band-inner">
+          <h1 id="hero-heading" className="hero__headline">
+            Hey, I&apos;m Arfan.
+            <br />
+            Full-stack software built in Malang.
+          </h1>
+          <p className="hero__lead">
+            Class XI Software Engineering student at SMKN 4 Malang shipping
+            Laravel backends, Next.js interfaces, PostgreSQL schemas, and
+            Flutter apps. Open for PKL internships and junior full-stack roles.
+          </p>
+          <div className="hero__actions">
+            <Link
+              href={`/projects/${shinJoy.slug}/`}
+              className="btn btn--primary"
+            >
+              Inspect flagship booking engine
+            </Link>
+            <Link
+              href="/resume/"
+              className="btn btn--secondary hero__desktop-resume"
+            >
+              Open printable resume
+            </Link>
+            <a
+              href={`mailto:${profile.email}`}
+              className="btn btn--secondary hero__mobile-email"
+            >
+              Email Arfan
+            </a>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="sheet-frame">
-        <section
-          id="work"
-          className="sheet sheet--paper"
-          aria-labelledby="work-heading"
-        >
-          <div className="container">
-            <QuestShowcase projects={featuredProjects} />
-          </div>
-        </section>
-      </div>
+      <section
+        className="collage-stage"
+        aria-label="Featured software previews"
+      >
+        <div className="collage-stage__grid">
+          <Link
+            href={`/projects/${grafidu.slug}/`}
+            className="collage-card collage-card--left"
+            aria-label="Inspect Grafidu vocational LMS case study"
+          >
+            <img
+              src={grafidu.cover.src}
+              width={grafidu.cover.width}
+              height={grafidu.cover.height}
+              alt={grafidu.cover.alt}
+              className="collage-card__img"
+            />
+            <span className="collage-card__tag">Grafidu LMS</span>
+          </Link>
 
-      <div className="sheet-frame">
-        <section
-          id="stack"
-          className="sheet sheet--paper"
-          aria-labelledby="stack-heading"
-        >
-          <div className="container">
-            <div className="sheet-head sheet-head--split">
-              <div>
-                <h2 id="stack-heading" className="sheet-title">
-                  <span className="sheet-title__word">Stack</span>
-                  <sup className="sheet-title__count">
-                    {profile.stack.length}
-                  </sup>
-                </h2>
-                <p className="sheet-lead">
-                  Core areas I build and ship across web backends, frontend UIs,
-                  relational databases, and mobile apps.
-                </p>
-              </div>
+          <Link
+            href={`/projects/${shinJoy.slug}/`}
+            className="collage-card collage-card--center"
+            aria-label="Inspect Shin Joy Spa booking engine case study"
+          >
+            <img
+              src={shinJoy.cover.src}
+              width={shinJoy.cover.width}
+              height={shinJoy.cover.height}
+              alt={shinJoy.cover.alt}
+              fetchPriority="high"
+              className="collage-card__img"
+            />
+            <span className="collage-card__tag">Shin Joy Spa</span>
+          </Link>
 
-              <Link href="/resume/" className="paren-link">
-                ( View resume → )
+          <Link
+            href={`/projects/${sinomAra.slug}/`}
+            className="collage-card collage-card--right"
+            aria-label="Inspect Sinom ARA storefront case study"
+          >
+            <img
+              src={sinomAra.cover.src}
+              width={sinomAra.cover.width}
+              height={sinomAra.cover.height}
+              alt={sinomAra.cover.alt}
+              className="collage-card__img"
+            />
+            <span className="collage-card__tag">Sinom ARA</span>
+          </Link>
+        </div>
+
+        <p className="collage-stage__caption collage-stage__caption--desktop">
+          Left to right: Grafidu vocational LMS, Shin Joy Spa booking engine,
+          and Sinom ARA storefront.
+        </p>
+        <p className="collage-stage__caption collage-stage__caption--mobile">
+          Shin Joy Spa bilingual storefront.
+        </p>
+      </section>
+
+      {/* Section 2: Inside the workshop (5/7 Asymmetric Bento) */}
+      <WorkshopBento />
+
+      {/* Section 3: Full-Width Cool Mist Editorial Split (Grafidu) */}
+      <section
+        id="grafidu"
+        className="grafidu-band"
+        aria-labelledby="grafidu-heading"
+      >
+        <div className="band-inner grafidu-split">
+          <Link
+            href={`/projects/${grafidu.slug}/`}
+            className="lifted-plate"
+            aria-label="Open Grafidu vocational LMS case study"
+          >
+            <img
+              src={grafidu.cover.src}
+              width={grafidu.cover.width}
+              height={grafidu.cover.height}
+              alt={grafidu.cover.alt}
+              className="lifted-plate__img"
+              loading="lazy"
+            />
+          </Link>
+
+          <div>
+            <h2 id="grafidu-heading" className="grafidu-copy__title">
+              {grafidu.title}
+            </h2>
+            <p className="grafidu-copy__body">
+              Vocational learning management system built for XI RPL classes.
+              Students track grades, assignments, and announcements while
+              teachers manage classes and generate subject-grounded AI study
+              guidance.
+            </p>
+            <p className="mono-spec">
+              Next.js App Router · TypeScript · PostgreSQL (postgres.js) ·
+              Hashed sessions · Server Actions
+            </p>
+            <div className="grafidu-copy__actions">
+              <Link
+                href={`/projects/${grafidu.slug}/`}
+                className="btn btn--primary"
+              >
+                Open Grafidu case study
               </Link>
-            </div>
-
-            <div className="mosaic-grid" aria-label="Equipped stack and tools">
-              {profile.stack.map((group, idx) => {
-                const cfg = mosaicConfig[idx % mosaicConfig.length];
-                const Icon = cfg.Icon;
-                const tools = group.tools.split(",").map((t) => t.trim());
-                return (
-                  <article
-                    key={group.area}
-                    className={`mosaic-card ${cfg.tone}`}
-                  >
-                    <div className="mosaic-card__cluster" aria-hidden="true">
-                      <span className="mosaic-circle mosaic-circle--icon">
-                        <Icon className="icon-sm" />
-                      </span>
-                      {cfg.badges.map((code) => (
-                        <span
-                          key={code}
-                          className="mosaic-circle mosaic-circle--code"
-                        >
-                          {code}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="mosaic-card__center">
-                      <h3 className="mosaic-card__title">( {group.area} )</h3>
-                      <p className="mosaic-card__note">{group.note}</p>
-                      <div className="mosaic-card__chips">
-                        {tools.map((tool) => (
-                          <span key={tool} className="mosaic-chip">
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mosaic-card__foot">
-                      <Link href={cfg.href} className="mosaic-card__more">
-                        <span>( {cfg.cta} )</span>
-                        <ArrowUpRightIcon className="icon-xs" />
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
+              <a
+                href={grafidu.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-link"
+              >
+                <span>GitHub</span>
+                <ArrowUpRightIcon width={15} height={15} />
+              </a>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <div className="sheet-frame">
-        <section
-          id="about"
-          className="sheet sheet--paper"
-          aria-labelledby="about-heading"
-        >
-          <div className="container">
-            <div className="sheet-head sheet-head--split">
-              <div>
-                <h2 id="about-heading" className="sheet-title">
-                  <span className="sheet-title__word">Profile</span>
-                </h2>
-                <p className="sheet-lead">
-                  Projects that outgrew school assignments, backed by stage
-                  speaking and competition practice.
-                </p>
-              </div>
-              <Link href="/#contact" className="paren-link">
-                ( Say hello → )
-              </Link>
+      {/* Section 4: Open Asymmetric 60/40 Hairline Duo (Sinom ARA + ALNU) */}
+      <section
+        className="duo-section"
+        aria-label="Sinom ARA and ALNU featured projects"
+      >
+        <div className="duo-grid">
+          <article className="duo-item">
+            <Link
+              href={`/projects/${sinomAra.slug}/`}
+              className="duo-item__media"
+              aria-label="Read Sinom ARA case study"
+            >
+              <img
+                src={sinomAra.cover.src}
+                width={sinomAra.cover.width}
+                height={sinomAra.cover.height}
+                alt={sinomAra.cover.alt}
+                className="duo-item__img"
+                loading="lazy"
+              />
+            </Link>
+
+            <div className="duo-item__head">
+              <h2 className="duo-item__title">{sinomAra.title}</h2>
+              <span className="duo-item__stack">
+                Next.js 16 · React 19 · Framer Motion
+              </span>
             </div>
 
-            <div className="profile-shell">
-              <div className="profile-shell__bar">
-                <div className="profile-shell__id">
-                  <div className="profile-shell__avatar-ring">
-                    <img
-                      src={profile.avatar.src}
-                      width={profile.avatar.width}
-                      height={profile.avatar.height}
-                      alt={profile.avatar.alt}
-                      className="profile-shell__avatar"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div>
-                    <p className="profile-shell__role">
-                      {profile.program} · {profile.school}
-                    </p>
-                    <h3 className="profile-shell__name">{profile.fullName}</h3>
-                    <div className="profile-shell__tags">
-                      <span className="tag-chip tag-chip--sky">
-                        Path: Erudition
-                      </span>
-                      <span className="tag-chip tag-chip--pink">
-                        Element: Quantum
-                      </span>
-                    </div>
-                  </div>
-                </div>
+            <p className="duo-item__desc">
+              Retail ordering and reseller partnership storefront for a
+              traditional herbal drink brand, paired with a live Framer Motion
+              choreography experiment hosted on Vercel and checked with Vitest
+              and Playwright.
+            </p>
 
+            <div className="duo-item__links">
+              <Link href={`/projects/${sinomAra.slug}/`} className="inline-link">
+                Read Sinom ARA case study
+              </Link>
+              {sinomAra.liveUrl ? (
                 <a
-                  href={`mailto:${profile.email}`}
-                  className="profile-email-pill"
+                  href={sinomAra.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-link inline-link--muted"
                 >
-                  <MailIcon className="icon-xs" />
-                  <span>{profile.email}</span>
+                  <span>Visit Vercel experiment</span>
+                  <ArrowUpRightIcon width={14} height={14} />
                 </a>
-              </div>
-
-              <div className="profile-inner">
-                <div className="profile-inner__top">
-                  <span className="profile-inner__label">Passenger note</span>
-                  <StarFourIcon className="profile-inner__star" />
-                </div>
-
-                <p className="profile-inner__bio">
-                  Most of my builds start as class prototypes and keep evolving
-                  long after grading: wiring up MySQL room locks, two-way
-                  Telegram staff webhooks, PostgreSQL dashboards, and Flutter
-                  audio apps. Off duty, I spend my time in Honkai: Star Rail.
-                </p>
-
-                <div className="profile-stage">
-                  <p className="dossier-label">Stage &amp; competitions</p>
-                  <div className="dossier-stage__list">
-                    <div className="stage-item stage-item--gold">
-                      <span className="stage-item__icon">
-                        <TrophyIcon className="icon-sm" />
-                      </span>
-                      <div>
-                        <h4 className="stage-item__title">
-                          {profile.competitions[0].name}
-                        </h4>
-                        <p className="stage-item__desc">
-                          {profile.competitions[0].detail}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="stage-item stage-item--sky">
-                      <span className="stage-item__icon">
-                        <MicIcon className="icon-sm" />
-                      </span>
-                      <div>
-                        <h4 className="stage-item__title">
-                          {profile.competitions[1].name}
-                        </h4>
-                        <p className="stage-item__desc">
-                          {profile.competitions[1].detail}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div className="sheet-frame">
-        <section
-          id="arcade"
-          className="sheet sheet--paper"
-          aria-labelledby="arcade-heading"
-        >
-          <div className="container">
-            <div className="sheet-head">
-              <h2 id="arcade-heading" className="sheet-title">
-                <span className="sheet-title__word">Arcade</span>
-                <sup className="sheet-title__count">
-                  {secondaryProjects.length}
-                </sup>
-              </h2>
-              <p className="sheet-lead">
-                Folklore audiobooks and playable browser math games I shipped
-                along the way.
-              </p>
-            </div>
-
-            <div className="arcade-layout">
-              {featuredSideQuest ? (
-                <article className="arcade-feature">
-                  <a
-                    href={
-                      featuredSideQuest.liveUrl ?? featuredSideQuest.repoUrl
-                    }
-                    target="_blank"
-                    rel="noreferrer"
-                    className="arcade-feature__media"
-                    aria-label={`Open ${featuredSideQuest.title}`}
-                  >
-                    <img
-                      src={featuredSideQuest.thumb.src}
-                      width={featuredSideQuest.thumb.width}
-                      height={featuredSideQuest.thumb.height}
-                      alt={featuredSideQuest.thumb.alt}
-                      loading="lazy"
-                    />
-                  </a>
-
-                  <div className="arcade-feature__body">
-                    <div className="arcade-feature__top">
-                      <h3 className="arcade-feature__title">
-                        <a
-                          href={
-                            featuredSideQuest.liveUrl ??
-                            featuredSideQuest.repoUrl
-                          }
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {featuredSideQuest.title}
-                        </a>
-                      </h3>
-                      <span className="tag-chip tag-chip--sky">
-                        Flutter audiobook
-                      </span>
-                    </div>
-
-                    <p className="arcade-feature__desc">
-                      {featuredSideQuest.summary}
-                    </p>
-
-                    <p className="arcade-stack">
-                      {featuredSideQuest.stack
-                        .split(",")
-                        .map((s) => s.trim())
-                        .join(" · ")}
-                    </p>
-
-                    <div className="arcade-actions">
-                      <a
-                        href={featuredSideQuest.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="action-link"
-                      >
-                        <GitHubIcon className="icon-xs" />
-                        <span>GitHub repo</span>
-                        <ArrowUpRightIcon className="icon-xs" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
               ) : null}
+            </div>
+          </article>
 
-              <div className="arcade-list">
-                {arcadeGames.map((item) => {
-                  const targetUrl = item.liveUrl ?? item.repoUrl;
-                  const stackLine = item.stack
-                    .split(",")
-                    .map((s) => s.trim())
-                    .join(" · ");
-                  return (
-                    <article key={item.title} className="arcade-row">
+          <article className="duo-item">
+            <Link
+              href={`/projects/${alnu.slug}/`}
+              className="duo-item__media"
+              aria-label="Read ALNU case study"
+            >
+              <img
+                src={alnu.cover.src}
+                width={alnu.cover.width}
+                height={alnu.cover.height}
+                alt={alnu.cover.alt}
+                className="duo-item__img"
+                loading="lazy"
+              />
+            </Link>
+
+            <div className="duo-item__head">
+              <h2 className="duo-item__title">{alnu.title}</h2>
+              <span className="duo-item__stack">
+                HTML5 · CSS · JS · PHP · SQL
+              </span>
+            </div>
+
+            <p className="duo-item__desc">
+              Indonesian archipelago flora and fauna catalog live on GitHub
+              Pages with wildlife audio clips, extended by a standalone PHP and
+              SQL backend for auth, uploads, likes, comments, and quizzes.
+            </p>
+
+            <div className="duo-item__links">
+              <Link href={`/projects/${alnu.slug}/`} className="inline-link">
+                Read ALNU case study
+              </Link>
+              {alnu.liveUrl ? (
+                <a
+                  href={alnu.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-link inline-link--muted"
+                >
+                  <span>Open GitHub Pages</span>
+                  <ArrowUpRightIcon width={14} height={14} />
+                </a>
+              ) : null}
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* Section 5: Soft Ice-Sky Horizontal Side Builds Shelf */}
+      <section className="side-shelf" aria-labelledby="side-builds-heading">
+        <div className="band-inner side-shelf__grid">
+          <div>
+            <h2 id="side-builds-heading" className="section-heading">
+              Side builds
+            </h2>
+            <p className="side-shelf__lead">
+              Smaller mobile and browser experiments shipped between school
+              projects.
+            </p>
+          </div>
+
+          <ul className="side-list">
+            {secondaryProjects.map((item) => (
+              <li key={item.title} className="side-row">
+                <a
+                  href={item.liveUrl ?? item.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="side-row__thumb"
+                  aria-label={`Open ${item.title}`}
+                >
+                  <img
+                    src={item.thumb.src}
+                    width={item.thumb.width}
+                    height={item.thumb.height}
+                    alt={item.thumb.alt}
+                    className="side-row__img"
+                    loading="lazy"
+                  />
+                </a>
+
+                <div className="side-row__meta">
+                  <h3 className="side-row__title">{item.title}</h3>
+                  <p className="side-row__desc">{item.shortLine}</p>
+                  <div className="side-row__links">
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-link"
+                    >
+                      <span>Source</span>
+                      <ArrowUpRightIcon width={13} height={13} />
+                    </a>
+                    {item.liveUrl ? (
                       <a
-                        href={targetUrl}
+                        href={item.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="arcade-row__thumb"
-                        aria-label={`Open ${item.title}`}
+                        className="inline-link inline-link--muted"
                       >
-                        <img
-                          src={item.thumb.src}
-                          width={item.thumb.width}
-                          height={item.thumb.height}
-                          alt={item.thumb.alt}
-                          loading="lazy"
-                        />
+                        <span>Live app</span>
+                        <ArrowUpRightIcon width={13} height={13} />
                       </a>
-
-                      <div className="arcade-row__body">
-                        <div className="arcade-row__top">
-                          <h3 className="arcade-row__title">
-                            <a
-                              href={targetUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {item.title}
-                            </a>
-                          </h3>
-                          {item.liveUrl ? (
-                            <span className="status-chip status-chip--live">
-                              Playable
-                            </span>
-                          ) : null}
-                        </div>
-
-                        <p className="arcade-row__desc">{item.summary}</p>
-                        <p className="arcade-stack">{stackLine}</p>
-
-                        <div className="arcade-actions">
-                          {item.liveUrl ? (
-                            <a
-                              href={item.liveUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="action-link action-link--live"
-                            >
-                              <span>Play live</span>
-                              <ArrowUpRightIcon className="icon-xs" />
-                            </a>
-                          ) : null}
-                          <a
-                            href={item.repoUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="action-link"
-                          >
-                            <GitHubIcon className="icon-xs" />
-                            <span>GitHub</span>
-                            <ArrowUpRightIcon className="icon-xs" />
-                          </a>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div className="sheet-frame">
-        <section
-          id="contact"
-          className="sheet sheet--paper sheet--contact"
-          aria-labelledby="contact-heading"
-        >
-          <div className="container">
-            <div className="contact-split">
-              <div className="contact-lead">
-                <p className="section-kicker section-kicker--mint">
-                  Open for PKL &amp; junior roles
-                </p>
-                <h2 id="contact-heading" className="sheet-title">
-                  <span className="sheet-title__word">Contact</span>
-                </h2>
-                <p className="sheet-lead">
-                  Want to talk code, PKL internships, junior roles, or Star
-                  Rail? Reach out by email or Discord, or grab my printable
-                  resume directly.
-                </p>
-
-                <div className="contact-lead__actions">
-                  <Link href="/resume/" className="btn-candy btn-candy--pink">
-                    <FileIcon className="icon-xs" />
-                    <span>Open printable resume</span>
-                  </Link>
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="btn-candy btn-candy--sky"
-                  >
-                    <MailIcon className="icon-xs" />
-                    <span>Email Arfan</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="contact-box">
-                <div className="channel-row">
-                  <div className="channel-row__info">
-                    <span className="channel-row__label">
-                      <MailIcon className="icon-xs" />
-                      <span>Email</span>
-                    </span>
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="channel-row__value"
-                    >
-                      {profile.email}
-                    </a>
-                  </div>
-                  <CopyAction value={profile.email} label="Copy email" />
-                </div>
-
-                <div className="channel-row">
-                  <div className="channel-row__info">
-                    <span className="channel-row__label">
-                      <DiscordIcon className="icon-xs" />
-                      <span>Discord</span>
-                    </span>
-                    <span className="channel-row__value">
-                      {profile.discord}
-                    </span>
-                  </div>
-                  <CopyAction value={profile.discord} label="Copy Discord" />
-                </div>
-
-                <div className="channel-row channel-row--links">
-                  <span className="channel-row__label">Elsewhere</span>
-                  <div className="channel-links">
-                    <a
-                      href="https://github.com/Tissk-2"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="signal-link"
-                    >
-                      <GitHubIcon className="icon-sm" />
-                      <span>GitHub</span>
-                      <ArrowUpRightIcon className="icon-xs" />
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/in/arfan-akbar-dwinarta-8b068a399/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="signal-link"
-                    >
-                      <LinkedInIcon className="icon-sm" />
-                      <span>LinkedIn</span>
-                      <ArrowUpRightIcon className="icon-xs" />
-                    </a>
-                    <a
-                      href="https://www.youtube.com/@arfanypkzt"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="signal-link"
-                    >
-                      <YouTubeIcon className="icon-sm" />
-                      <span>YouTube</span>
-                      <ArrowUpRightIcon className="icon-xs" />
-                    </a>
-                    <a
-                      href="https://www.instagram.com/arfanypkzt/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="signal-link"
-                    >
-                      <InstagramIcon className="icon-sm" />
-                      <span>Instagram</span>
-                      <ArrowUpRightIcon className="icon-xs" />
-                    </a>
+                    ) : null}
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+
+                <span className="side-row__stack">{item.stackCompact}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </main>
   );
 }
