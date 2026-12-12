@@ -26,7 +26,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-phainon1.vercel.app",
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      "https://portfolio-six-gold-3soij75zbk.vercel.app",
   ),
   title: {
     default: `${profile.fullName} · Full-Stack Developer`,

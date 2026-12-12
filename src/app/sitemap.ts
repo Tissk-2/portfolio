@@ -4,7 +4,8 @@ import { featuredProjects } from "@/data/projects";
 export const dynamic = "force-static";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-phainon1.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://portfolio-six-gold-3soij75zbk.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectEntries: MetadataRoute.Sitemap = featuredProjects.map(
