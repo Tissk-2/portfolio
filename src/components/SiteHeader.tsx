@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/data/profile";
+import { PKL_INQUIRY_MAILTO, profile } from "@/data/profile";
 import { ArrowLeftIcon, CloseIcon, MenuIcon } from "./Icons";
 
 const navItems = [
@@ -21,6 +21,7 @@ export function SiteHeader() {
   const [homeSection, setHomeSection] = useState<HomeSection>("home");
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
+  const brandRef = useRef<HTMLAnchorElement | null>(null);
   const clickLockUntilRef = useRef<number>(0);
 
   const isResume = pathname.startsWith("/resume");
@@ -42,8 +43,10 @@ export function SiteHeader() {
 
     const mainEl = document.querySelector("main");
     const footerEl = document.querySelector("footer");
+    const brandEl = brandRef.current;
     mainEl?.setAttribute("inert", "");
     footerEl?.setAttribute("inert", "");
+    brandEl?.setAttribute("inert", "");
 
     const focusFirstFrame = window.requestAnimationFrame(() => {
       const firstLink = drawerRef.current?.querySelector<HTMLElement>(
@@ -117,6 +120,7 @@ export function SiteHeader() {
       document.body.style.overflow = previousOverflow;
       mainEl?.removeAttribute("inert");
       footerEl?.removeAttribute("inert");
+      brandEl?.removeAttribute("inert");
       window.removeEventListener("keydown", onKeyDown);
       desktopMedia.removeEventListener("change", onDesktopMatch);
     };
@@ -127,16 +131,16 @@ export function SiteHeader() {
 
     const heroEl = document.querySelector<HTMLElement>(".hero");
     const projectsEl = document.getElementById("projects");
-    const stackEl = document.getElementById("stack");
     const grafiduEl = document.getElementById("grafidu");
     const duoEl = document.querySelector<HTMLElement>(".duo-section");
+    const stackEl = document.getElementById("stack");
     const sideEl = document.querySelector<HTMLElement>(".side-shelf");
     const targets = [
       heroEl,
       projectsEl,
-      stackEl,
       grafiduEl,
       duoEl,
+      stackEl,
       sideEl,
     ].filter((el): el is HTMLElement => el !== null);
 
@@ -155,44 +159,35 @@ export function SiteHeader() {
         return;
       }
 
-      const grafiduEntry = grafiduEl ? latestEntries.get(grafiduEl) : undefined;
-      const duoEntry = duoEl ? latestEntries.get(duoEl) : undefined;
+      const stackEntry = stackEl ? latestEntries.get(stackEl) : undefined;
       const sideEntry = sideEl ? latestEntries.get(sideEl) : undefined;
+      if (
+        (stackEntry?.isIntersecting &&
+          stackEntry.boundingClientRect.top <= 300) ||
+        sideEntry?.isIntersecting
+      ) {
+        setHomeSection("stack");
+        return;
+      }
+
       const projectsEntry = projectsEl
         ? latestEntries.get(projectsEl)
         : undefined;
-      const stackEntry = stackEl ? latestEntries.get(stackEl) : undefined;
+      const grafiduEntry = grafiduEl ? latestEntries.get(grafiduEl) : undefined;
+      const duoEntry = duoEl ? latestEntries.get(duoEl) : undefined;
 
       if (
-        (grafiduEntry?.isIntersecting &&
-          grafiduEntry.boundingClientRect.top <= 240) ||
-        duoEntry?.isIntersecting ||
-        sideEntry?.isIntersecting
+        projectsEntry?.isIntersecting ||
+        grafiduEntry?.isIntersecting ||
+        duoEntry?.isIntersecting
       ) {
         setHomeSection("projects");
         return;
       }
 
-      if (stackEntry?.isIntersecting && !projectsEntry?.isIntersecting) {
+      if (stackEntry && stackEntry.boundingClientRect.top < 0) {
         setHomeSection("stack");
-        return;
-      }
-
-      if (stackEntry?.isIntersecting && projectsEntry?.isIntersecting) {
-        const stackDist = Math.abs(stackEntry.boundingClientRect.top - 88);
-        const projectsDist = Math.abs(
-          projectsEntry.boundingClientRect.top - 88,
-        );
-        setHomeSection(stackDist <= projectsDist ? "stack" : "projects");
-        return;
-      }
-
-      if (projectsEntry?.isIntersecting) {
-        setHomeSection("projects");
-        return;
-      }
-
-      if (!heroEntry || heroEntry.boundingClientRect.top >= 0) {
+      } else if (!heroEntry || heroEntry.boundingClientRect.top >= 0) {
         setHomeSection("home");
       } else {
         setHomeSection("projects");
@@ -282,6 +277,7 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="site-header__bar">
           <Link
+            ref={brandRef}
             href="/"
             prefetch={false}
             className="brand-mark"
@@ -335,7 +331,7 @@ export function SiteHeader() {
               LinkedIn
             </a>
             <a
-              href={`mailto:${profile.email}`}
+              href={PKL_INQUIRY_MAILTO}
               className="btn btn--primary btn--sm"
             >
               Email Arfan
@@ -383,8 +379,10 @@ export function SiteHeader() {
           <nav
             ref={drawerRef}
             id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
             className="mobile-drawer"
-            aria-label="Mobile navigation"
+            aria-label="Site navigation"
           >
             <ul className="mobile-drawer__list">
               {navItems.map((item) => {
@@ -430,7 +428,7 @@ export function SiteHeader() {
                 LinkedIn
               </a>
               <a
-                href={`mailto:${profile.email}`}
+                href={PKL_INQUIRY_MAILTO}
                 className="btn btn--primary btn--sm"
                 onClick={() => setMenuOpen(false)}
               >

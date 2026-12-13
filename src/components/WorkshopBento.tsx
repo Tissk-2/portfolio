@@ -8,31 +8,56 @@ import {
   useRef,
   useState,
 } from "react";
-import { profile, type ToolboxItem } from "@/data/profile";
+import { PKL_INQUIRY_MAILTO, profile, type ToolboxItem } from "@/data/profile";
 import { featuredProjects, secondaryProjects } from "@/data/projects";
 import { CopyAction } from "./CopyAction";
+import { ArrowUpRightIcon } from "./Icons";
 
-function formatWibTime(date: Date): string {
-  const formatted = new Intl.DateTimeFormat("en-GB", {
+interface MalangClockState {
+  timeLabel: string;
+  windowStatus: string;
+}
+
+function getMalangClock(date: Date): MalangClockState {
+  const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Jakarta",
+    weekday: "short",
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
-  }).format(date);
-  return `${formatted} WIB`;
+  }).formatToParts(date);
+
+  const weekday = parts.find((p) => p.type === "weekday")?.value ?? "Mon";
+  const hourStr = parts.find((p) => p.type === "hour")?.value ?? "09";
+  const minuteStr = parts.find((p) => p.type === "minute")?.value ?? "00";
+  const hour = Number.parseInt(hourStr, 10);
+  const isWeekend = weekday === "Sat" || weekday === "Sun";
+  const isWorkWindow = !isWeekend && hour >= 9 && hour < 17;
+
+  return {
+    timeLabel: `${weekday}, ${hourStr}:${minuteStr} WIB`,
+    windowStatus: isWorkWindow
+      ? "Within Mon-Fri 09:00-17:00 WIB window"
+      : isWeekend
+        ? "Weekend · replies next weekday"
+        : "Outside 09:00-17:00 WIB · replies next business day",
+  };
 }
 
 export function WorkshopBento() {
   const toolbox: readonly ToolboxItem[] = profile.toolbox;
   const [activeToolId, setActiveToolId] = useState<string>(toolbox[0].id);
-  const [wibTime, setWibTime] = useState<string>("UTC+7 (WIB)");
+  const [clock, setClock] = useState<MalangClockState>({
+    timeLabel: "UTC+7 (WIB)",
+    windowStatus: "Mon-Fri · 09:00-17:00 WIB",
+  });
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
     function updateClock() {
-      const nextTime = formatWibTime(new Date());
+      const next = getMalangClock(new Date());
       startTransition(() => {
-        setWibTime(nextTime);
+        setClock(next);
       });
     }
 
@@ -41,19 +66,10 @@ export function WorkshopBento() {
     return () => window.clearInterval(interval);
   }, []);
 
-  const activeTool =
-    toolbox.find((item) => item.id === activeToolId) ?? toolbox[0];
-
-  const shinJoy = featuredProjects[0];
-
-  const linkedFeatured = featuredProjects.filter((project) =>
-    activeTool.projectSlugs.includes(project.slug),
-  );
-  const linkedSide = activeTool.sideProjectTitle
-    ? secondaryProjects.find((p) => p.title === activeTool.sideProjectTitle)
-    : undefined;
-
-  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+  function handleTabKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) {
     let nextIndex: number | null = null;
     if (event.key === "ArrowRight") {
       nextIndex = (index + 1) % toolbox.length;
@@ -74,7 +90,7 @@ export function WorkshopBento() {
 
   return (
     <section
-      id="workshop"
+      id="stack"
       className="workshop-section"
       aria-labelledby="workshop-heading"
     >
@@ -84,12 +100,121 @@ export function WorkshopBento() {
             Inside the workshop
           </h2>
           <p className="section-aside">
-            Shipped builds, core tools, and Malang PKL availability.
+            Core stack, SMKN 4 background, and Malang availability.
           </p>
         </div>
 
         <div className="workshop-grid">
-          {/* Left 5-col stack: Built past grading + Interactive Daily toolbox */}
+          {/* Left column (DOM first = visual first on desktop & mobile): Interactive Daily Toolbox */}
+          <div className="workshop-col">
+            <section
+              className="bento-toolbox"
+              aria-labelledby="toolbox-heading"
+            >
+              <div>
+                <h3 id="toolbox-heading" className="bento-toolbox__title">
+                  Daily toolbox
+                </h3>
+                <p className="bento-toolbox__desc">
+                  Primary frameworks, databases, and test runners across shipped
+                  builds.
+                </p>
+                <p className="toolbox-cue">
+                  Select a stack to inspect matching projects
+                </p>
+
+                <div
+                  className="toolbox-tiles"
+                  role="tablist"
+                  aria-label="Inspect stack area"
+                >
+                  {toolbox.map((tool, index) => {
+                    const isActive = tool.id === activeToolId;
+                    return (
+                      <button
+                        key={tool.id}
+                        id={`toolbox-tab-${tool.id}`}
+                        ref={(el) => {
+                          tabRefs.current[index] = el;
+                        }}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-controls={`toolbox-panel-${tool.id}`}
+                        tabIndex={isActive ? 0 : -1}
+                        className={`toolbox-tile${isActive ? " toolbox-tile--active" : ""}`}
+                        onClick={() => setActiveToolId(tool.id)}
+                        onKeyDown={(event) => handleTabKeyDown(event, index)}
+                      >
+                        <span className="toolbox-tile__code">{tool.code}</span>
+                        <span className="toolbox-tile__label">
+                          {tool.shortLabel}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {toolbox.map((tool) => {
+                const isActive = tool.id === activeToolId;
+                const linkedFeatured = featuredProjects.filter((project) =>
+                  tool.projectSlugs.includes(project.slug),
+                );
+                const linkedSide = tool.sideProjectTitle
+                  ? secondaryProjects.find(
+                      (p) => p.title === tool.sideProjectTitle,
+                    )
+                  : undefined;
+
+                return (
+                  <div
+                    key={tool.id}
+                    id={`toolbox-panel-${tool.id}`}
+                    role="tabpanel"
+                    aria-labelledby={`toolbox-tab-${tool.id}`}
+                    hidden={!isActive}
+                    className="toolbox-detail"
+                  >
+                    <div className="toolbox-detail__tools">
+                      {tool.pairedTools.map((item) => (
+                        <span key={item} className="toolbox-detail__tool">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="toolbox-detail__note">{tool.summary}</p>
+                    <div className="toolbox-detail__links">
+                      {linkedSide ? (
+                        <a
+                          href={linkedSide.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-link"
+                        >
+                          <span>Inspect {linkedSide.title} on GitHub</span>
+                          <ArrowUpRightIcon width={14} height={14} />
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : null}
+                      {linkedFeatured.map((project) => (
+                        <Link
+                          key={project.slug}
+                          href={`/projects/${project.slug}/`}
+                          prefetch={false}
+                          className="inline-link"
+                        >
+                          Inspect {project.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </section>
+          </div>
+
+          {/* Right column: Built past grading + Reach out for PKL or junior roles */}
           <div className="workshop-col">
             <article className="bento-bio">
               <div>
@@ -108,149 +233,15 @@ export function WorkshopBento() {
                 </div>
               </div>
 
-              <div className="stage-pass" aria-label="School and stage speaking note">
-                <p className="stage-pass__meta">Malang, WIB</p>
+              <div
+                className="stage-pass"
+                aria-label="School and stage speaking note"
+              >
                 <p className="stage-pass__school">{profile.school}</p>
                 <p className="stage-pass__detail">
-                  Stage speaker in English Storytelling and News Anchor.
+                  Malang, WIB · Stage speaker in English Storytelling and News
+                  Anchor.
                 </p>
-              </div>
-            </article>
-
-            <section
-              id="stack"
-              className="bento-toolbox"
-              aria-labelledby="toolbox-heading"
-            >
-              <div>
-                <h3 id="toolbox-heading" className="bento-toolbox__title">
-                  Daily toolbox
-                </h3>
-                <p className="bento-toolbox__desc">
-                  Primary frameworks, databases, and test runners across my shipped builds.
-                </p>
-                <p className="toolbox-cue">
-                  Select a stack to inspect shipped builds
-                </p>
-
-                <div
-                  className="toolbox-tiles"
-                  role="tablist"
-                  aria-label="Inspect stack area"
-                >
-                  {toolbox.map((tool, index) => {
-                    const isActive = tool.id === activeTool.id;
-                    return (
-                      <button
-                        key={tool.id}
-                        id={`toolbox-tab-${tool.id}`}
-                        ref={(el) => {
-                          tabRefs.current[index] = el;
-                        }}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        aria-controls={`toolbox-panel-${tool.id}`}
-                        tabIndex={isActive ? 0 : -1}
-                        className={`toolbox-tile${isActive ? " toolbox-tile--active" : ""}`}
-                        onClick={() => setActiveToolId(tool.id)}
-                        onKeyDown={(event) => handleTabKeyDown(event, index)}
-                      >
-                        <span className="toolbox-tile__code">{tool.code}</span>
-                        <span className="toolbox-tile__label">{tool.shortLabel}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div
-                id={`toolbox-panel-${activeTool.id}`}
-                role="tabpanel"
-                aria-labelledby={`toolbox-tab-${activeTool.id}`}
-                className="toolbox-detail"
-                aria-live="polite"
-              >
-                <div className="toolbox-detail__tools">
-                  {activeTool.pairedTools.map((item) => (
-                    <span key={item} className="toolbox-detail__tool">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-                <p className="toolbox-detail__note">{activeTool.summary}</p>
-                <div className="toolbox-detail__links">
-                  {linkedFeatured.map((project) => (
-                    <Link
-                      key={project.slug}
-                      href={`/projects/${project.slug}/`}
-                      prefetch={false}
-                      className="inline-link"
-                    >
-                      Inspect {project.title}
-                    </Link>
-                  ))}
-                  {linkedSide ? (
-                    <a
-                      href={linkedSide.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-link"
-                    >
-                      Inspect {linkedSide.title} on GitHub
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            </section>
-          </div>
-
-          {/* Right 7-col stack: Flagship Denim-Blue Shin Joy Spa + Live WIB Availability */}
-          <div className="workshop-col workshop-col--right">
-            <article id="projects" className="bento-flagship">
-              <div className="bento-flagship__head">
-                <div>
-                  <h3 className="bento-flagship__title">
-                    Shin Joy Spa: room locks and two-way Telegram
-                  </h3>
-                  <p className="bento-flagship__meta">{shinJoy.cardContext}</p>
-                </div>
-                <span className="bento-flagship__year tabular">
-                  {shinJoy.period}
-                </span>
-              </div>
-
-              <Link
-                href={`/projects/${shinJoy.slug}/`}
-                prefetch={false}
-                className="bento-flagship__media"
-                aria-label="Open Shin Joy Spa engineering case study"
-              >
-                <img
-                  src="/images/shin-joy-booking-live.webp"
-                  srcSet="/images/shin-joy-booking-live-640.webp 640w, /images/shin-joy-booking-live.webp 1120w"
-                  sizes="(max-width: 1080px) 90vw, 590px"
-                  width={1120}
-                  height={644}
-                  alt="Shin Joy Spa live reservation form and December 2026 slot checker"
-                  className="bento-flagship__img"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </Link>
-
-              <div className="bento-flagship__foot">
-                <p className="bento-flagship__summary">
-                  Bilingual Laravel + Vue 3 booking engine with MySQL REPEATABLE-READ
-                  isolation, 2s transactional outbox, and PHPUnit 80% + Playwright E2E.
-                </p>
-                <Link
-                  href={`/projects/${shinJoy.slug}/`}
-                  prefetch={false}
-                  className="btn btn--on-blue"
-                >
-                  Read case study
-                </Link>
               </div>
             </article>
 
@@ -261,16 +252,16 @@ export function WorkshopBento() {
                   <span>{profile.availability}</span>
                 </p>
                 <h3 className="bento-schedule__title">
-                  Schedule an internship chat
+                  Reach out for PKL or junior roles
                 </h3>
                 <p className="bento-schedule__text">
-                  Available from Malang (WIB) for vocational PKL placements or
-                  junior web engineering roles.
+                  Copy my email or Discord below, or launch your mail app for
+                  vocational PKL placements and junior engineering chats.
                 </p>
                 <div className="bento-schedule__actions">
                   <CopyAction
                     value={profile.email}
-                    label={profile.email}
+                    label={`Copy ${profile.email}`}
                     ariaLabel="Copy email address"
                     copiedLabel="Email copied"
                     variant="secondary"
@@ -279,7 +270,7 @@ export function WorkshopBento() {
                   />
                   <CopyAction
                     value={profile.discord}
-                    label={`Discord: ${profile.discord}`}
+                    label={`Copy Discord: ${profile.discord}`}
                     ariaLabel="Copy Discord handle"
                     copiedLabel="Discord copied"
                     variant="secondary"
@@ -294,15 +285,15 @@ export function WorkshopBento() {
                 aria-label="Malang WIB availability"
               >
                 <p className="wib-availability__head">Local time · Malang</p>
-                <p className="wib-availability__time tabular">{wibTime}</p>
-                <p className="wib-availability__hours">
-                  Mon-Fri · 09:00-17:00 WIB
+                <p className="wib-availability__time tabular">
+                  {clock.timeLabel}
                 </p>
+                <p className="wib-availability__hours">{clock.windowStatus}</p>
                 <a
-                  href="mailto:Ajaarpan2@gmail.com?subject=PKL%20%2F%20Junior%20Developer%20Inquiry"
+                  href={PKL_INQUIRY_MAILTO}
                   className="btn btn--primary btn--sm wib-availability__cta"
                 >
-                  Send PKL inquiry
+                  Open email inquiry
                 </a>
               </div>
             </article>

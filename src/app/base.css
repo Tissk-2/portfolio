@@ -33,7 +33,17 @@ body {
 h1,
 h2,
 h3,
-h4,
+h4 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+}
+
 p,
 figure,
 blockquote,
@@ -94,6 +104,7 @@ button:disabled,
   border-radius: 4px;
 }
 
+.flagship-stage :focus-visible,
 .bento-flagship :focus-visible,
 .highlight-card :focus-visible {
   outline-color: var(--bg-surface);

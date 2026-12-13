@@ -23,6 +23,9 @@ export interface ToolboxItem {
   sideProjectTitle?: string;
 }
 
+export const PKL_INQUIRY_MAILTO =
+  "mailto:Ajaarpan2@gmail.com?subject=PKL%20%2F%20Junior%20Developer%20Inquiry";
+
 export const profile = {
   fullName: "Arfan Akbar Dwinarta",
   shortName: "Arfan",
@@ -98,10 +101,10 @@ export const profile = {
     {
       id: "flutter-web",
       code: "FL",
-      label: "Flutter & Web",
-      shortLabel: "Flutter",
+      label: "Mobile & Web Shipping",
+      shortLabel: "Mobile & Web",
       summary:
-        "Cross-platform Dart mobile apps with audio playback plus static web deployments on Vercel and GitHub Pages.",
+        "Flutter and Dart mobile apps with audio playback (SuaRasa), plus static web deployments on Vercel and GitHub Pages.",
       pairedTools: [
         "Flutter",
         "Dart",

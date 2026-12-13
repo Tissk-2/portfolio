@@ -389,6 +389,13 @@ export default async function ProjectCaseStudyPage({
               >
                 Back to all projects
               </Link>
+              <Link
+                href="/resume/"
+                prefetch={false}
+                className="inline-link"
+              >
+                Open printable resume
+              </Link>
             </div>
           </div>
 

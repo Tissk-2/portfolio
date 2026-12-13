@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyAction } from "@/components/CopyAction";
-import { ArrowUpRightIcon } from "@/components/Icons";
 import { PrintResumeButton } from "@/components/PrintResumeButton";
 import { profile } from "@/data/profile";
 import { featuredProjects, secondaryProjects } from "@/data/projects";
@@ -76,23 +75,14 @@ export default function ResumePage() {
                 variant="secondary"
                 size="sm"
               />
-              <a
-                href={profile.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn--secondary btn--sm"
-              >
-                <span>GitHub</span>
-                <ArrowUpRightIcon width={14} height={14} />
-              </a>
+              <PrintResumeButton size="sm" variant="secondary" />
               <a
                 href="/arfan-akbar-dwinarta-resume.pdf"
                 download="Arfan-Akbar-Dwinarta-Resume.pdf"
-                className="btn btn--secondary btn--sm"
+                className="btn btn--primary btn--sm"
               >
                 Download PDF
               </a>
-              <PrintResumeButton size="sm" />
             </div>
           </div>
 
@@ -198,7 +188,7 @@ export default function ResumePage() {
           </div>
 
           <div>
-            <h2 className="section-heading">Side builds and contact</h2>
+            <h2 className="section-heading">Side builds</h2>
             <ul className="resume-sublist">
               {secondaryProjects.map((item) => (
                 <li key={item.title}>
@@ -221,17 +211,6 @@ export default function ResumePage() {
                 </li>
               ))}
             </ul>
-
-            <div className="resume-contact-strip no-print">
-              <a href={`mailto:${profile.email}`}>Email: {profile.email}</a>
-              <span>Discord: {profile.discord}</span>
-              <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-                GitHub: github.com/{profile.githubUsername}
-              </a>
-              <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
-                LinkedIn profile
-              </a>
-            </div>
           </div>
         </div>
       </section>

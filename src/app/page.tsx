@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CopyAction } from "@/components/CopyAction";
 import { ArrowUpRightIcon } from "@/components/Icons";
 import { WorkshopBento } from "@/components/WorkshopBento";
-import { profile } from "@/data/profile";
+import { PKL_INQUIRY_MAILTO, profile } from "@/data/profile";
 import { featuredProjects, secondaryProjects } from "@/data/projects";
 import { absoluteUrl, serializeJsonLd } from "@/lib/site";
 
@@ -75,7 +76,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }}
       />
-      {/* Section 1: Centered Hero + Soft Ice-Sky Fanned 3-Build Collage */}
+      {/* Section 1: Centered Hero + Desktop Ice-Sky Fanned 3-Build Collage */}
       <section className="hero" aria-labelledby="hero-heading">
         <div className="band-inner">
           <h1 id="hero-heading" className="hero__headline">
@@ -90,11 +91,11 @@ export default function HomePage() {
           </p>
           <div className="hero__actions">
             <Link
-              href={`/projects/${shinJoy.slug}/`}
+              href="/#projects"
               prefetch={false}
               className="btn btn--primary"
             >
-              Inspect Shin Joy Spa
+              Explore featured builds
             </Link>
             <Link
               href="/resume/"
@@ -103,7 +104,7 @@ export default function HomePage() {
               Open printable resume
             </Link>
             <a
-              href={`mailto:${profile.email}`}
+              href={PKL_INQUIRY_MAILTO}
               className="btn btn--secondary hero__mobile-email"
             >
               Email Arfan
@@ -133,7 +134,10 @@ export default function HomePage() {
               decoding="async"
               className="collage-card__img"
             />
-            <span className="collage-card__tag">Grafidu · Team of 5</span>
+            <span className="collage-card__tag">
+              <span>Grafidu · Team of 5</span>
+              <ArrowUpRightIcon width={12} height={12} />
+            </span>
           </Link>
 
           <Link
@@ -145,14 +149,17 @@ export default function HomePage() {
             <img
               src={shinJoy.cover.src}
               srcSet={shinJoy.cover.srcSet}
-              sizes="(max-width: 679px) 92vw, (max-width: 1080px) 42vw, 420px"
+              sizes="(max-width: 679px) 1px, (max-width: 1080px) 42vw, 420px"
               width={shinJoy.cover.width}
               height={shinJoy.cover.height}
               alt={shinJoy.cover.alt}
               fetchPriority="high"
               className="collage-card__img"
             />
-            <span className="collage-card__tag">Shin Joy Spa · Solo client</span>
+            <span className="collage-card__tag">
+              <span>Shin Joy Spa · Solo client</span>
+              <ArrowUpRightIcon width={12} height={12} />
+            </span>
           </Link>
 
           <Link
@@ -171,28 +178,98 @@ export default function HomePage() {
               decoding="async"
               className="collage-card__img"
             />
-            <span className="collage-card__tag">Sinom ARA · Solo</span>
+            <span className="collage-card__tag">
+              <span>Sinom ARA · Solo</span>
+              <ArrowUpRightIcon width={12} height={12} />
+            </span>
           </Link>
         </div>
 
-        <p className="collage-stage__caption collage-stage__caption--desktop">
-          Left to right: Grafidu vocational LMS, Shin Joy Spa booking engine,
-          and Sinom ARA storefront.
-        </p>
-        <p className="collage-stage__caption collage-stage__caption--mobile">
-          Shin Joy Spa bilingual storefront.
+        <p className="collage-stage__caption">
+          Select any preview to inspect its engineering case study.
         </p>
       </section>
 
-      {/* Section 2: Inside the workshop (5/7 Asymmetric Bento) */}
-      <WorkshopBento />
-
-      {/* Section 3: Full-Width Cool Mist Editorial Split (Grafidu) */}
+      {/* Section 2: Featured Builds (Flagship Shin Joy Spa -> Grafidu -> Sinom ARA & ALNU) */}
       <section
-        id="grafidu"
-        className="grafidu-band"
-        aria-labelledby="grafidu-heading"
+        id="projects"
+        className="projects-lead"
+        aria-labelledby="projects-heading"
       >
+        <div className="band-inner">
+          <div className="section-bar">
+            <h2 id="projects-heading" className="section-heading">
+              Featured builds
+            </h2>
+            <p className="section-aside">
+              Solo client software, competition entries, and live web builds.
+            </p>
+          </div>
+
+          <article className="flagship-stage">
+            <Link
+              href={`/projects/${shinJoy.slug}/`}
+              prefetch={false}
+              className="flagship-stage__media"
+              aria-label="Open Shin Joy Spa engineering case study"
+            >
+              <img
+                src="/images/shin-joy-schedule-card.webp"
+                srcSet="/images/shin-joy-schedule-card-640.webp 640w, /images/shin-joy-schedule-card.webp 1024w"
+                sizes="(max-width: 1080px) 92vw, 620px"
+                width={1024}
+                height={590}
+                alt="Shin Joy Spa admin room schedule showing Anggrek suite reservations and cleaning buffers"
+                className="flagship-stage__img"
+                decoding="async"
+              />
+            </Link>
+
+            <div className="flagship-stage__copy">
+              <div className="flagship-stage__head">
+                <h3 className="flagship-stage__title">
+                  Shin Joy Spa: room locks and two-way Telegram
+                </h3>
+                <span className="flagship-stage__year tabular">
+                  {shinJoy.period}
+                </span>
+              </div>
+              <p className="flagship-stage__meta">{shinJoy.cardContext}</p>
+              <p className="flagship-stage__body">
+                Bilingual Laravel and Vue 3 booking platform serializing room
+                approvals under MySQL REPEATABLE-READ isolation, paired with a
+                2-second transactional outbox and verified Telegram staff
+                webhooks.
+              </p>
+              <p className="flagship-stage__spec">
+                PHP 8.4 · Laravel · Vue 3 · MySQL · PHPUnit 80% · Playwright E2E
+              </p>
+              <div className="flagship-stage__actions">
+                <Link
+                  href={`/projects/${shinJoy.slug}/`}
+                  prefetch={false}
+                  className="btn btn--on-blue"
+                >
+                  Read Shin Joy Spa case study
+                </Link>
+                <a
+                  href={shinJoy.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-link inline-link--on-blue"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRightIcon width={15} height={15} />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* Featured #2: Full-Width Cool Mist Editorial Split (Grafidu) */}
+      <section id="grafidu" className="grafidu-band" aria-labelledby="grafidu-heading">
         <div className="band-inner grafidu-split">
           <Link
             href={`/projects/${grafidu.slug}/`}
@@ -214,15 +291,15 @@ export default function HomePage() {
           </Link>
 
           <div>
-            <h2 id="grafidu-heading" className="grafidu-copy__title">
+            <h3 id="grafidu-heading" className="grafidu-copy__title">
               {grafidu.title}
-            </h2>
+            </h3>
             <p className="card-context">{grafidu.cardContext}</p>
             <p className="grafidu-copy__body">
-              5-person vocational competition LMS built for XI RPL classes.
-              Students track grades and assignments while teachers manage classes
-              and generate quizzes through a loopback-only 9Router AI gateway
-              with per-user concurrency limits.
+              Vocational LMS built for XI RPL classes where students track
+              grades and assignments while teachers manage grading queues and
+              generate quizzes via a loopback-only 9Router gateway with
+              per-user rate limits.
             </p>
             <p className="mono-spec">
               Next.js App Router · TypeScript · PostgreSQL (postgres.js) ·
@@ -244,13 +321,14 @@ export default function HomePage() {
               >
                 <span>GitHub</span>
                 <ArrowUpRightIcon width={15} height={15} />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 4: Open Asymmetric 60/40 Hairline Duo (Sinom ARA + ALNU) */}
+      {/* Featured #3 & #4: Open 50/50 Hairline Duo (Sinom ARA + ALNU) */}
       <section
         className="duo-section"
         aria-label="Sinom ARA and ALNU featured projects"
@@ -277,7 +355,7 @@ export default function HomePage() {
             </Link>
 
             <div className="duo-item__head">
-              <h2 className="duo-item__title">{sinomAra.title}</h2>
+              <h3 className="duo-item__title">{sinomAra.title}</h3>
               <span className="duo-item__stack">
                 Next.js 16 · React 19 · Framer Motion
               </span>
@@ -285,10 +363,9 @@ export default function HomePage() {
             <p className="card-context">{sinomAra.cardContext}</p>
 
             <p className="duo-item__desc">
-              Solo retail ordering and reseller storefront built for ARA Sinom
-              Malang (unlaunched), paired with an isolated Framer Motion
-              choreography lab live on Vercel and checked with Vitest and
-              Playwright.
+              Retail ordering and reseller partnership tiers for ARA Sinom,
+              isolated from a live Framer Motion choreography experiment hosted
+              on Vercel and verified with Vitest and Playwright.
             </p>
 
             <div className="duo-item__links">
@@ -308,6 +385,7 @@ export default function HomePage() {
                 >
                   <span>Visit Vercel experiment</span>
                   <ArrowUpRightIcon width={14} height={14} />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : null}
             </div>
@@ -334,7 +412,7 @@ export default function HomePage() {
             </Link>
 
             <div className="duo-item__head">
-              <h2 className="duo-item__title">{alnu.title}</h2>
+              <h3 className="duo-item__title">{alnu.title}</h3>
               <span className="duo-item__stack">
                 HTML5 · CSS · JS · PHP · SQL
               </span>
@@ -342,9 +420,9 @@ export default function HomePage() {
             <p className="card-context">{alnu.cardContext}</p>
 
             <p className="duo-item__desc">
-              2-person Indonesian flora and fauna catalog kept live on GitHub
-              Pages with wildlife audio, extended by a separate modular PHP and
-              SQL backend for auth, avatar uploads, likes, comments, and quizzes.
+              Indonesian flora and fauna catalog with embedded wildlife audio on
+              GitHub Pages, extended by a separate PHP and SQL backend for auth,
+              avatar uploads, likes, comments, and quizzes.
             </p>
 
             <div className="duo-item__links">
@@ -364,6 +442,7 @@ export default function HomePage() {
                 >
                   <span>Open GitHub Pages</span>
                   <ArrowUpRightIcon width={14} height={14} />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : null}
             </div>
@@ -371,7 +450,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 5: Soft Ice-Sky Horizontal Side Builds Shelf */}
+      {/* Section 3: Inside the Workshop (#stack, Bio, Malang Availability) */}
+      <WorkshopBento />
+
+      {/* Section 4: Soft Ice-Sky Horizontal Side Builds Shelf */}
       <section className="side-shelf" aria-labelledby="side-builds-heading">
         <div className="band-inner side-shelf__grid">
           <div>
@@ -385,57 +467,112 @@ export default function HomePage() {
           </div>
 
           <ul className="side-list">
-            {secondaryProjects.map((item) => (
-              <li key={item.title} className="side-row">
-                <a
-                  href={item.liveUrl ?? item.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="side-row__thumb"
-                  aria-label={`Open ${item.title}`}
-                >
-                  <img
-                    src={item.thumb.src}
-                    width={item.thumb.width}
-                    height={item.thumb.height}
-                    alt={item.thumb.alt}
-                    className="side-row__img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
+            {secondaryProjects.map((item) => {
+              const primaryHref = item.liveUrl ?? item.repoUrl;
+              return (
+                <li key={item.title} className="side-row">
+                  <a
+                    href={primaryHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="side-row__thumb"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <img
+                      src={item.thumb.src}
+                      width={item.thumb.width}
+                      height={item.thumb.height}
+                      alt=""
+                      className="side-row__img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
 
-                <div className="side-row__meta">
-                  <h3 className="side-row__title">{item.title}</h3>
-                  <p className="side-row__desc">{item.shortLine}</p>
-                  <div className="side-row__links">
-                    <a
-                      href={item.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-link"
-                    >
-                      <span>Source</span>
-                      <ArrowUpRightIcon width={13} height={13} />
-                    </a>
-                    {item.liveUrl ? (
+                  <div className="side-row__meta">
+                    <h3 className="side-row__title">
                       <a
-                        href={item.liveUrl}
+                        href={primaryHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-link inline-link--muted"
+                        className="side-row__title-link"
                       >
-                        <span>Live app</span>
-                        <ArrowUpRightIcon width={13} height={13} />
+                        {item.title}
+                        <span className="sr-only"> (opens in a new tab)</span>
                       </a>
-                    ) : null}
+                    </h3>
+                    <p className="side-row__desc">{item.shortLine}</p>
+                    <div className="side-row__links">
+                      <a
+                        href={item.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-link"
+                      >
+                        <span>Source</span>
+                        <ArrowUpRightIcon width={13} height={13} />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                      {item.liveUrl ? (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-link inline-link--muted"
+                        >
+                          <span>Live app</span>
+                          <ArrowUpRightIcon width={13} height={13} />
+                          <span className="sr-only">
+                            {" "}
+                            (opens in a new tab)
+                          </span>
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
 
-                <span className="side-row__stack">{item.stackCompact}</span>
-              </li>
-            ))}
+                  <span className="side-row__stack">{item.stackCompact}</span>
+                </li>
+              );
+            })}
           </ul>
+        </div>
+      </section>
+
+      {/* Section 5: Closing PKL & Resume Band */}
+      <section className="closing-band" aria-labelledby="closing-heading">
+        <div className="band-inner closing-band__inner">
+          <div>
+            <h2 id="closing-heading" className="closing-band__title">
+              Hiring for a PKL internship or junior full-stack role?
+            </h2>
+            <p className="closing-band__desc">
+              Available from Malang (WIB) for remote or on-site web engineering
+              teams. Grab the one-page PDF resume or copy my email directly.
+            </p>
+          </div>
+
+          <div className="closing-band__actions">
+            <Link
+              href="/resume/"
+              prefetch={false}
+              className="btn btn--primary"
+            >
+              Open printable resume
+            </Link>
+            <CopyAction
+              value={profile.email}
+              label={`Copy ${profile.email}`}
+              ariaLabel="Copy email address"
+              copiedLabel="Email copied"
+              variant="secondary"
+              mono
+            />
+            <a href={PKL_INQUIRY_MAILTO} className="inline-link">
+              Open email app
+            </a>
+          </div>
         </div>
       </section>
     </main>
