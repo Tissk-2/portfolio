@@ -7,7 +7,9 @@ import {
   ArrowUpRightIcon,
   CheckIcon,
 } from "@/components/Icons";
+import { profile } from "@/data/profile";
 import { featuredProjects, getFeaturedProject } from "@/data/projects";
+import { absoluteUrl, serializeJsonLd } from "@/lib/site";
 
 export function generateStaticParams() {
   return featuredProjects.map((project) => ({ slug: project.slug }));
@@ -23,12 +25,18 @@ export async function generateMetadata({
   if (!project) {
     return { title: "Project not found" };
   }
+  const pagePath = `/projects/${project.slug}/`;
   return {
     title: project.title,
     description: project.oneLiner,
+    alternates: {
+      canonical: pagePath,
+    },
     openGraph: {
-      title: `${project.title} · Arfan Akbar Dwinarta`,
+      title: `${project.title} · ${profile.fullName}`,
       description: project.oneLiner,
+      url: pagePath,
+      type: "article",
       images: [
         {
           url: project.cover.src,
@@ -37,6 +45,12 @@ export async function generateMetadata({
           alt: project.cover.alt,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} · ${profile.fullName}`,
+      description: project.oneLiner,
+      images: [project.cover.src],
     },
   };
 }
@@ -55,9 +69,59 @@ export default async function ProjectCaseStudyPage({
     featuredProjects[(currentIndex + 1) % featuredProjects.length];
   const heroShot = project.gallery[0] ?? project.cover;
   const hasLongPills = project.highlightCard.pills.some((p) => p.length > 6);
+  const projectUrl = absoluteUrl(`/projects/${project.slug}/`);
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        name: project.title,
+        description: project.oneLiner,
+        url: projectUrl,
+        codeRepository: project.repoUrl,
+        ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
+        image: absoluteUrl(project.cover.src),
+        programmingLanguage: project.stackList,
+        dateCreated: project.year,
+        author: {
+          "@type": "Person",
+          "@id": absoluteUrl("/#person"),
+          name: profile.fullName,
+          url: absoluteUrl("/"),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: absoluteUrl("/#projects"),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.title,
+            item: projectUrl,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <main id="main" tabIndex={-1} className="shell-main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectJsonLd) }}
+      />
       {/* Split Case Study Header + 2x2 Spec Ledger */}
       <header className="case-hero">
         <div className="band-inner">

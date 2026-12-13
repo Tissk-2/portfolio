@@ -3,6 +3,7 @@ import { Fira_Sans, JetBrains_Mono, Onest } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { profile } from "@/data/profile";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const onest = Onest({
@@ -25,10 +26,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ??
-      "https://portfolio-six-gold-3soij75zbk.vercel.app",
-  ),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   title: {
     default: `${profile.fullName} · Full-Stack Developer`,
     template: `%s · ${profile.fullName}`,
@@ -36,6 +41,8 @@ export const metadata: Metadata = {
   description:
     "Portfolio of Arfan Akbar Dwinarta, a Class XI software engineering student at SMKN 4 Malang shipping Laravel backends, Next.js interfaces, PostgreSQL schemas, and Flutter apps.",
   openGraph: {
+    siteName: `${profile.fullName} Portfolio`,
+    url: "/",
     title: `${profile.fullName} · Full-Stack Developer`,
     description:
       "Full-stack Laravel, Next.js, PostgreSQL, and Flutter builds from Malang, Indonesia.",

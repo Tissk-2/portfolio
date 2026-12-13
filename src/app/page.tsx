@@ -1,14 +1,80 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@/components/Icons";
 import { WorkshopBento } from "@/components/WorkshopBento";
 import { profile } from "@/data/profile";
 import { featuredProjects, secondaryProjects } from "@/data/projects";
+import { absoluteUrl, serializeJsonLd } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   const [shinJoy, grafidu, sinomAra, alnu] = featuredProjects;
+  const sameAs = profile.socials
+    .map((item) => item.href)
+    .filter(
+      (href): href is string =>
+        typeof href === "string" && href.startsWith("https://"),
+    );
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": absoluteUrl("/#person"),
+        name: profile.fullName,
+        alternateName: profile.handle,
+        url: absoluteUrl("/"),
+        image: absoluteUrl("/images/og-cover.jpg"),
+        email: `mailto:${profile.email}`,
+        jobTitle: profile.role,
+        affiliation: {
+          "@type": "EducationalOrganization",
+          name: profile.school,
+        },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Malang",
+          addressCountry: "ID",
+        },
+        sameAs,
+        knowsAbout: [
+          "Laravel",
+          "PHP 8.4",
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Vue 3",
+          "PostgreSQL",
+          "MySQL",
+          "Flutter",
+          "Playwright",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": absoluteUrl("/#website"),
+        name: `${profile.fullName} Portfolio`,
+        url: absoluteUrl("/"),
+        description:
+          "Portfolio of Arfan Akbar Dwinarta, Class XI Software Engineering student at SMKN 4 Malang shipping Laravel, Next.js, PostgreSQL, and Flutter builds.",
+        author: {
+          "@id": absoluteUrl("/#person"),
+        },
+      },
+    ],
+  };
 
   return (
     <main id="main" tabIndex={-1} className="shell-main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }}
+      />
       {/* Section 1: Centered Hero + Soft Ice-Sky Fanned 3-Build Collage */}
       <section className="hero" aria-labelledby="hero-heading">
         <div className="band-inner">

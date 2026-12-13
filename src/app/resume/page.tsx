@@ -5,16 +5,53 @@ import { ArrowUpRightIcon } from "@/components/Icons";
 import { PrintResumeButton } from "@/components/PrintResumeButton";
 import { profile } from "@/data/profile";
 import { featuredProjects, secondaryProjects } from "@/data/projects";
+import { absoluteUrl, serializeJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resume",
   description:
     "Printable one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
+  alternates: {
+    canonical: "/resume/",
+  },
+  openGraph: {
+    title: `Resume · ${profile.fullName}`,
+    description:
+      "Printable one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
+    url: "/resume/",
+    type: "profile",
+  },
 };
 
 export default function ResumePage() {
+  const resumeJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: absoluteUrl("/resume/"),
+    name: `Resume · ${profile.fullName}`,
+    description:
+      "Printable one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
+    mainEntity: {
+      "@type": "Person",
+      "@id": absoluteUrl("/#person"),
+      name: profile.fullName,
+      jobTitle: profile.role,
+      url: absoluteUrl("/"),
+      email: `mailto:${profile.email}`,
+      affiliation: {
+        "@type": "EducationalOrganization",
+        name: profile.school,
+      },
+      sameAs: [profile.githubUrl, profile.linkedinUrl],
+    },
+  };
+
   return (
     <main id="main" tabIndex={-1} className="shell-main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(resumeJsonLd) }}
+      />
       {/* Identity Header + Action Controls + 3-Column Ledger */}
       <header className="resume-header">
         <div className="band-inner">
