@@ -94,7 +94,7 @@ export default function HomePage() {
               prefetch={false}
               className="btn btn--primary"
             >
-              Inspect flagship booking engine
+              Inspect Shin Joy Spa
             </Link>
             <Link
               href="/resume/"
@@ -133,7 +133,7 @@ export default function HomePage() {
               decoding="async"
               className="collage-card__img"
             />
-            <span className="collage-card__tag">Grafidu LMS</span>
+            <span className="collage-card__tag">Grafidu · Team of 5</span>
           </Link>
 
           <Link
@@ -152,7 +152,7 @@ export default function HomePage() {
               fetchPriority="high"
               className="collage-card__img"
             />
-            <span className="collage-card__tag">Shin Joy Spa</span>
+            <span className="collage-card__tag">Shin Joy Spa · Solo client</span>
           </Link>
 
           <Link
@@ -171,7 +171,7 @@ export default function HomePage() {
               decoding="async"
               className="collage-card__img"
             />
-            <span className="collage-card__tag">Sinom ARA</span>
+            <span className="collage-card__tag">Sinom ARA · Solo</span>
           </Link>
         </div>
 
@@ -217,15 +217,16 @@ export default function HomePage() {
             <h2 id="grafidu-heading" className="grafidu-copy__title">
               {grafidu.title}
             </h2>
+            <p className="card-context">{grafidu.cardContext}</p>
             <p className="grafidu-copy__body">
-              Vocational learning management system built for XI RPL classes.
-              Students track grades, assignments, and announcements while
-              teachers manage classes and generate subject-grounded AI study
-              guidance.
+              5-person vocational competition LMS built for XI RPL classes.
+              Students track grades and assignments while teachers manage classes
+              and generate quizzes through a loopback-only 9Router AI gateway
+              with per-user concurrency limits.
             </p>
             <p className="mono-spec">
               Next.js App Router · TypeScript · PostgreSQL (postgres.js) ·
-              Hashed sessions · Server Actions
+              9Router · Hashed sessions
             </p>
             <div className="grafidu-copy__actions">
               <Link
@@ -281,12 +282,13 @@ export default function HomePage() {
                 Next.js 16 · React 19 · Framer Motion
               </span>
             </div>
+            <p className="card-context">{sinomAra.cardContext}</p>
 
             <p className="duo-item__desc">
-              Retail ordering and reseller partnership storefront for a
-              traditional herbal drink brand, paired with a live Framer Motion
-              choreography experiment hosted on Vercel and checked with Vitest
-              and Playwright.
+              Solo retail ordering and reseller storefront built for ARA Sinom
+              Malang (unlaunched), paired with an isolated Framer Motion
+              choreography lab live on Vercel and checked with Vitest and
+              Playwright.
             </p>
 
             <div className="duo-item__links">
@@ -337,11 +339,12 @@ export default function HomePage() {
                 HTML5 · CSS · JS · PHP · SQL
               </span>
             </div>
+            <p className="card-context">{alnu.cardContext}</p>
 
             <p className="duo-item__desc">
-              Indonesian archipelago flora and fauna catalog live on GitHub
-              Pages with wildlife audio clips, extended by a standalone PHP and
-              SQL backend for auth, uploads, likes, comments, and quizzes.
+              2-person Indonesian flora and fauna catalog kept live on GitHub
+              Pages with wildlife audio, extended by a separate modular PHP and
+              SQL backend for auth, avatar uploads, likes, comments, and quizzes.
             </p>
 
             <div className="duo-item__links">

@@ -95,8 +95,11 @@ export function WorkshopBento() {
               <div>
                 <h3 className="bento-bio__title">Built past grading</h3>
                 <p className="bento-bio__text">
-                  Most of my software starts as a Class XI RPL assignment at{" "}
-                  {profile.school} and keeps evolving into tested production tools.
+                  Most of my software starts as a Class XI RPL assignment or
+                  client brief in Malang and keeps evolving until the edge cases
+                  hold up: booking locks, AI rate limits, and repeatable tests.
+                  I am looking for a PKL or junior web team where I can ship
+                  full-stack features and learn from production code reviews.
                 </p>
                 <div className="bento-bio__link">
                   <Link href="/resume/" className="inline-link">
@@ -206,11 +209,14 @@ export function WorkshopBento() {
           <div className="workshop-col workshop-col--right">
             <article id="projects" className="bento-flagship">
               <div className="bento-flagship__head">
-                <h3 className="bento-flagship__title">
-                  Shin Joy Spa: room locks and two-way Telegram
-                </h3>
+                <div>
+                  <h3 className="bento-flagship__title">
+                    Shin Joy Spa: room locks and two-way Telegram
+                  </h3>
+                  <p className="bento-flagship__meta">{shinJoy.cardContext}</p>
+                </div>
                 <span className="bento-flagship__year tabular">
-                  {shinJoy.year}
+                  {shinJoy.period}
                 </span>
               </div>
 

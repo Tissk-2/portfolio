@@ -842,6 +842,14 @@
   color: var(--bg-surface);
 }
 
+.bento-flagship__meta {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--blue-soft-ink);
+}
+
 .bento-flagship__year {
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -1027,6 +1035,14 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--ink-primary);
+}
+
+.card-context {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--blue-ink);
 }
 
 .grafidu-copy__body {

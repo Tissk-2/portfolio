@@ -142,7 +142,7 @@ export default function ResumePage() {
               <li key={project.slug} className="resume-row">
                 <div className="resume-row__meta">
                   <span className="resume-row__year tabular">
-                    {project.year}
+                    {project.period}
                   </span>
                   <span className="resume-row__role">{project.role}</span>
                 </div>

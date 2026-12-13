@@ -44,6 +44,8 @@ export interface FeaturedProject {
   slug: string;
   title: string;
   year: string;
+  period: string;
+  cardContext: string;
   category: string;
   stackSummary: string;
   stackList: string[];
@@ -91,6 +93,8 @@ export const featuredProjects: FeaturedProject[] = [
     slug: "shin-joy-spa",
     title: "Shin Joy Spa",
     year: "2026",
+    period: "Aug-Dec 2026",
+    cardContext: "Solo full-stack · Built for a real Malang spa",
     category: "Full-stack booking platform",
     stackSummary: "PHP 8.4 · Laravel · Inertia · Vue 3 · MySQL · Playwright",
     stackList: [
@@ -103,12 +107,13 @@ export const featuredProjects: FeaturedProject[] = [
       "MySQL / SQLite",
       "Playwright & PHPUnit",
     ],
-    role: "Backend & Full-Stack",
-    context: "Bilingual spa reservation platform with admin scheduling and Telegram actions",
+    role: "Solo Full-Stack",
+    context:
+      "Solo client build for a real Malang spa: bilingual reservation platform, admin scheduling, and Telegram actions",
     oneLiner:
-      "Bilingual spa reservation and operations platform with MySQL REPEATABLE-READ room locks, transactional outbox queues, and verified two-way Telegram staff webhooks.",
+      "Solo full-stack reservation and operations platform built for a real Malang spa, using MySQL REPEATABLE-READ room locks, a 2s transactional outbox, and verified two-way Telegram staff webhooks.",
     nextSummary:
-      "Bilingual Laravel and Vue 3 booking engine with MySQL REPEATABLE-READ isolation, 2s transactional outbox, and two-way Telegram webhooks.",
+      "Solo client build for a real Malang spa: Laravel and Vue 3 booking engine with MySQL REPEATABLE-READ locks, 2s outbox, and two-way Telegram webhooks.",
     repoUrl: "https://github.com/Tissk-2/Shin-Joy-Spa-Website",
     cover: {
       src: "/images/shin-joy-storefront.webp",
@@ -149,30 +154,30 @@ export const featuredProjects: FeaturedProject[] = [
       },
     ],
     specs: [
-      { label: "Role", value: "Backend & Full-Stack" },
-      { label: "Stack", value: "Laravel · Vue 3 · MySQL" },
-      { label: "Concurrency", value: "REPEATABLE-READ locks" },
+      { label: "Ownership", value: "Solo · Full-Stack" },
+      { label: "Status", value: "Client build (real Malang spa)" },
+      { label: "Concurrency", value: "MySQL REPEATABLE-READ" },
       { label: "Verification", value: "PHPUnit 80% + Playwright" },
     ],
     overview:
-      "Shin Joy Spa needed more than a brochure page. Guests browse treatments in Indonesian or English, verify accounts by email, pick available dates and times, and wait for staff confirmation without double-booking a room.",
+      "Built solo for a real spa in Malang that needed bilingual online booking without risking double-booked treatment rooms. Fresh-server deployment runbooks were verified in November 2026; launch success is tracked by zero room double-bookings, staff confirmation turnaround from Telegram, and completed online reservations.",
     deepDive: [
       {
         id: "intake",
-        heading: "Online reservations and front-desk walk-ins in one ledger",
-        body: "Customers reserve online through email-verified accounts, while front-desk staff log walk-in, phone, and WhatsApp bookings from a single intake view supporting regular or VIP durations and therapist counts.",
+        heading: "One booking ledger across online guests and walk-ins",
+        body: "Reception handles phone, WhatsApp, and walk-in guests alongside email-verified online bookings. Putting every channel into a single intake schema prevented separate spreadsheets from clashing on Anggrek and Melati room availability.",
         galleryIndex: 1,
       },
       {
         id: "architecture",
-        heading: "Atomic room locking without blocking HTTP requests",
-        body: "HTTP requests never stall on SMTP or Telegram. Each booking writes an outbox delivery row inside the same database transaction while room approvals and maintenance windows serialize under MySQL REPEATABLE-READ isolation.",
+        heading: "Why a 2s DB outbox and pessimistic locks instead of Redis queues",
+        body: "I chose a MySQL transactional outbox polled every 2 seconds over adding Redis and Horizon so a single spa VPS has fewer services to monitor and HTTP requests never stall on SMTP or Telegram. For room approvals, pessimistic lockForUpdate() under MySQL REPEATABLE-READ beat optimistic version checks once multi-process tests in phpunit.concurrency.xml showed competing staff approvals racing on the same slot.",
         showSnippet: true,
       },
       {
         id: "schedule",
-        heading: "Room scheduling, cleaning buffers, and live Telegram actions",
-        body: "Verified two-way Telegram staff webhooks allow reception staff to confirm or decline bookings directly from chat, immediately updating Anggrek and Melati suite schedules with cleaning buffers. Updates are deduplicated per bot and update ID, rate-limited per sender, and checked with a secret header token.",
+        heading: "SQLite for fast tests, MySQL for live Telegram actions",
+        body: "Verified two-way Telegram webhooks let staff confirm or decline bookings from chat, updating suite schedules and cleaning buffers immediately. Keeping SQLite as the zero-config default made isolated Playwright E2E runs fast, while MySQL 8+ REPEATABLE-READ stays mandatory in production where concurrent webhook clicks execute.",
         galleryIndex: 2,
       },
     ],
@@ -225,30 +230,33 @@ export const featuredProjects: FeaturedProject[] = [
       pills: ["60s", "5m", "15m", "1h"],
     },
     resumeBullets: [
-      "Built bilingual ID/EN storefront, email-verified customer booking portal, and admin intake dashboard.",
-      "Serialized room locks under MySQL REPEATABLE-READ isolation with transactional outbox (2s poll, 5m lease) and two-way Telegram webhooks.",
-      "Verified with PHPUnit 80% line-coverage gate, multi-process concurrency suite, Vitest, vue-tsc, and Playwright SQLite E2E.",
+      "Solo client build for a real Malang spa: bilingual ID/EN storefront, email-verified booking portal, and unified walk-in/online admin dashboard.",
+      "Chose a MySQL transactional outbox (2s poll, 5m lease) over Redis/Horizon for single-VPS ops, with REPEATABLE-READ locks and two-way Telegram webhooks.",
+      "Verified with PHPUnit 80% line-coverage gate, multi-process concurrency suite, Vitest, vue-tsc, Playwright SQLite E2E, and a fresh-server deploy check.",
     ],
   },
   {
     slug: "grafidu",
     title: "Grafidu",
     year: "2026",
+    period: "Sep-Oct 2026",
+    cardContext: "Team of 5 · Competition entry · Self-hosted 9Router AI",
     category: "Vocational LMS with AI guidance",
-    stackSummary: "Next.js · TypeScript · PostgreSQL · Server Actions · Tailwind",
+    stackSummary: "Next.js · TypeScript · PostgreSQL · 9Router · Server Actions",
     stackList: [
       "Next.js (App Router)",
       "TypeScript 5",
       "PostgreSQL (postgres.js)",
+      "9Router (OpenAI-compatible)",
       "Server Actions",
       "Tailwind CSS v4",
     ],
-    role: "Full-Stack Web Developer",
-    context: "Vocational learning management system built for XI RPL students and teachers",
+    role: "Full-Stack (Team of 5)",
+    context: "5-person competition entry for a vocational LMS with self-hosted 9Router AI guidance",
     oneLiner:
-      "Vocational learning management system built for XI RPL classes, tying grades, teacher materials, assignments, and role-aware AI study guidance into one PostgreSQL workspace.",
+      "5-person software competition LMS for XI RPL classes, combining PostgreSQL grade tracking, hashed sessions, and a loopback-only 9Router AI gateway with per-user rate limits.",
     nextSummary:
-      "Role-split XI RPL student and teacher LMS built with Next.js App Router, shared postgres.js pool, hashed sessions, and AI study guidance.",
+      "5-person vocational competition LMS built with Next.js App Router, shared postgres.js pool, hashed sessions, and a loopback-only 9Router AI gateway.",
     repoUrl: "https://github.com/Tissk-2/Grafidu",
     cover: {
       src: "/images/grafidu-landing.webp",
@@ -277,7 +285,7 @@ export const featuredProjects: FeaturedProject[] = [
         height: 800,
         alt: "Grafidu teacher workspace showing XI RPL classes, student grade averages, and AI quiz prompts",
         caption:
-          "Teacher workspace surfacing class averages, ungraded submissions, and subject-grounded quiz generation.",
+          "Teacher workspace captured with competition demo seed data (Jessie Cooper) showing XI RPL averages, grading queues, and 9Router quiz prompts.",
       },
       {
         src: "/images/grafidu-student.webp",
@@ -285,61 +293,75 @@ export const featuredProjects: FeaturedProject[] = [
         height: 800,
         alt: "Grafidu student dashboard with calendar, subject grades, and AI recommendation panel",
         caption:
-          "Student dashboard linking subject averages, teacher classes, calendar tasks, and AI study prompts.",
+          "Student dashboard captured with demo seed data linking subject averages, class tasks, calendar deadlines, and 9Router study prompts.",
       },
     ],
     specs: [
-      { label: "Role", value: "Full-Stack Developer" },
-      { label: "Stack", value: "Next.js · TypeScript · Postgres" },
-      { label: "Data layer", value: "Shared postgres.js pool" },
-      { label: "Auth", value: "Hashed public.sessions" },
+      { label: "Ownership", value: "Team of 5 · Full-Stack" },
+      { label: "Status", value: "Competition entry (unplaced)" },
+      { label: "Data & Auth", value: "postgres.js · Hashed sessions" },
+      { label: "AI Gateway", value: "Self-hosted 9Router (127.0.0.1)" },
     ],
     overview:
-      "Students often know a subject grade is low without knowing which teacher material or practice set fixes it first. Grafidu brings grades, tasks, announcements, and role-aware study prompts together for both students and teachers.",
+      "Built in a team of five for a vocational software competition; we did not win, and the entry never rolled out to live school classes. Teammates produced the Figma screen designs while I built the full-stack Next.js App Router app, PostgreSQL layer, session auth, and 9Router AI integration. On a live classroom rollout, success would be measured by weekly quiz completion and turnaround time on remedial tasks.",
     deepDive: [
       {
         id: "teacher-view",
-        heading: "Teacher class averages, grading queues, and AI quiz creation",
-        body: "Teachers monitor per-subject averages across XI RPL classes, review student submissions, post announcements, and generate subject-grounded quizzes without switching tools.",
+        heading: "Why loopback-only 9Router and a 1-slot user limiter for AI",
+        body: "Free LLM tiers fail fast under demo traffic and cannot have provider keys exposed to browsers. Instead of hardcoding a single paid API, I ran 9Router on 127.0.0.1:20128 under systemd with a First_combo fallback pool across free providers, added an in-process 1-concurrent-request-per-user limiter (ai-limiter.ts) because free tiers handle ~1-2 replies/second, and wrote outer-brace JSON recovery in ai-router.ts for upstream providers that append trailing SSE data: [DONE] text.",
         galleryIndex: 1,
       },
       {
         id: "architecture",
-        heading: "Shared postgres.js server pool and hashed session tokens",
-        body: "All database reads and writes stay on the server through a single shared postgres.js connection pool and Next.js Server Actions. Custom authentication hashes session tokens directly into public.sessions instead of wrapping an opaque external auth provider.",
+        heading: "Why raw postgres.js and custom hashed sessions on a VPS",
+        body: "Because competition hosting ran on a single self-hosted VPS without managed auth, I chose a shared server-only postgres.js pool and hashed session tokens in public.sessions over an external auth provider or heavy ORM. That kept cold deploys simple and gave full control over student and teacher role checks inside Server Actions.",
         showSnippet: true,
       },
       {
         id: "student-view",
-        heading: "Student grade tracking paired with actionable study prompts",
-        body: "Students see live subject averages beside upcoming class tasks and calendar deadlines, with AI study recommendations anchored directly to weak class topics.",
+        heading: "Grounding study prompts in real class grades",
+        body: "Generic chat prompts drift off syllabus. Both the student AI assistant and teacher quiz maker inject subject averages and class context server-side before calling 9Router under a 45-second timeout, with route-level error fallbacks verified by setup/ai-router-verify.mjs.",
         galleryIndex: 2,
       },
     ],
     codeSnippet: {
-      filename: "src/lib/sessions.ts (architecture)",
-      meta: "TypeScript · postgres.js",
-      code: `// Server-only shared PostgreSQL pool via postgres.js
-const tokenHash = hashSessionToken(rawCookieToken);
-const [session] = await sql\`
-  SELECT user_id, role FROM public.sessions
-  WHERE token_hash = \${tokenHash} AND expires_at > NOW()
-\`;`,
+      filename: "src/lib/ai-router.ts + ai-limiter.ts",
+      meta: "TypeScript · 9Router · Server-only",
+      code: `// Loopback-only 9Router gateway (127.0.0.1:20128) + 1 slot/user guard
+if (!tryAcquireAiSlot(session.userId)) return NextResponse.json({ error: "Busy" }, { status: 429 });
+try {
+  const res = await fetch(\`\${BASE_URL}/chat/completions\`, {
+    method: "POST",
+    body: JSON.stringify({ model: "First_combo", messages, max_tokens: 1200 }),
+    signal: AbortSignal.timeout(45000),
+  });
+  return recoverJsonContent(await res.text()); // strips stray SSE artifacts
+} finally {
+  releaseAiSlot(session.userId);
+}`,
     },
     whatWasBuilt: [
       "Role-split student and teacher dashboards covering tasks, submissions, announcements, and profile settings",
       "Per-subject grade tracking with class average visibility so teachers spot struggling students quickly",
-      "AI study assistant for students and AI quiz maker for teachers grounded in class subjects",
-      "Custom authentication flow covering signup, login, password changes, and hashed session tokens",
+      "9Router OpenAI-compatible AI gateway (127.0.0.1:20128 systemd service) with First_combo provider fallback and 1-slot per-user concurrency guard",
+      "Custom authentication flow covering signup, login, password changes, and hashed session tokens in public.sessions",
     ],
     architectureNotes: [
       "Server-rendered Next.js App Router configured with standalone output for self-hosted VPS deployment.",
       "Single shared PostgreSQL pool via postgres.js kept strictly on the server with writes routed through Next.js Server Actions.",
-      "Session tokens hashed in public.sessions rather than relying on an opaque third-party auth wrapper.",
-      "Tailwind CSS v4 design tokens aligned directly against the team's Figma screen exports.",
+      "9Router runs strictly on loopback 127.0.0.1:20128 so provider credentials never touch the browser or public firewall.",
+      "ai-router.ts recovers outer JSON objects when free upstream providers leak SSE data: [DONE] suffixes, checked via setup/ai-router-verify.mjs.",
     ],
-    verificationHeading: "Quality and deployment",
+    verificationHeading: "Quality and AI checks",
     verificationItems: [
+      {
+        title: "setup/ai-router-verify.mjs",
+        detail: "Smoke-checks 9Router health, First_combo responses, and JSON recovery",
+      },
+      {
+        title: "1-slot per-user AI limiter",
+        detail: "Prevents multi-tab 45s requests from exhausting free upstream quota",
+      },
       {
         title: "Strict TypeScript checks",
         detail: "Verified across Server Actions, route handlers, and UI views",
@@ -348,30 +370,24 @@ const [session] = await sql\`
         title: "Automated route screenshots",
         detail: "Multi-route capture script checking student, teacher, auth, and AI views",
       },
-      {
-        title: "Standalone VPS output",
-        detail: "Next.js App Router configured for self-hosted deployment",
-      },
-      {
-        title: "Figma token parity",
-        detail: "Tailwind CSS v4 tokens mapped directly to team screen exports",
-      },
     ],
     highlightCard: {
-      title: "Server-first architecture",
+      title: "Self-hosted AI gateway",
       description:
-        "Next.js App Router standalone build keeping PostgreSQL queries and session hashes strictly on the server.",
-      pills: ["App Router", "Server Actions", "postgres.js", "Hashed Auth"],
+        "Loopback-only 9Router service with provider fallback, 45s timeout, and per-user concurrency cap.",
+      pills: ["9Router", "127.0.0.1", "1 Slot/User", "45s Timeout"],
     },
     resumeBullets: [
-      "Built role-split student and teacher vocational LMS workspaces for XI RPL grades, assignments, and announcements.",
-      "Implemented shared postgres.js pool, Server Actions, hashed session auth, and subject-grounded AI study and quiz tools.",
+      "Built the full-stack Next.js, PostgreSQL (postgres.js), and hashed-session app for a 5-person vocational competition LMS (teammates designed the Figma UI).",
+      "Integrated loopback-only 9Router AI gateway (First_combo fallback, 45s timeout, SSE JSON recovery) with an in-process 1-slot per-user concurrency limiter.",
     ],
   },
   {
     slug: "sinom-ara",
     title: "Sinom ARA",
     year: "2026",
+    period: "Aug-Oct 2026",
+    cardContext: "Solo build · Unlaunched storefront + live Vercel motion lab",
     category: "Storefront & reseller site",
     stackSummary: "Next.js 16 · React 19 · Framer Motion · Vitest · Playwright",
     stackList: [
@@ -382,12 +398,12 @@ const [session] = await sql\`
       "Framer Motion",
       "Vitest & Playwright",
     ],
-    role: "Frontend & Motion Developer",
-    context: "Retail order and reseller site for a traditional herbal drink brand",
+    role: "Solo Frontend & Motion",
+    context: "Solo storefront build and separate live Vercel motion experiment for a Malang herbal drink brand",
     oneLiner:
-      "Retail ordering and reseller partnership storefront for a traditional herbal drink brand, paired with a live Framer Motion choreography experiment hosted on Vercel.",
+      "Solo retail and reseller storefront for a Malang herbal drink brand (unlaunched), paired with a separate live Framer Motion choreography lab on Vercel.",
     nextSummary:
-      "Herbal drink retail and reseller storefront built with Next.js 16 and React 19, paired with a live Framer Motion experiment on Vercel.",
+      "Solo Next.js 16 and React 19 storefront (unlaunched) paired with a live Framer Motion choreography lab on Vercel.",
     repoUrl: "https://github.com/Tissk-2/ara-sinom-website",
     secondaryRepoUrl: "https://github.com/Tissk-2/Sinom-Ara-experiment-website",
     secondaryRepoLabel: "Animated experiment repo",
@@ -413,23 +429,23 @@ const [session] = await sql\`
       },
     ],
     specs: [
-      { label: "Role", value: "Frontend & Motion" },
-      { label: "Stack", value: "Next.js 16 · React 19" },
-      { label: "Motion", value: "Framer Motion on Vercel" },
+      { label: "Ownership", value: "Solo · Frontend & Motion" },
+      { label: "Status", value: "Unlaunched store · Live lab" },
+      { label: "Stack", value: "Next.js 16 · React 19 · Motion" },
       { label: "Verification", value: "Vitest + Playwright E2E" },
     ],
     overview:
-      "Built in two focused tracks for Sinom ARA: a production-oriented retail ordering and reseller partnership storefront, plus a dedicated Vercel experiment testing scroll choreography, Framer Motion timing, and sharp imagery.",
+      "Built solo for ARA Sinom Malang so retail buyers and local resellers can compare packs and partnership tiers without wading through chat screenshots. The retail storefront has not launched for live customer orders yet; the companion motion lab is live on Vercel, and post-launch success would be measured by mobile order completion and reseller inquiry rate.",
     deepDive: [
       {
         id: "tracks",
-        heading: "Retail ordering flow paired with a live motion lab",
-        body: "The primary storefront gives local retail buyers and prospective resellers clear product tiers and direct ordering paths, while the companion Vercel build isolates scroll-linked transitions and visual pacing without complicating production releases.",
+        heading: "Why I split the storefront from the live Framer Motion lab",
+        body: "Aggressive scroll choreography can slow down or destabilise a mobile ordering page. Instead of mixing experimental Framer Motion transitions straight into the main retail repo, I isolated them in Sinom-Ara-experiment-website on Vercel so motion pacing and sharp image timing could be tested independently without risking checkout clarity.",
       },
       {
         id: "architecture",
         heading: "Single-command verification before every deployment",
-        body: "Both tracks enforce strict TypeScript and automated quality gates: Node's built-in test runner validates storefront content integrity, while the experiment repository chains ESLint, Vitest coverage, production build, and Playwright browser checks in one command.",
+        body: "I chose Node's built-in test runner for zero-dependency content assertions on the main storefront, while chaining ESLint, Vitest coverage, production build, and Playwright browser checks in one verify script on the experiment repo so animation tweaks cannot break layout or navigation.",
         showSnippet: true,
       },
     ],
@@ -480,22 +496,24 @@ pnpm lint
       pills: ["ESLint", "Vitest", "Build", "Playwright"],
     },
     resumeBullets: [
-      "Shipped retail and reseller storefront paired with a live Framer Motion choreography experiment hosted on Vercel.",
+      "Solo Next.js 16 and React 19 retail/reseller storefront (unlaunched), split from a live Vercel Framer Motion lab verified with Vitest and Playwright.",
     ],
   },
   {
     slug: "alnu",
     title: "ALNU",
     year: "2026",
+    period: "Jun 2026",
+    cardContext: "Team of 2 · Live on GitHub Pages + modular PHP/SQL backend",
     category: "Indonesian flora & fauna catalog",
     stackSummary: "HTML5 · CSS · JavaScript · PHP · SQL · GitHub Pages",
     stackList: ["HTML5", "CSS", "JavaScript", "PHP", "SQL", "GitHub Pages"],
-    role: "Full-Stack Web Developer",
-    context: "School project that grew past its assignment into a PHP-backed species archive",
+    role: "Full-Stack (Team of 2)",
+    context: "2-person school catalog extended with a live GitHub Pages showcase and standalone PHP/SQL backend",
     oneLiner:
-      "Indonesian archipelago flora and fauna catalog live on GitHub Pages with wildlife audio clips, extended by a standalone PHP and SQL backend for auth, uploads, likes, comments, and quizzes.",
+      "2-person Indonesian flora and fauna catalog live on GitHub Pages with wildlife audio, extended by a separate PHP and SQL backend for auth, uploads, likes, comments, and quizzes.",
     nextSummary:
-      "Indonesian flora and fauna archive live on GitHub Pages with wildlife audio and a standalone PHP and SQL backend.",
+      "2-person Indonesian flora and fauna archive live on GitHub Pages with wildlife audio and a separate PHP/SQL backend.",
     repoUrl: "https://github.com/Tissk-2/ALNU-",
     secondaryRepoUrl: "https://github.com/Tissk-2/ALNU--Backend-",
     secondaryRepoLabel: "PHP backend repo",
@@ -529,13 +547,13 @@ pnpm lint
       },
     ],
     specs: [
-      { label: "Role", value: "Full-Stack Developer" },
-      { label: "Stack", value: "HTML5 · CSS · JS · PHP · SQL" },
-      { label: "Frontend host", value: "Live on GitHub Pages" },
+      { label: "Ownership", value: "Team of 2 · Web & PHP/SQL" },
+      { label: "Status", value: "Live on GitHub Pages" },
+      { label: "Frontend", value: "Static catalog + wildlife audio" },
       { label: "Backend", value: "Modular PHP & SQL repo" },
     ],
     overview:
-      "ALNU (Alam Nusantara) started as a static HTML school catalog of Indonesian flora and fauna. After the assignment ended, I kept extending it with a full PHP and SQL backend so visitors could sign in, upload profile avatars, like and comment on species entries, and take quizzes.",
+      "ALNU (Alam Nusantara) started as a 2-person school catalog of Indonesian flora and fauna. The static catalog and wildlife audio stay live on GitHub Pages, while the dynamic PHP and SQL backend extends it locally with user auth, avatar uploads, likes, comments, quizzes, and an admin CRUD panel.",
     deepDive: [
       {
         id: "catalog",
@@ -545,8 +563,8 @@ pnpm lint
       },
       {
         id: "architecture",
-        heading: "Static GitHub Pages edition paired with a modular PHP backend",
-        body: "The project cleanly separates its lightweight static catalog hosted on GitHub Pages from ALNU--Backend-, a standalone PHP and SQL repository modularizing species loaders, metadata schemas, avatar uploads, likes, comments, quiz endpoints, and an admin management dashboard.",
+        heading: "Why split static GitHub Pages from the PHP backend repo",
+        body: "A PHP and MySQL stack needs paid server hosting to stay online permanently, while school showcases often expire once hosting ends. Splitting ALNU- onto free GitHub Pages kept the core catalog and audio permanently reachable, while ALNU--Backend- modularises SQL species loaders, auth, avatar uploads, likes, comments, quiz endpoints, and admin CRUD cleanly when running on a PHP host.",
         showSnippet: true,
       },
     ],
@@ -599,7 +617,7 @@ ALNU--Backend-/
       pills: ["Auth", "Uploads", "Quiz API", "Comments"],
     },
     resumeBullets: [
-      "Deployed Indonesian flora and fauna catalog on GitHub Pages with wildlife audio and a standalone PHP/SQL backend.",
+      "2-person Indonesian flora and fauna archive kept permanently live on GitHub Pages, extended by a separate modular PHP and SQL backend for auth, uploads, and quizzes.",
     ],
   },
 ];
