@@ -43,6 +43,8 @@ export const profile = {
   discord: "tissk2",
   githubUrl: "https://github.com/Tissk-2",
   linkedinUrl: "https://www.linkedin.com/in/arfan-akbar-dwinarta-8b068a399/",
+  resumeSummary:
+    "Class XI Software Engineering (RPL) student at SMKN 4 Malang building full-stack web and mobile applications with PHP 8.4, Laravel, Next.js, TypeScript, Vue 3, PostgreSQL, MySQL, and Flutter. Focused on concurrency safety, clean relational schemas, and automated testing (PHPUnit, Vitest, Playwright). Open for vocational PKL internships and junior full-stack roles.",
   competitions: [
     {
       name: "English Storytelling",
@@ -119,24 +121,25 @@ export const profile = {
   ] satisfies ToolboxItem[],
   stack: [
     {
-      area: "Backend and APIs",
-      tools: "PHP 8.4, Laravel, Inertia, Server Actions, Telegram Webhooks",
-      note: "Bookings, hashed sessions, transactional outbox queues, and admin workflows",
+      area: "Languages",
+      tools: "PHP 8.4, TypeScript, JavaScript, SQL, Dart, HTML5, CSS",
+      note: "Typed full-stack web, relational queries, and cross-platform mobile code",
     },
     {
-      area: "Frontend",
-      tools: "TypeScript, React 19, Next.js 16, Vue 3, Tailwind CSS, Framer Motion",
-      note: "Accessible layouts, responsive systems, and interactive product interfaces",
+      area: "Frameworks and libraries",
+      tools:
+        "Laravel, Inertia.js, Next.js 16, React 19, Vue 3, Flutter, Tailwind CSS, Framer Motion",
+      note: "Server-first App Router, Inertia SPAs, responsive UI systems, and mobile apps",
     },
     {
-      area: "Data and testing",
-      tools: "PostgreSQL, MySQL, SQLite, PHPUnit, Vitest, Playwright",
-      note: "Schemas, migrations, concurrency locks, coverage gates, and browser E2E",
+      area: "Databases and testing",
+      tools: "PostgreSQL (postgres.js), MySQL, SQLite, PHPUnit, Vitest, Playwright",
+      note: "Schema design, REPEATABLE-READ locks, coverage gates, and browser E2E",
     },
     {
-      area: "Mobile and shipping",
-      tools: "Flutter, Dart, Git, Vercel, GitHub Pages",
-      note: "Cross-platform mobile apps, static exports, and continuous deployment",
+      area: "Tools and deployment",
+      tools: "Git, GitHub, Vercel, GitHub Pages, Linux VPS (systemd), 9Router",
+      note: "Static exports, self-hosted VPS services, Telegram webhooks, and CI checks",
     },
   ] satisfies StackGroup[],
   socials: [

@@ -230,9 +230,9 @@ export const featuredProjects: FeaturedProject[] = [
       pills: ["60s", "5m", "15m", "1h"],
     },
     resumeBullets: [
-      "Solo client build for a real Malang spa: bilingual ID/EN storefront, email-verified booking portal, and unified walk-in/online admin dashboard.",
-      "Chose a MySQL transactional outbox (2s poll, 5m lease) over Redis/Horizon for single-VPS ops, with REPEATABLE-READ locks and two-way Telegram webhooks.",
-      "Verified with PHPUnit 80% line-coverage gate, multi-process concurrency suite, Vitest, vue-tsc, Playwright SQLite E2E, and a fresh-server deploy check.",
+      "Architected a solo bilingual (ID/EN) reservation platform for a real Malang spa using Laravel, Inertia.js, and Vue 3, unifying online bookings with walk-in, phone, and WhatsApp intake.",
+      "Prevented room double-bookings by serializing approvals under MySQL REPEATABLE-READ locks and shipping a 2-second transactional outbox (5-minute lease, fixed retry backoff) with verified two-way Telegram staff webhooks.",
+      "Enforced an 80% PHPUnit line-coverage gate alongside multi-process concurrency tests, Vitest, vue-tsc, Playwright SQLite E2E, and a verified fresh-server Ubuntu deployment runbook.",
     ],
   },
   {
@@ -378,8 +378,8 @@ try {
       pills: ["9Router", "127.0.0.1", "1 Slot/User", "45s Timeout"],
     },
     resumeBullets: [
-      "Built the full-stack Next.js, PostgreSQL (postgres.js), and hashed-session app for a 5-person vocational competition LMS (teammates designed the Figma UI).",
-      "Integrated loopback-only 9Router AI gateway (First_combo fallback, 45s timeout, SSE JSON recovery) with an in-process 1-slot per-user concurrency limiter.",
+      "Built the full-stack Next.js App Router, TypeScript, and PostgreSQL (postgres.js) LMS for a 5-person vocational competition entry (teammates designed the Figma UI), featuring Server Actions and hashed public.sessions auth.",
+      "Integrated a loopback-only 9Router AI gateway (127.0.0.1:20128 under systemd) with multi-provider fallback, outer-brace SSE JSON recovery, a 45-second timeout, and a single-slot per-user concurrency limiter to protect free upstream quotas.",
     ],
   },
   {
@@ -496,7 +496,7 @@ pnpm lint
       pills: ["ESLint", "Vitest", "Build", "Playwright"],
     },
     resumeBullets: [
-      "Solo Next.js 16 and React 19 retail/reseller storefront (unlaunched), split from a live Vercel Framer Motion lab verified with Vitest and Playwright.",
+      "Engineered a solo Next.js 16 and React 19 retail and reseller storefront for ARA Sinom Malang, isolating a live Vercel Framer Motion choreography lab in a companion repo behind an ESLint, Vitest, build, and Playwright verify gate.",
     ],
   },
   {
@@ -617,7 +617,7 @@ ALNU--Backend-/
       pills: ["Auth", "Uploads", "Quiz API", "Comments"],
     },
     resumeBullets: [
-      "2-person Indonesian flora and fauna archive kept permanently live on GitHub Pages, extended by a separate modular PHP and SQL backend for auth, uploads, and quizzes.",
+      "Co-built an Indonesian flora and fauna catalog with wildlife audio kept permanently live on GitHub Pages, extended by a standalone modular PHP and SQL backend for authentication, avatar uploads, likes, comments, quizzes, and admin CRUD.",
     ],
   },
 ];

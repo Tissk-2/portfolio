@@ -1922,6 +1922,139 @@
   gap: 10px;
 }
 
+.resume-summary {
+  margin-top: 22px;
+  max-width: 78ch;
+}
+
+.resume-section-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue-ink);
+}
+
+.resume-summary__text {
+  margin-top: 6px;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+/* Technical Skills Band (ATS-standard categorized skills) */
+.resume-skills-band {
+  padding-block: clamp(28px, 4vw, 44px);
+  background: var(--bg-mist);
+  border-bottom: 1px solid var(--rule);
+}
+
+.resume-skills-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+}
+
+.resume-skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resume-skill-row__label {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.resume-skill-row__value {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.resume-additional {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.resume-additional__heading {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.resume-additional__list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-additional__item {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.resume-additional__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(59, 87, 137, 0.35);
+}
+
+.resume-additional__title:hover {
+  color: var(--blue-ink);
+  text-decoration-color: var(--blue-ink);
+}
+
+.resume-additional__stack {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.resume-edu-list {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resume-edu-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.resume-edu-item__title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.resume-edu-item__date {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue-ink);
+}
+
+.resume-edu-item__detail {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
 /* Flat 3-Column Resume Summary Ledger */
 .resume-ledger {
   margin-top: 28px;
@@ -2390,7 +2523,10 @@ a.resume-subitem__title:hover .resume-link-arrow {
     padding-block: 6px;
   }
 
-  a.resume-subitem__title {
+  a.resume-subitem__title,
+  a.resume-additional__title {
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
     padding-block: 8px;
   }
@@ -2614,16 +2750,23 @@ a.resume-subitem__title:hover .resume-link-arrow {
    14. PRINT STYLESHEET (/resume/ -> CLEAN 1-PAGE A4 CV)
    ============================================================================ */
 
+@media screen and (max-width: 719px) {
+  .resume-skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media print {
   @page {
     size: A4;
-    margin: 10mm;
+    margin: 8.5mm 10mm;
   }
 
   html,
   body,
   .page-frame,
   .shell-body,
+  .resume-skills-band,
   .resume-bottom {
     background: #ffffff !important;
     color: #151b26 !important;
@@ -2649,11 +2792,19 @@ a.resume-subitem__title:hover .resume-link-arrow {
 
   .print-only {
     display: block;
-    margin-top: 4px;
-    font-family: var(--font-mono);
-    font-size: 7.8pt;
-    line-height: 1.4;
-    color: #434d5e;
+  }
+
+  .resume-print-contact {
+    margin-top: 3px;
+    font-family: var(--font-body);
+    font-size: 8.4pt;
+    line-height: 1.35;
+    color: #1c2b45;
+  }
+
+  .resume-print-contact a {
+    color: #1c2b45;
+    text-decoration: none;
   }
 
   .band-inner {
@@ -2661,116 +2812,211 @@ a.resume-subitem__title:hover .resume-link-arrow {
   }
 
   .resume-header {
-    padding-block: 0 10px;
+    padding-block: 0 7px;
+    border-bottom: 1px solid #c5d0e0;
+  }
+
+  .resume-header__top {
+    display: block;
   }
 
   .resume-header__name {
-    font-size: 20pt;
+    font-size: 18pt;
+    line-height: 1.08;
   }
 
   .resume-header__sub {
     font-size: 9pt;
-    margin-top: 3px;
-  }
-
-  .resume-ledger {
-    margin-top: 10px;
-    grid-template-columns: repeat(3, 1fr) !important;
-  }
-
-  .resume-ledger__cell {
-    padding: 7px 10px;
-  }
-
-  .resume-ledger__label {
-    font-size: 7.5pt;
-  }
-
-  .resume-ledger__value {
-    font-size: 9pt;
     margin-top: 2px;
   }
 
-  .resume-ledger__meta {
-    font-size: 7.8pt;
-    margin-top: 2px;
+  .resume-summary {
+    margin-top: 7px;
+    max-width: none;
   }
 
-  .resume-builds {
-    padding-block: 10px;
+  .resume-section-label {
+    font-size: 9.5pt;
+    color: #151b26;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .resume-summary__text {
+    margin-top: 2px;
+    font-size: 8.5pt;
+    line-height: 1.38;
+    color: #151b26;
+  }
+
+  .resume-skills-band {
+    padding-block: 7px;
+    border-bottom: 1px solid #c5d0e0;
   }
 
   .section-heading {
-    font-size: 13pt;
+    font-size: 10.2pt;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #151b26;
+  }
+
+  .resume-skills-grid {
+    margin-top: 4px;
+    display: block !important;
+  }
+
+  .resume-skill-row {
+    display: block;
+    margin-top: 2px;
+    font-size: 8.5pt;
+    line-height: 1.36;
+  }
+
+  .resume-skill-row__label,
+  .resume-skill-row__value {
+    display: inline;
+    font-size: 8.5pt;
+    line-height: 1.36;
+    color: #151b26;
+  }
+
+  .resume-skill-row__label {
+    margin-inline-end: 4px;
+  }
+
+  .resume-builds {
+    padding-block: 7px;
+    border-bottom: 1px solid #c5d0e0;
   }
 
   .resume-list {
-    margin-top: 10px;
+    margin-top: 4px;
+    display: block;
   }
 
   .resume-row {
-    grid-template-columns: 118px 1fr !important;
-    padding-block: 7px;
-    gap: 12px;
+    display: block !important;
+    padding-block: 5px;
+    border-top: 0;
     break-inside: avoid;
   }
 
-  .resume-row__year {
-    font-size: 8pt;
-  }
-
-  .resume-row__role {
-    font-size: 8pt;
-    line-height: 1.35;
+  .resume-row__head {
+    display: block;
   }
 
   .resume-row__title {
+    display: inline;
     min-height: 0;
     padding-block: 0;
-    font-size: 10.5pt;
+    font-size: 9.6pt;
     text-decoration: none !important;
+    color: #151b26;
+  }
+
+  .resume-print-meta {
+    display: inline !important;
+    margin-inline-start: 6px;
+    font-family: var(--font-body);
+    font-size: 8.3pt;
+    font-weight: 500;
+    color: #434d5e;
   }
 
   .resume-row__stack {
-    font-size: 7.5pt;
+    display: block;
+    margin-top: 1px;
+    font-size: 7.8pt;
+    color: #434d5e;
   }
 
   .resume-row__bullets {
-    margin-top: 5px;
-    gap: 3px;
+    margin-top: 3px;
+    padding-inline-start: 14px;
+    list-style: disc;
+    display: block;
   }
 
   .resume-row__bullet {
-    font-size: 8.5pt;
-    line-height: 1.38;
+    padding-inline-start: 0;
+    margin-top: 1.5px;
+    font-size: 8.3pt;
+    line-height: 1.34;
+    color: #151b26;
+  }
+
+  .resume-row__bullet::before {
+    display: none !important;
+  }
+
+  .resume-additional {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid #dce3ee;
+    break-inside: avoid;
+  }
+
+  .resume-additional__heading {
+    font-size: 9pt;
+    color: #151b26;
+  }
+
+  .resume-additional__list {
+    margin-top: 3px;
+    padding-inline-start: 14px;
+    list-style: disc;
+    display: block;
+  }
+
+  .resume-additional__item {
+    margin-top: 1.5px;
+    font-size: 8.2pt;
+    line-height: 1.33;
+    color: #151b26;
+  }
+
+  .resume-additional__title {
+    text-decoration: none !important;
+    color: #151b26;
+  }
+
+  .resume-additional__stack {
+    font-size: 7.8pt;
+    color: #434d5e;
   }
 
   .resume-bottom {
-    padding-block: 10px 0;
+    padding-block: 7px 0;
     border-bottom: 0;
   }
 
-  .resume-bottom__grid {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 16px;
+  .resume-edu-list {
+    margin-top: 4px;
+    gap: 5px;
   }
 
-  .resume-sublist {
-    margin-top: 8px;
-    gap: 7px;
+  .resume-edu-item__head {
+    display: block;
   }
 
-  .resume-subitem__title,
-  a.resume-subitem__title {
-    min-height: 0;
-    padding-block: 0;
+  .resume-edu-item__title {
     font-size: 9pt;
-    text-decoration: none !important;
+    color: #151b26;
   }
 
-  .resume-subitem__detail {
+  .resume-edu-item__date {
+    margin-inline-start: 6px;
+    font-family: var(--font-body);
     font-size: 8.2pt;
-    line-height: 1.35;
-    margin-top: 2px;
+    font-weight: 500;
+    color: #434d5e;
+  }
+
+  .resume-edu-item__detail {
+    margin-top: 1px;
+    font-size: 8.2pt;
+    line-height: 1.34;
+    color: #151b26;
   }
 }

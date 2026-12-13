@@ -4,32 +4,33 @@ import { CopyAction } from "@/components/CopyAction";
 import { PrintResumeButton } from "@/components/PrintResumeButton";
 import { profile } from "@/data/profile";
 import { featuredProjects, secondaryProjects } from "@/data/projects";
-import { absoluteUrl, serializeJsonLd } from "@/lib/site";
+import { absoluteUrl, serializeJsonLd, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Printable one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
+    "ATS-friendly one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
   alternates: {
     canonical: "/resume/",
   },
   openGraph: {
     title: `Resume · ${profile.fullName}`,
     description:
-      "Printable one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
+      "ATS-friendly one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
     url: "/resume/",
     type: "profile",
   },
 };
 
 export default function ResumePage() {
+  const displayDomain = SITE_URL.replace(/^https?:\/\//, "");
   const resumeJsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: absoluteUrl("/resume/"),
     name: `Resume · ${profile.fullName}`,
     description:
-      "Printable one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
+      "ATS-friendly one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
     mainEntity: {
       "@type": "Person",
       "@id": absoluteUrl("/#person"),
@@ -51,18 +52,23 @@ export default function ResumePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(resumeJsonLd) }}
       />
-      {/* Identity Header + Action Controls + 3-Column Ledger */}
+      {/* Identity Header + Action Controls + Summary */}
       <header className="resume-header">
         <div className="band-inner">
           <div className="resume-header__top">
             <div>
               <h1 className="resume-header__name">{profile.fullName}</h1>
               <p className="resume-header__sub">
-                {profile.role} · {profile.classLabel} · {profile.location}
+                {profile.role} | {profile.location} | {profile.availability}
               </p>
-              <p className="print-only">
-                Ajaarpan2@gmail.com · github.com/Tissk-2 ·
-                linkedin.com/in/arfan-akbar-dwinarta-8b068a399 · Discord: tissk2
+              <p className="print-only resume-print-contact">
+                <a href={`mailto:${profile.email}`}>{profile.email}</a> |{" "}
+                <a href={SITE_URL}>{displayDomain}</a> |{" "}
+                <a href={profile.githubUrl}>github.com/{profile.githubUsername}</a>{" "}
+                |{" "}
+                <a href={profile.linkedinUrl}>
+                  linkedin.com/in/arfan-akbar-dwinarta-8b068a399
+                </a>
               </p>
             </div>
 
@@ -86,7 +92,14 @@ export default function ResumePage() {
             </div>
           </div>
 
-          <dl className="resume-ledger" aria-label="Candidate summary">
+          <section className="resume-summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading" className="resume-section-label">
+              Summary
+            </h2>
+            <p className="resume-summary__text">{profile.resumeSummary}</p>
+          </section>
+
+          <dl className="resume-ledger no-print" aria-label="Candidate summary">
             <div className="resume-ledger__cell">
               <dt className="resume-ledger__label resume-ledger__label--open">
                 Availability
@@ -120,17 +133,34 @@ export default function ResumePage() {
         </div>
       </header>
 
-      {/* Hairline Chronological Selected Engineering Builds */}
+      {/* Section 2: Technical Skills (ATS-standard categories placed directly below Summary) */}
+      <section className="resume-skills-band" aria-labelledby="skills-heading">
+        <div className="band-inner">
+          <h2 id="skills-heading" className="section-heading">
+            Technical Skills
+          </h2>
+          <dl className="resume-skills-grid">
+            {profile.stack.map((group) => (
+              <div key={group.area} className="resume-skill-row">
+                <dt className="resume-skill-row__label">{group.area}:</dt>
+                <dd className="resume-skill-row__value">{group.tools}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Section 3: Projects (Chronological Engineering Projects + Additional Projects) */}
       <section className="resume-builds" aria-labelledby="builds-heading">
         <div className="band-inner">
           <h2 id="builds-heading" className="section-heading">
-            Selected engineering builds
+            Projects
           </h2>
 
           <ol className="resume-list">
             {featuredProjects.map((project) => (
               <li key={project.slug} className="resume-row">
-                <div className="resume-row__meta">
+                <div className="resume-row__meta no-print">
                   <span className="resume-row__year tabular">
                     {project.period}
                   </span>
@@ -153,6 +183,9 @@ export default function ResumePage() {
                         →
                       </span>
                     </Link>
+                    <span className="print-only resume-print-meta">
+                      {project.role} | {project.period}
+                    </span>
                     <span className="resume-row__stack">
                       {project.stackSummary}
                     </span>
@@ -169,49 +202,72 @@ export default function ResumePage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
 
-      {/* Cool Mist Bottom Band: Technical Stack + Side Builds & Contact */}
-      <section className="resume-bottom" aria-label="Technical stack and contact">
-        <div className="band-inner resume-bottom__grid">
-          <div>
-            <h2 className="section-heading">Technical stack</h2>
-            <dl className="resume-sublist">
-              {profile.stack.map((group) => (
-                <div key={group.area}>
-                  <dt className="resume-subitem__title">{group.area}</dt>
-                  <dd className="resume-subitem__detail">{group.tools}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div>
-            <h2 className="section-heading">Side builds</h2>
-            <ul className="resume-sublist">
+          <div className="resume-additional">
+            <h3 className="resume-additional__heading">Additional Projects</h3>
+            <ul className="resume-additional__list">
               {secondaryProjects.map((item) => (
-                <li key={item.title}>
+                <li key={item.title} className="resume-additional__item">
                   <a
                     href={item.liveUrl ?? item.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="resume-subitem__title"
+                    className="resume-additional__title"
                   >
-                    {item.title} ({item.liveUrl ? "Vercel" : item.stackCompact})
-                    <span
-                      className="resume-link-arrow no-print"
-                      aria-hidden="true"
-                    >
-                      {" "}
-                      ↗
-                    </span>
-                  </a>
-                  <p className="resume-subitem__detail">{item.shortLine}</p>
+                    {item.title}
+                  </a>{" "}
+                  <span className="resume-additional__stack">
+                    ({item.stack}
+                    {item.liveUrl ? " · Live on Vercel" : ""}):
+                  </span>{" "}
+                  <span>{item.shortLine}</span>
                 </li>
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* Section 4: Education and Achievements (Single-column ATS-clean footer section) */}
+      <section
+        className="resume-bottom"
+        aria-labelledby="education-heading"
+      >
+        <div className="band-inner">
+          <h2 id="education-heading" className="section-heading">
+            Education and Achievements
+          </h2>
+          <ul className="resume-edu-list">
+            <li className="resume-edu-item">
+              <div className="resume-edu-item__head">
+                <span className="resume-edu-item__title">
+                  {profile.school} (Vocational High School / SMK)
+                </span>
+                <span className="resume-edu-item__date tabular">
+                  Class XI · Present
+                </span>
+              </div>
+              <p className="resume-edu-item__detail">
+                Software Engineering (Rekayasa Perangkat Lunak / RPL) ·{" "}
+                {profile.location}. Availability: {profile.availability} (
+                {profile.availabilityDetail}).
+              </p>
+            </li>
+            <li className="resume-edu-item">
+              <div className="resume-edu-item__head">
+                <span className="resume-edu-item__title">
+                  Stage Speaking Competitions
+                </span>
+                <span className="resume-edu-item__date">
+                  English Storytelling &amp; News Anchor
+                </span>
+              </div>
+              <p className="resume-edu-item__detail">
+                Spoken English narrative delivery, live script reading, and
+                clear on-camera communication pacing.
+              </p>
+            </li>
+          </ul>
         </div>
       </section>
     </main>
