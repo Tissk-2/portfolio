@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ActionButton } from "@/components/ActionButton";
 import { ArrowUpRightIcon } from "@/components/Icons";
 import { ProgramStage } from "@/components/ProgramStage";
@@ -19,7 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const flagship = featuredProjects[0];
   const sameAs = profile.socials
     .map((item) => item.href)
     .filter(
@@ -117,42 +115,36 @@ export default function HomePage() {
               </div>
             </div>
 
-            <Link
-              href={`/projects/${flagship.slug}/`}
-              prefetch={false}
-              className="hero-monitor"
-              data-cursor="Inspect"
-              data-cue={flagship.title}
+            <a
+              href="#about"
+              className="hero-monitor hero-monitor--portrait"
+              data-cursor="Profile"
               data-reveal="clip"
               data-intro
               data-delay="0.18"
             >
               <div className="hero-monitor__bar">
-                <span className="hero-monitor__ch tabular">CH 01 · ON AIR</span>
+                <span className="hero-monitor__ch tabular">CAM 01 · ON AIR</span>
                 <span className="hero-monitor__name">
-                  {flagship.title} · Solo client
-                  <span className="sr-only"> case study</span>
+                  {site.firstName} · {site.school}
+                  <span className="sr-only"> profile and bio</span>
                 </span>
               </div>
-              <figure
-                className="hero-monitor__screen"
-                data-gl
-                data-gl-instant
-              >
+              <figure className="hero-monitor__screen hero-monitor__screen--portrait">
                 <img
-                  src={flagship.cover.src}
-                  srcSet={flagship.cover.srcSet}
-                  sizes="(max-width: 960px) 94vw, 44vw"
-                  width={flagship.cover.width}
-                  height={flagship.cover.height}
-                  alt={flagship.cover.alt}
+                  src="/images/arfan-cutout.webp"
+                  srcSet="/images/arfan-cutout-540.webp 540w, /images/arfan-cutout.webp 768w"
+                  sizes="(max-width: 767px) 92vw, 400px"
+                  width={768}
+                  height={893}
+                  alt="Portrait of Arfan Akbar Dwinarta wearing glasses and a striped shirt, flashing a peace sign"
                   fetchPriority="high"
                   loading="eager"
                   data-critical
-                  className="hero-monitor__img"
+                  className="hero-monitor__img hero-monitor__img--portrait"
                 />
               </figure>
-            </Link>
+            </a>
           </div>
         </div>
       </section>

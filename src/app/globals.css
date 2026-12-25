@@ -845,9 +845,59 @@ html[data-theme="light"] .theme-toggle__text--dark {
   .hero-monitor:hover .hero-monitor__screen {
     border-color: var(--c-accent);
   }
-  html:not(.gl-on) .hero-monitor:hover .hero-monitor__img {
+  html:not(.gl-on) .hero-monitor:hover .hero-monitor__img,
+  .hero-monitor--portrait:hover .hero-monitor__img--portrait {
     transform: scale(1.03);
   }
+}
+
+.hero-monitor--portrait {
+  grid-column: 8 / -1;
+  justify-self: end;
+  width: min(100%, clamp(310px, 34svh + 90px, 400px));
+}
+
+.hero-monitor__screen--portrait {
+  aspect-ratio: 768 / 780;
+  border: 1px solid var(--c-line-strong);
+  background:
+    radial-gradient(ellipse 74% 68% at 52% 42%, rgb(46 88 255 / 0.28), rgb(24 31 48 / 0.86) 56%, var(--c-bg-elev) 100%);
+}
+
+html[data-theme="light"] .hero-monitor__screen--portrait {
+  background:
+    radial-gradient(ellipse 74% 68% at 52% 42%, rgb(26 63 209 / 0.12), rgb(232 235 242 / 0.72) 58%, #ffffff 100%);
+}
+
+.hero-monitor__screen--portrait::before,
+.hero-monitor__screen--portrait::after {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  z-index: 2;
+  pointer-events: none;
+  border-color: var(--c-accent-text);
+  border-style: solid;
+  opacity: 0.85;
+}
+
+.hero-monitor__screen--portrait::before {
+  left: 0.55rem;
+  border-width: 2px 0 0 2px;
+}
+
+.hero-monitor__screen--portrait::after {
+  right: 0.55rem;
+  border-width: 2px 2px 0 0;
+}
+
+.hero-monitor__img--portrait {
+  object-fit: cover;
+  object-position: 50% 0%;
+  filter: saturate(0.92) contrast(1.03);
+  transform-origin: center bottom;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -3077,6 +3127,9 @@ html.gl-on .site-footer {
   .hero-monitor {
     grid-column: 7 / -1;
   }
+  .hero-monitor--portrait {
+    width: min(100%, 340px);
+  }
   .toolbox-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3211,6 +3264,10 @@ html.gl-on .site-footer {
   .hero-copy,
   .hero-monitor {
     grid-column: 1 / -1;
+  }
+  .hero-monitor--portrait {
+    width: 100%;
+    justify-self: stretch;
   }
   .monitor-card__title-link {
     display: inline-flex;
