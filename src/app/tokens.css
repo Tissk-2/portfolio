@@ -7,9 +7,11 @@
   --c-muted: #b2bac7;
   --c-line: rgb(241 242 238 / 0.14);
   --c-line-strong: rgb(241 242 238 / 0.28);
+  --c-header-bg: rgb(10 11 14 / 0.996);
 
   /* Mineral cue sheet (light polarity for reading prose, toolbox, resume) */
   --c-sheet: #edeee9;
+  --c-sheet-gl: rgb(237 238 233 / 0.996);
   --c-sheet-card: #f7f8f5;
   --c-sheet-ink: #0d0f12;
   --c-sheet-muted: #474f5c;
@@ -23,14 +25,40 @@
   --c-accent-sheet: #1a3fd1;
   --c-accent-sheet-hover: #1330a6;
 
+  /* Button shutter wipes */
+  --c-btn-primary-fill: #f1f2ee;
+  --c-btn-primary-hover-ink: #0a0b0e;
+  --c-btn-secondary-fill: #f1f2ee;
+  --c-btn-secondary-hover-ink: #0a0b0e;
+
+  /* Telemetry signal panel */
+  --c-signal-bg: #0a0b0e;
+  --c-signal-elev: #12141a;
+  --c-signal-fg: #f1f2ee;
+  --c-signal-muted: #b2bac7;
+  --c-signal-line: rgb(241 242 238 / 0.14);
+  --c-signal-line-strong: rgb(241 242 238 / 0.28);
+  --c-signal-border: rgb(13 15 18 / 0.25);
+  --c-signal-accent: #2e58ff;
+  --c-signal-accent-text: #8ca8ff;
+  --c-signal-live: #34d399;
+  --c-signal-pill-ink: #b6c8ff;
+  --c-signal-pill-hover-bg: #1a1f29;
+  --c-signal-pill-elapsed-border: rgb(140 168 255 / 0.48);
+  --c-signal-pill-elapsed-bg: rgb(46 88 255 / 0.14);
+  --c-signal-pill-elapsed-ink: #dce5ff;
+  --c-signal-active-focus: #ffffff;
+
   /* Live tally status */
   --c-live: #34d399;
   --c-live-sheet: #14532d;
   --c-error: #fca5a5;
   --c-error-sheet: #991b1b;
 
-  /* Curtain transition */
+  /* Curtain transition & 404 monitor */
   --c-curtain: #0f1218;
+  --c-nosignal-bg: rgb(18 20 26 / 0.88);
+  --c-nosignal-stamp-bg: rgb(10 11 14 / 0.92);
 
   /* Typography */
   --f-display: var(--font-archivo), system-ui, -apple-system, sans-serif;
@@ -64,4 +92,64 @@
   --z-cursor: 80;
   --z-curtain: 90;
   --z-loader: 100;
+}
+
+/* Daylight Studio (light polarity) */
+html[data-theme="light"] {
+  --c-bg: #f8f8f5;
+  --c-bg-elev: #ffffff;
+  --c-fg: #0c0e12;
+  --c-muted: #454d5a;
+  --c-line: rgb(12 14 18 / 0.14);
+  --c-line-strong: rgb(12 14 18 / 0.28);
+  --c-header-bg: rgb(248 248 245 / 0.99);
+
+  /* Subtle mineral tint keeps reading bands distinct from daylight stage */
+  --c-sheet: #eceee8;
+  --c-sheet-gl: rgb(236 238 232 / 0.996);
+  --c-sheet-card: #ffffff;
+  --c-sheet-ink: #0d0f12;
+  --c-sheet-muted: #454d5a;
+  --c-sheet-line: rgb(13 15 18 / 0.15);
+  --c-sheet-line-strong: rgb(13 15 18 / 0.34);
+
+  /* Cobalt AA+ on light ground */
+  --c-accent: #1a3fd1;
+  --c-accent-hover: #1330a6;
+  --c-accent-text: #1a3fd1;
+  --c-accent-sheet: #1a3fd1;
+  --c-accent-sheet-hover: #1330a6;
+
+  /* Button shutter wipes invert to ink on daylight ground */
+  --c-btn-primary-fill: #0c0e12;
+  --c-btn-primary-hover-ink: #f8f8f5;
+  --c-btn-secondary-fill: #0c0e12;
+  --c-btn-secondary-hover-ink: #f8f8f5;
+
+  /* Telemetry signal panel shifts to crisp white card in daylight mode */
+  --c-signal-bg: #ffffff;
+  --c-signal-elev: #f5f6f2;
+  --c-signal-fg: #0d0f12;
+  --c-signal-muted: #454d5a;
+  --c-signal-line: rgb(13 15 18 / 0.14);
+  --c-signal-line-strong: rgb(13 15 18 / 0.3);
+  --c-signal-border: rgb(13 15 18 / 0.2);
+  --c-signal-accent: #1a3fd1;
+  --c-signal-accent-text: #1a3fd1;
+  --c-signal-live: #14532d;
+  --c-signal-pill-ink: #1a3fd1;
+  --c-signal-pill-hover-bg: #e4ebfa;
+  --c-signal-pill-elapsed-border: rgb(26 63 209 / 0.42);
+  --c-signal-pill-elapsed-bg: rgb(26 63 209 / 0.09);
+  --c-signal-pill-elapsed-ink: #1330a6;
+  --c-signal-active-focus: #0d0f12;
+
+  --c-live: #15803d;
+  --c-live-sheet: #14532d;
+  --c-error: #991b1b;
+  --c-error-sheet: #991b1b;
+
+  --c-curtain: #eceee8;
+  --c-nosignal-bg: rgb(255 255 255 / 0.94);
+  --c-nosignal-stamp-bg: rgb(255 255 255 / 0.96);
 }

@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 
 // Runs before first paint so hidden-until-revealed styles never trap no-JS or reduced-motion visitors,
 // and skips the shutter loader on inner routes, mobile/touch screens, and repeat visits in the session.
-const flagsScript = `var r=document.documentElement;r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion');var s=false;try{s=sessionStorage.getItem('ad_loaded')==='1'}catch(e){}if(location.pathname!=='/'||matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)').matches||s)r.classList.add('no-loader');`;
+const flagsScript = `var r=document.documentElement;var t='dark';try{if(localStorage.getItem('ad_theme')==='light')t='light';}catch(e){}r.dataset.theme=t;r.style.colorScheme=t;r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion');var s=false;try{s=sessionStorage.getItem('ad_loaded')==='1'}catch(e){}if(location.pathname!=='/'||matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)').matches||s)r.classList.add('no-loader');`;
 
 export default function RootLayout({
   children,

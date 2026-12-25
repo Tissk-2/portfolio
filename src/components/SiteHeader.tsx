@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { CopyAction } from "./CopyAction";
 import { CloseIcon, MenuIcon } from "./Icons";
 import { RollLink } from "./RollLink";
+import { ThemeToggle } from "./ThemeToggle";
 import { site } from "@/data/site";
 
 export function SiteHeader() {
@@ -85,38 +86,42 @@ export function SiteHeader() {
             </span>
           </div>
 
-          <nav className="site-nav" aria-label="Primary">
-            {site.nav.map((item) => {
-              const active =
-                item.href === "/resume/"
-                  ? isResume
-                  : item.href === "/#work"
-                    ? isProjects
-                    : false;
-              return (
-                <RollLink
-                  key={item.href}
-                  href={item.href}
-                  label={item.label}
-                  className="site-nav__link"
-                  ariaCurrent={active ? "page" : undefined}
-                  cue={item.label}
-                />
-              );
-            })}
-          </nav>
+          <div className="site-header__controls">
+            <nav className="site-nav" aria-label="Primary">
+              {site.nav.map((item) => {
+                const active =
+                  item.href === "/resume/"
+                    ? isResume
+                    : item.href === "/#work"
+                      ? isProjects
+                      : false;
+                return (
+                  <RollLink
+                    key={item.href}
+                    href={item.href}
+                    label={item.label}
+                    className="site-nav__link"
+                    ariaCurrent={active ? "page" : undefined}
+                    cue={item.label}
+                  />
+                );
+              })}
+            </nav>
 
-          <button
-            ref={triggerRef}
-            type="button"
-            className="menu-toggle"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpenForPath(open ? null : pathname)}
-          >
-            {open ? <CloseIcon width={16} height={16} /> : <MenuIcon width={16} height={16} />}
-            <span>{open ? "Close" : "Menu"}</span>
-          </button>
+            <ThemeToggle />
+
+            <button
+              ref={triggerRef}
+              type="button"
+              className="menu-toggle"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpenForPath(open ? null : pathname)}
+            >
+              {open ? <CloseIcon width={16} height={16} /> : <MenuIcon width={16} height={16} />}
+              <span>{open ? "Close" : "Menu"}</span>
+            </button>
+          </div>
         </div>
         <div className="cue-rail" aria-hidden="true">
           <span className="cue-rail__fill" data-cue-progress />
