@@ -1,32 +1,13 @@
 import type { Metadata } from "next";
-import { Fira_Sans, JetBrains_Mono, Onest } from "next/font/google";
+import { Motion } from "@/components/Motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { profile } from "@/data/profile";
-import { SITE_URL } from "@/lib/site";
+import { site } from "@/data/site";
+import { archivo, jetbrainsMono } from "./fonts";
 import "./globals.css";
 
-const onest = Onest({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-onest",
-});
-
-const firaSans = Fira_Sans({
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-  variable: "--font-fira-sans",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jetbrains-mono",
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(site.url),
   alternates: {
     canonical: "/",
   },
@@ -35,36 +16,39 @@ export const metadata: Metadata = {
     follow: true,
   },
   title: {
-    default: `${profile.fullName} · Full-Stack Developer`,
-    template: `%s · ${profile.fullName}`,
+    default: `${site.name} | ${site.role}`,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "Portfolio of Arfan Akbar Dwinarta, a Class XI software engineering student at SMKN 4 Malang shipping Laravel backends, Next.js interfaces, PostgreSQL schemas, and Flutter apps.",
+  description: site.description,
   openGraph: {
-    siteName: `${profile.fullName} Portfolio`,
+    siteName: `${site.name} Portfolio`,
     url: "/",
-    title: `${profile.fullName} · Full-Stack Developer`,
+    title: `${site.name} | ${site.role}`,
     description:
-      "Full-stack Laravel, Next.js, PostgreSQL, and Flutter builds from Malang, Indonesia.",
+      "Full-stack Laravel, Next.js, Vue 3, PostgreSQL, and Flutter builds from Malang, Indonesia.",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "/images/og-cover.jpg",
+        url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Shin Joy Spa bilingual booking platform built by Arfan Akbar Dwinarta",
+        alt: "Arfan Akbar Dwinarta portfolio featuring shipped full-stack software built in Malang",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.fullName} · Full-Stack Developer`,
+    title: `${site.name} | ${site.role}`,
     description:
-      "Full-stack Laravel, Next.js, PostgreSQL, and Flutter builds from Malang, Indonesia.",
-    images: ["/images/og-cover.jpg"],
+      "Full-stack Laravel, Next.js, Vue 3, PostgreSQL, and Flutter builds from Malang, Indonesia.",
+    images: ["/og.png"],
   },
 };
+
+// Runs before first paint so hidden-until-revealed styles never trap no-JS or reduced-motion visitors,
+// and skips the shutter loader on inner routes, mobile/touch screens, and repeat visits in the session.
+const flagsScript = `var r=document.documentElement;r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion');var s=false;try{s=sessionStorage.getItem('ad_loaded')==='1'}catch(e){}if(location.pathname!=='/'||matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)').matches||s)r.classList.add('no-loader');`;
 
 export default function RootLayout({
   children,
@@ -74,23 +58,63 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${onest.variable} ${firaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${archivo.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: flagsScript }} />
+        <style
+          dangerouslySetInnerHTML={{
+            __html: "html.no-loader #loader{display:none!important}",
+          }}
+        />
+      </head>
       <body>
-        <a className="skip" href="#main">
+        <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <div className="page-frame">
-          <SiteHeader />
-          <div className="shell-grid">
-            <div className="shell-rail" aria-hidden="true" />
-            <div className="shell-body">
-              {children}
-              <SiteFooter />
-            </div>
-            <div className="shell-rail shell-rail--right" aria-hidden="true" />
+
+        {/* Persistent WebGL host, transition curtain, cursor follower, and first-load shutter */}
+        <div id="gl" aria-hidden="true" />
+        <div id="curtain" aria-hidden="true">
+          <div className="curtain__panel">
+            <span className="curtain__label" data-curtain-label />
           </div>
         </div>
+        <div id="cursor" aria-hidden="true">
+          <span data-cursor-label />
+        </div>
+        <div id="loader" role="status" aria-label="Loading" className="no-print">
+          <div className="loader__shutter loader__shutter--top" aria-hidden="true" />
+          <div className="loader__shutter loader__shutter--bottom" aria-hidden="true" />
+          <div className="loader__hud">
+            <div className="loader__row">
+              <span className="loader__name" data-loader-out>
+                {site.firstName} {site.lastName}
+              </span>
+              <span className="loader__count tabular" data-loader-out data-loader-count>
+                000%
+              </span>
+            </div>
+            <div className="loader__track" data-loader-out>
+              <div className="loader__bar" data-loader-bar />
+            </div>
+            <div className="loader__row loader__row--sub">
+              <span data-loader-out>Malang, Indonesia</span>
+              <span className="tabular" data-loader-out>
+                {site.coordinates}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <SiteHeader />
+        <div className="site-shell">
+          {children}
+          <SiteFooter />
+        </div>
+
+        <Motion />
       </body>
     </html>
   );

@@ -3,448 +3,196 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { PKL_INQUIRY_MAILTO, profile } from "@/data/profile";
-import { ArrowLeftIcon, CloseIcon, MenuIcon } from "./Icons";
-
-const navItems = [
-  { href: "/", label: "Home", match: "home" },
-  { href: "/#projects", label: "Projects", match: "projects" },
-  { href: "/#stack", label: "Stack", match: "stack" },
-  { href: "/resume/", label: "Resume", match: "resume" },
-] as const;
-
-type HomeSection = "home" | "projects" | "stack";
+import { CopyAction } from "./CopyAction";
+import { CloseIcon, MenuIcon } from "./Icons";
+import { RollLink } from "./RollLink";
+import { site } from "@/data/site";
 
 export function SiteHeader() {
-  const pathname = usePathname() ?? "/";
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [homeSection, setHomeSection] = useState<HomeSection>("home");
-  const toggleRef = useRef<HTMLButtonElement | null>(null);
-  const drawerRef = useRef<HTMLElement | null>(null);
-  const brandRef = useRef<HTMLAnchorElement | null>(null);
-  const clickLockUntilRef = useRef<number>(0);
+  const pathname = usePathname() || "/";
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const open = openForPath === pathname;
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const isResume = pathname.startsWith("/resume");
-  const isProject = pathname.startsWith("/projects");
-  const isHome = pathname === "/";
-
-  function closeMenu(restoreFocus = false) {
-    setMenuOpen(false);
-    if (restoreFocus) {
-      toggleRef.current?.focus();
-    }
-  }
+  const isProjects = pathname.startsWith("/projects");
 
   useEffect(() => {
-    if (!menuOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const firstLink = menuRef.current?.querySelector<HTMLElement>("a, button");
+    firstLink?.focus();
 
-    const mainEl = document.querySelector("main");
-    const footerEl = document.querySelector("footer");
-    const brandEl = brandRef.current;
-    mainEl?.setAttribute("inert", "");
-    footerEl?.setAttribute("inert", "");
-    brandEl?.setAttribute("inert", "");
-
-    const focusFirstFrame = window.requestAnimationFrame(() => {
-      const firstLink = drawerRef.current?.querySelector<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      );
-      firstLink?.focus();
-    });
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setMenuOpen(false);
-        toggleRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpenForPath(null);
+        triggerRef.current?.focus();
         return;
       }
-
-      if (event.key !== "Tab") return;
-
-      const drawerItems = drawerRef.current
-        ? Array.from(
-            drawerRef.current.querySelectorAll<HTMLElement>(
-              'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-            ),
-          )
-        : [];
-      const focusables = toggleRef.current
-        ? [toggleRef.current, ...drawerItems]
-        : drawerItems;
-
-      if (focusables.length === 0) return;
-
-      const currentIndex = focusables.indexOf(
-        document.activeElement as HTMLElement,
-      );
-
-      if (currentIndex === -1) {
-        event.preventDefault();
-        focusables[event.shiftKey ? focusables.length - 1 : 0]?.focus();
-        return;
-      }
-
-      if (event.shiftKey) {
-        if (currentIndex === 0) {
-          event.preventDefault();
-          focusables[focusables.length - 1]?.focus();
-        } else if (currentIndex === 1) {
-          event.preventDefault();
-          focusables[0]?.focus();
+      if (e.key === "Tab" && menuRef.current) {
+        const nodes = [
+          ...menuRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled])',
+          ),
+        ];
+        if (!nodes.length) return;
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
         }
-      } else if (currentIndex === focusables.length - 1) {
-        event.preventDefault();
-        focusables[0]?.focus();
-      } else if (currentIndex === 0) {
-        event.preventDefault();
-        focusables[1]?.focus();
       }
-    }
-
-    const desktopMedia = window.matchMedia("(min-width: 720px)");
-    function onDesktopMatch(event: MediaQueryListEvent) {
-      if (event.matches) {
-        setMenuOpen(false);
-      }
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-    desktopMedia.addEventListener("change", onDesktopMatch);
-
-    return () => {
-      window.cancelAnimationFrame(focusFirstFrame);
-      document.body.style.overflow = previousOverflow;
-      mainEl?.removeAttribute("inert");
-      footerEl?.removeAttribute("inert");
-      brandEl?.removeAttribute("inert");
-      window.removeEventListener("keydown", onKeyDown);
-      desktopMedia.removeEventListener("change", onDesktopMatch);
     };
-  }, [menuOpen]);
 
-  useEffect(() => {
-    if (!isHome) return;
-
-    const heroEl = document.querySelector<HTMLElement>(".hero");
-    const projectsEl = document.getElementById("projects");
-    const grafiduEl = document.getElementById("grafidu");
-    const duoEl = document.querySelector<HTMLElement>(".duo-section");
-    const stackEl = document.getElementById("stack");
-    const sideEl = document.querySelector<HTMLElement>(".side-shelf");
-    const targets = [
-      heroEl,
-      projectsEl,
-      grafiduEl,
-      duoEl,
-      stackEl,
-      sideEl,
-    ].filter((el): el is HTMLElement => el !== null);
-
-    const latestEntries = new Map<Element, IntersectionObserverEntry>();
-
-    function resolveSection() {
-      if (Date.now() < clickLockUntilRef.current) return;
-
-      const heroEntry = heroEl ? latestEntries.get(heroEl) : undefined;
-      if (
-        heroEntry &&
-        heroEntry.isIntersecting &&
-        heroEntry.intersectionRatio >= 0.35
-      ) {
-        setHomeSection("home");
-        return;
-      }
-
-      const stackEntry = stackEl ? latestEntries.get(stackEl) : undefined;
-      const sideEntry = sideEl ? latestEntries.get(sideEl) : undefined;
-      if (
-        (stackEntry?.isIntersecting &&
-          stackEntry.boundingClientRect.top <= 300) ||
-        sideEntry?.isIntersecting
-      ) {
-        setHomeSection("stack");
-        return;
-      }
-
-      const projectsEntry = projectsEl
-        ? latestEntries.get(projectsEl)
-        : undefined;
-      const grafiduEntry = grafiduEl ? latestEntries.get(grafiduEl) : undefined;
-      const duoEntry = duoEl ? latestEntries.get(duoEl) : undefined;
-
-      if (
-        projectsEntry?.isIntersecting ||
-        grafiduEntry?.isIntersecting ||
-        duoEntry?.isIntersecting
-      ) {
-        setHomeSection("projects");
-        return;
-      }
-
-      if (stackEntry && stackEntry.boundingClientRect.top < 0) {
-        setHomeSection("stack");
-      } else if (!heroEntry || heroEntry.boundingClientRect.top >= 0) {
-        setHomeSection("home");
-      } else {
-        setHomeSection("projects");
-      }
-    }
-
-    function syncFromHash() {
-      const hash = window.location.hash;
-      if (hash === "#stack") {
-        clickLockUntilRef.current = Date.now() + 700;
-        setHomeSection("stack");
-      } else if (hash === "#projects" || hash === "#grafidu") {
-        clickLockUntilRef.current = Date.now() + 700;
-        setHomeSection("projects");
-      } else {
-        resolveSection();
-      }
-    }
-
-    const initFrame = window.requestAnimationFrame(syncFromHash);
-
-    const observer =
-      targets.length > 0
-        ? new IntersectionObserver(
-            (entries) => {
-              for (const entry of entries) {
-                latestEntries.set(entry.target, entry);
-              }
-              resolveSection();
-            },
-            {
-              rootMargin: "-10% 0px -30% 0px",
-              threshold: [0, 0.2, 0.35, 0.65],
-            },
-          )
-        : null;
-
-    for (const el of targets) {
-      observer?.observe(el);
-    }
-
-    window.addEventListener("hashchange", syncFromHash);
-
+    window.addEventListener("keydown", onKey);
     return () => {
-      window.cancelAnimationFrame(initFrame);
-      observer?.disconnect();
-      window.removeEventListener("hashchange", syncFromHash);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
     };
-  }, [isHome]);
+  }, [open]);
 
-  function handleNavClick(match: (typeof navItems)[number]["match"]) {
-    setMenuOpen(false);
-    if (match === "home" || match === "projects" || match === "stack") {
-      clickLockUntilRef.current = Date.now() + 700;
-      setHomeSection(match);
-    }
+  function closeMenu() {
+    setOpenForPath(null);
+    triggerRef.current?.focus();
   }
-
-  const activeMatch = isResume
-    ? "resume"
-    : isProject
-      ? "projects"
-      : isHome
-        ? homeSection
-        : "";
-
-  const menuButton = (
-    <button
-      ref={toggleRef}
-      type="button"
-      className="btn btn--primary btn--sm"
-      aria-expanded={menuOpen}
-      aria-controls="mobile-nav-drawer"
-      onClick={() => setMenuOpen((prev) => !prev)}
-    >
-      {menuOpen ? (
-        <CloseIcon width={15} height={15} />
-      ) : (
-        <MenuIcon width={15} height={15} />
-      )}
-      <span>{menuOpen ? "Close" : "Menu"}</span>
-    </button>
-  );
 
   return (
     <>
-      <header className="site-header">
-        <div className="site-header__bar">
-          <Link
-            ref={brandRef}
-            href="/"
-            prefetch={false}
-            className="brand-mark"
-            onClick={() => handleNavClick("home")}
-          >
-            <span className="brand-mark__badge" aria-hidden="true">
-              {profile.monogram}
+      <header className="site-header no-print">
+        <div className="site-header__inner">
+          <div className="site-header__brand">
+            <Link
+              href="/"
+              prefetch={false}
+              className="brand-mark"
+              data-cue="Home"
+              aria-current={pathname === "/" ? "page" : undefined}
+            >
+              <span className="brand-mark__dot" aria-hidden="true" />
+              <span className="brand-mark__name">
+                {site.firstName} {site.lastName}
+              </span>
+            </Link>
+            <span className="site-header__clock tabular" data-wib-clock>
+              Malang WIB
             </span>
-            <span>{profile.shortName}</span>
-          </Link>
+          </div>
 
-          <nav className="site-nav__pill" aria-label="Primary navigation">
-            {navItems.map((item) => {
-              const active = item.match === activeMatch;
-              const ariaCurrent = active
-                ? isHome && item.match !== "home"
-                  ? "location"
-                  : "page"
-                : undefined;
-
+          <nav className="site-nav" aria-label="Primary">
+            {site.nav.map((item) => {
+              const active =
+                item.href === "/resume/"
+                  ? isResume
+                  : item.href === "/#work"
+                    ? isProjects
+                    : false;
               return (
-                <Link
+                <RollLink
                   key={item.href}
                   href={item.href}
-                  prefetch={false}
-                  className={`site-nav__link${active ? " site-nav__link--active" : ""}`}
-                  aria-current={ariaCurrent}
-                  onClick={() => handleNavClick(item.match)}
-                >
-                  {item.label}
-                </Link>
+                  label={item.label}
+                  className="site-nav__link"
+                  ariaCurrent={active ? "page" : undefined}
+                  cue={item.label}
+                />
               );
             })}
           </nav>
 
-          <div className="site-header__actions">
-            <a
-              href={profile.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="header-text-link"
-            >
-              GitHub
-            </a>
-            <a
-              href={profile.linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="header-text-link"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={PKL_INQUIRY_MAILTO}
-              className="btn btn--primary btn--sm"
-            >
-              Email Arfan
-            </a>
-          </div>
+          <button
+            ref={triggerRef}
+            type="button"
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpenForPath(open ? null : pathname)}
+          >
+            {open ? <CloseIcon width={16} height={16} /> : <MenuIcon width={16} height={16} />}
+            <span>{open ? "Close" : "Menu"}</span>
+          </button>
+        </div>
+        <div className="cue-rail" aria-hidden="true">
+          <span className="cue-rail__fill" data-cue-progress />
+        </div>
+      </header>
 
-          <div className="site-header__mobile-actions">
-            {!menuOpen ? (
-              isResume ? (
-                <Link
-                  href="/"
-                  prefetch={false}
-                  className="btn btn--secondary btn--sm"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <ArrowLeftIcon width={14} height={14} />
-                  <span>Home</span>
-                </Link>
-              ) : isProject ? (
-                <Link
-                  href="/#projects"
-                  prefetch={false}
-                  className="btn btn--secondary btn--sm"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <ArrowLeftIcon width={14} height={14} />
-                  <span>Projects</span>
-                </Link>
-              ) : (
-                <Link
-                  href="/resume/"
-                  prefetch={false}
-                  className="btn btn--secondary btn--sm"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  Resume
-                </Link>
-              )
-            ) : null}
-            {menuButton}
-          </div>
+      <div
+        id="mobile-menu"
+        ref={menuRef}
+        className={`mobile-menu no-print${open ? " is-open" : ""}`}
+        hidden={!open}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation"
+      >
+        <div className="mobile-menu__head">
+          <span className="mobile-menu__tag">
+            <span className="live-dot" aria-hidden="true" />
+            {site.availabilityShort}
+          </span>
+          <button
+            type="button"
+            className="menu-toggle"
+            onClick={closeMenu}
+            aria-label="Close navigation menu"
+          >
+            <CloseIcon width={16} height={16} />
+            <span>Close</span>
+          </button>
         </div>
 
-        {menuOpen ? (
-          <nav
-            ref={drawerRef}
-            id="mobile-nav-drawer"
-            role="dialog"
-            aria-modal="true"
-            className="mobile-drawer"
-            aria-label="Site navigation"
+        <nav className="mobile-menu__nav" aria-label="Mobile">
+          <Link
+            href="/"
+            prefetch={false}
+            className="mobile-menu__link"
+            aria-current={pathname === "/" ? "page" : undefined}
+            onClick={() => setOpenForPath(null)}
           >
-            <ul className="mobile-drawer__list">
-              {navItems.map((item) => {
-                const active = item.match === activeMatch;
-                const ariaCurrent = active
-                  ? isHome && item.match !== "home"
-                    ? "location"
-                    : "page"
-                  : undefined;
+            Home
+          </Link>
+          {site.nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              prefetch={false}
+              className="mobile-menu__link"
+              aria-current={
+                (item.href === "/resume/" && isResume) ||
+                (item.href === "/#work" && isProjects)
+                  ? "page"
+                  : undefined
+              }
+              onClick={() => setOpenForPath(null)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      prefetch={false}
-                      className={`mobile-drawer__link${active ? " mobile-drawer__link--active" : ""}`}
-                      aria-current={ariaCurrent}
-                      onClick={() => handleNavClick(item.match)}
-                    >
-                      <span>{item.label}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="mobile-drawer__socials">
-              <a
-                href={profile.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn--secondary btn--sm"
-                onClick={() => setMenuOpen(false)}
-              >
-                GitHub
-              </a>
-              <a
-                href={profile.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn--secondary btn--sm"
-                onClick={() => setMenuOpen(false)}
-              >
-                LinkedIn
-              </a>
-              <a
-                href={PKL_INQUIRY_MAILTO}
-                className="btn btn--primary btn--sm"
-                onClick={() => setMenuOpen(false)}
-              >
-                Email Arfan
-              </a>
-            </div>
-          </nav>
-        ) : null}
-      </header>
-      {menuOpen ? (
-        <div
-          className="mobile-drawer-backdrop"
-          aria-hidden="true"
-          onClick={() => closeMenu(true)}
-        />
-      ) : null}
+        <div className="mobile-menu__foot">
+          <p className="mobile-menu__meta tabular" data-wib-clock>
+            Malang WIB
+          </p>
+          <p className="mobile-menu__meta">{site.coordinates}</p>
+          <div className="mobile-menu__actions">
+            <CopyAction
+              value={site.email}
+              label={`Copy ${site.email}`}
+              copiedLabel="Email copied"
+              variant="primary"
+              mono
+            />
+          </div>
+        </div>
+      </div>
     </>
   );
 }

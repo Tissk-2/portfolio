@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CopyAction } from "@/components/CopyAction";
+import { ActionButton } from "@/components/ActionButton";
 import { ArrowUpRightIcon } from "@/components/Icons";
-import { WorkshopBento } from "@/components/WorkshopBento";
-import { PKL_INQUIRY_MAILTO, profile } from "@/data/profile";
-import { featuredProjects, secondaryProjects } from "@/data/projects";
+import { ProgramStage } from "@/components/ProgramStage";
+import { ToolboxConsole } from "@/components/ToolboxConsole";
+import {
+  featuredProjects,
+  profile,
+  secondaryProjects,
+  site,
+} from "@/data/site";
 import { absoluteUrl, serializeJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,13 +19,14 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const [shinJoy, grafidu, sinomAra, alnu] = featuredProjects;
+  const flagship = featuredProjects[0];
   const sameAs = profile.socials
     .map((item) => item.href)
     .filter(
       (href): href is string =>
         typeof href === "string" && href.startsWith("https://"),
     );
+
   const homeJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -30,7 +36,7 @@ export default function HomePage() {
         name: profile.fullName,
         alternateName: profile.handle,
         url: absoluteUrl("/"),
-        image: absoluteUrl("/images/og-cover.jpg"),
+        image: absoluteUrl("/og.png"),
         email: `mailto:${profile.email}`,
         jobTitle: profile.role,
         affiliation: {
@@ -61,8 +67,7 @@ export default function HomePage() {
         "@id": absoluteUrl("/#website"),
         name: `${profile.fullName} Portfolio`,
         url: absoluteUrl("/"),
-        description:
-          "Portfolio of Arfan Akbar Dwinarta, Class XI Software Engineering student at SMKN 4 Malang shipping Laravel, Next.js, PostgreSQL, and Flutter builds.",
+        description: site.description,
         author: {
           "@id": absoluteUrl("/#person"),
         },
@@ -71,508 +76,253 @@ export default function HomePage() {
   };
 
   return (
-    <main id="main" tabIndex={-1} className="shell-main">
+    <main id="main" tabIndex={-1} className="page-main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }}
       />
-      {/* Section 1: Centered Hero + Desktop Ice-Sky Fanned 3-Build Collage */}
-      <section className="hero" aria-labelledby="hero-heading">
-        <div className="band-inner">
-          <h1 id="hero-heading" className="hero__headline">
-            Hey, I&apos;m Arfan.
-            <br />
-            Full-stack software built in Malang.
+
+      {/* 1. Poster Hero: Monumental Broadcast Masthead + Live Program Monitor 01 */}
+      <section className="stage-band hero-band" aria-labelledby="hero-heading">
+        <div className="band-wrap hero-layout">
+          <div className="hero-meta">
+            <span className="hero-status">
+              <span className="live-dot" data-hero-pulse aria-hidden="true" />
+              <span>{site.availabilityShort} · {site.school}</span>
+            </span>
+            <span className="hero-coords tabular">
+              {site.coordinates} · {site.timezone}
+            </span>
+          </div>
+
+          <h1 id="hero-heading" className="hero-wordmark" data-split="chars" data-intro>
+            <span className="hero-wordmark__line">{site.firstName.toUpperCase()}</span>
+            <span className="hero-wordmark__line">{site.lastName.toUpperCase()}</span>
           </h1>
-          <p className="hero__lead">
-            Class XI Software Engineering student at SMKN 4 Malang shipping
-            Laravel backends, Next.js interfaces, PostgreSQL schemas, and
-            Flutter apps. Open for PKL internships and junior full-stack roles.
-          </p>
-          <div className="hero__actions">
+
+          <div className="hero-bottom">
+            <div className="hero-copy" data-reveal="up" data-intro data-delay="0.14">
+              <p className="hero-lead">
+                Full-stack software built in Malang. Class XI Software
+                Engineering student shipping Laravel backends, Next.js
+                interfaces, PostgreSQL schemas, and Flutter apps.
+              </p>
+              <div className="hero-actions">
+                <ActionButton href="/#work" variant="primary" cue="Selected work">
+                  Selected work
+                </ActionButton>
+                <ActionButton href="/resume/" variant="secondary" cue="Resume">
+                  Open resume
+                </ActionButton>
+              </div>
+            </div>
+
             <Link
-              href="/#projects"
+              href={`/projects/${flagship.slug}/`}
               prefetch={false}
-              className="btn btn--primary"
+              className="hero-monitor"
+              data-cursor="Inspect"
+              data-cue={flagship.title}
+              data-reveal="clip"
+              data-intro
+              data-delay="0.18"
             >
-              Explore featured builds
-            </Link>
-            <Link
-              href="/resume/"
-              className="btn btn--secondary hero__desktop-resume"
-            >
-              Open printable resume
-            </Link>
-            <a
-              href={PKL_INQUIRY_MAILTO}
-              className="btn btn--secondary hero__mobile-email"
-            >
-              Email Arfan
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="collage-stage"
-        aria-label="Featured software previews"
-      >
-        <div className="collage-stage__grid">
-          <Link
-            href={`/projects/${grafidu.slug}/`}
-            prefetch={false}
-            className="collage-card collage-card--left"
-            aria-label="Inspect Grafidu vocational LMS case study"
-          >
-            <img
-              src={grafidu.cover.src}
-              srcSet={grafidu.cover.srcSet}
-              sizes="(max-width: 679px) 1px, (max-width: 1080px) 30vw, 310px"
-              width={grafidu.cover.width}
-              height={grafidu.cover.height}
-              alt={grafidu.cover.alt}
-              decoding="async"
-              className="collage-card__img"
-            />
-            <span className="collage-card__tag">
-              <span>Grafidu · Team of 5</span>
-              <ArrowUpRightIcon width={12} height={12} />
-            </span>
-          </Link>
-
-          <Link
-            href={`/projects/${shinJoy.slug}/`}
-            prefetch={false}
-            className="collage-card collage-card--center"
-            aria-label="Inspect Shin Joy Spa booking engine case study"
-          >
-            <img
-              src={shinJoy.cover.src}
-              srcSet={shinJoy.cover.srcSet}
-              sizes="(max-width: 679px) 1px, (max-width: 1080px) 42vw, 420px"
-              width={shinJoy.cover.width}
-              height={shinJoy.cover.height}
-              alt={shinJoy.cover.alt}
-              fetchPriority="high"
-              className="collage-card__img"
-            />
-            <span className="collage-card__tag">
-              <span>Shin Joy Spa · Solo client</span>
-              <ArrowUpRightIcon width={12} height={12} />
-            </span>
-          </Link>
-
-          <Link
-            href={`/projects/${sinomAra.slug}/`}
-            prefetch={false}
-            className="collage-card collage-card--right"
-            aria-label="Inspect Sinom ARA storefront case study"
-          >
-            <img
-              src={sinomAra.cover.src}
-              srcSet={sinomAra.cover.srcSet}
-              sizes="(max-width: 679px) 1px, (max-width: 1080px) 30vw, 310px"
-              width={sinomAra.cover.width}
-              height={sinomAra.cover.height}
-              alt={sinomAra.cover.alt}
-              decoding="async"
-              className="collage-card__img"
-            />
-            <span className="collage-card__tag">
-              <span>Sinom ARA · Solo</span>
-              <ArrowUpRightIcon width={12} height={12} />
-            </span>
-          </Link>
-        </div>
-
-        <p className="collage-stage__caption">
-          Select any preview to inspect its engineering case study.
-        </p>
-      </section>
-
-      {/* Section 2: Featured Builds (Flagship Shin Joy Spa -> Grafidu -> Sinom ARA & ALNU) */}
-      <section
-        id="projects"
-        className="projects-lead"
-        aria-labelledby="projects-heading"
-      >
-        <div className="band-inner">
-          <div className="section-bar">
-            <h2 id="projects-heading" className="section-heading">
-              Featured builds
-            </h2>
-            <p className="section-aside">
-              Solo client software, competition entries, and live web builds.
-            </p>
-          </div>
-
-          <article className="flagship-stage">
-            <Link
-              href={`/projects/${shinJoy.slug}/`}
-              prefetch={false}
-              className="flagship-stage__media"
-              aria-label="Open Shin Joy Spa engineering case study"
-            >
-              <img
-                src="/images/shin-joy-schedule-card.webp"
-                srcSet="/images/shin-joy-schedule-card-640.webp 640w, /images/shin-joy-schedule-card.webp 1024w"
-                sizes="(max-width: 1080px) 92vw, 620px"
-                width={1024}
-                height={590}
-                alt="Shin Joy Spa admin room schedule showing Anggrek suite reservations and cleaning buffers"
-                className="flagship-stage__img"
-                decoding="async"
-              />
-            </Link>
-
-            <div className="flagship-stage__copy">
-              <div className="flagship-stage__head">
-                <h3 className="flagship-stage__title">
-                  Shin Joy Spa: room locks and two-way Telegram
-                </h3>
-                <span className="flagship-stage__year tabular">
-                  {shinJoy.period}
+              <div className="hero-monitor__bar">
+                <span className="hero-monitor__ch tabular">CH 01 · ON AIR</span>
+                <span className="hero-monitor__name">
+                  {flagship.title} · Solo client
+                  <span className="sr-only"> case study</span>
                 </span>
               </div>
-              <p className="flagship-stage__meta">{shinJoy.cardContext}</p>
-              <p className="flagship-stage__body">
-                Bilingual Laravel and Vue 3 booking platform serializing room
-                approvals under MySQL REPEATABLE-READ isolation, paired with a
-                2-second transactional outbox and verified Telegram staff
-                webhooks.
-              </p>
-              <p className="flagship-stage__spec">
-                PHP 8.4 · Laravel · Vue 3 · MySQL · PHPUnit 80% · Playwright E2E
-              </p>
-              <div className="flagship-stage__actions">
-                <Link
-                  href={`/projects/${shinJoy.slug}/`}
-                  prefetch={false}
-                  className="btn btn--on-blue"
-                >
-                  Read Shin Joy Spa case study
-                </Link>
-                <a
-                  href={shinJoy.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-link inline-link--on-blue"
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRightIcon width={15} height={15} />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* Featured #2: Full-Width Cool Mist Editorial Split (Grafidu) */}
-      <section id="grafidu" className="grafidu-band" aria-labelledby="grafidu-heading">
-        <div className="band-inner grafidu-split">
-          <Link
-            href={`/projects/${grafidu.slug}/`}
-            prefetch={false}
-            className="lifted-plate"
-            aria-label="Open Grafidu vocational LMS case study"
-          >
-            <img
-              src={grafidu.cover.src}
-              srcSet={grafidu.cover.srcSet}
-              sizes="(max-width: 1080px) 92vw, 620px"
-              width={grafidu.cover.width}
-              height={grafidu.cover.height}
-              alt={grafidu.cover.alt}
-              className="lifted-plate__img"
-              loading="lazy"
-              decoding="async"
-            />
-          </Link>
-
-          <div>
-            <h3 id="grafidu-heading" className="grafidu-copy__title">
-              {grafidu.title}
-            </h3>
-            <p className="card-context">{grafidu.cardContext}</p>
-            <p className="grafidu-copy__body">
-              Vocational LMS built for XI RPL classes where students track
-              grades and assignments while teachers manage grading queues and
-              generate quizzes via a loopback-only 9Router gateway with
-              per-user rate limits.
-            </p>
-            <p className="mono-spec">
-              Next.js App Router · TypeScript · PostgreSQL (postgres.js) ·
-              9Router · Hashed sessions
-            </p>
-            <div className="grafidu-copy__actions">
-              <Link
-                href={`/projects/${grafidu.slug}/`}
-                prefetch={false}
-                className="btn btn--primary"
+              <figure
+                className="hero-monitor__screen"
+                data-gl
+                data-gl-instant
               >
-                Open Grafidu case study
-              </Link>
-              <a
-                href={grafidu.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-link"
-              >
-                <span>GitHub</span>
-                <ArrowUpRightIcon width={15} height={15} />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
+                <img
+                  src={flagship.cover.src}
+                  srcSet={flagship.cover.srcSet}
+                  sizes="(max-width: 960px) 94vw, 44vw"
+                  width={flagship.cover.width}
+                  height={flagship.cover.height}
+                  alt={flagship.cover.alt}
+                  fetchPriority="high"
+                  loading="eager"
+                  data-critical
+                  className="hero-monitor__img"
+                />
+              </figure>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Featured #3 & #4: Open 50/50 Hairline Duo (Sinom ARA + ALNU) */}
+      {/* 2. Sticky Program Stage: Signature Scroll + Hover Switcher */}
+      <ProgramStage projects={featuredProjects} />
+
+      {/* 3. Mineral Cue Sheet: Engineering Statement, Real Facts, Bio & Interactive Toolbox */}
       <section
-        className="duo-section"
-        aria-label="Sinom ARA and ALNU featured projects"
+        id="about"
+        className="sheet-band about-section"
+        aria-labelledby="about-heading"
       >
-        <div className="duo-grid">
-          <article className="duo-item">
-            <Link
-              href={`/projects/${sinomAra.slug}/`}
-              prefetch={false}
-              className="duo-item__media"
-              aria-label="Read Sinom ARA case study"
-            >
-              <img
-                src={sinomAra.cover.src}
-                srcSet={sinomAra.cover.srcSet}
-                sizes="(max-width: 900px) 92vw, 540px"
-                width={sinomAra.cover.width}
-                height={sinomAra.cover.height}
-                alt={sinomAra.cover.alt}
-                className="duo-item__img"
-                loading="lazy"
-                decoding="async"
-              />
-            </Link>
-
-            <div className="duo-item__head">
-              <h3 className="duo-item__title">{sinomAra.title}</h3>
-              <span className="duo-item__stack">
-                Next.js 16 · React 19 · Framer Motion
-              </span>
-            </div>
-            <p className="card-context">{sinomAra.cardContext}</p>
-
-            <p className="duo-item__desc">
-              Retail ordering and reseller partnership tiers for ARA Sinom,
-              isolated from a live Framer Motion choreography experiment hosted
-              on Vercel and verified with Vitest and Playwright.
-            </p>
-
-            <div className="duo-item__links">
-              <Link
-                href={`/projects/${sinomAra.slug}/`}
-                prefetch={false}
-                className="inline-link"
-              >
-                Read Sinom ARA case study
-              </Link>
-              {sinomAra.liveUrl ? (
-                <a
-                  href={sinomAra.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-link inline-link--muted"
-                >
-                  <span>Visit Vercel experiment</span>
-                  <ArrowUpRightIcon width={14} height={14} />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ) : null}
-            </div>
-          </article>
-
-          <article className="duo-item">
-            <Link
-              href={`/projects/${alnu.slug}/`}
-              prefetch={false}
-              className="duo-item__media"
-              aria-label="Read ALNU case study"
-            >
-              <img
-                src={alnu.cover.src}
-                srcSet={alnu.cover.srcSet}
-                sizes="(max-width: 900px) 92vw, 540px"
-                width={alnu.cover.width}
-                height={alnu.cover.height}
-                alt={alnu.cover.alt}
-                className="duo-item__img"
-                loading="lazy"
-                decoding="async"
-              />
-            </Link>
-
-            <div className="duo-item__head">
-              <h3 className="duo-item__title">{alnu.title}</h3>
-              <span className="duo-item__stack">
-                HTML5 · CSS · JS · PHP · SQL
-              </span>
-            </div>
-            <p className="card-context">{alnu.cardContext}</p>
-
-            <p className="duo-item__desc">
-              Indonesian flora and fauna catalog with embedded wildlife audio on
-              GitHub Pages, extended by a separate PHP and SQL backend for auth,
-              avatar uploads, likes, comments, and quizzes.
-            </p>
-
-            <div className="duo-item__links">
-              <Link
-                href={`/projects/${alnu.slug}/`}
-                prefetch={false}
-                className="inline-link"
-              >
-                Read ALNU case study
-              </Link>
-              {alnu.liveUrl ? (
-                <a
-                  href={alnu.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-link inline-link--muted"
-                >
-                  <span>Open GitHub Pages</span>
-                  <ArrowUpRightIcon width={14} height={14} />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ) : null}
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* Section 3: Inside the Workshop (#stack, Bio, Malang Availability) */}
-      <WorkshopBento />
-
-      {/* Section 4: Soft Ice-Sky Horizontal Side Builds Shelf */}
-      <section className="side-shelf" aria-labelledby="side-builds-heading">
-        <div className="band-inner side-shelf__grid">
-          <div>
-            <h2 id="side-builds-heading" className="section-heading">
-              Side builds
+        <div className="band-wrap">
+          <div className="sheet-top">
+            <h2 id="about-heading" className="sr-only">
+              Engineering approach and stack
             </h2>
-            <p className="side-shelf__lead">
-              Smaller mobile and browser experiments shipped between school
-              projects.
+            <p className="sheet-statement" data-split="lines">
+              I build web software for real constraints: locking spa rooms
+              against race conditions, shielding free AI quotas behind a
+              loopback queue, and verifying flows with automated tests before
+              shipping.
             </p>
           </div>
 
-          <ul className="side-list">
-            {secondaryProjects.map((item) => {
+          <dl className="facts-strip" aria-label="Verified engineering highlights">
+            {site.facts.map((fact) => (
+              <div key={fact.label} className="fact-cell" data-reveal="up">
+                <dt className="fact-cell__label">{fact.label}</dt>
+                <dd className="fact-cell__value tabular">{fact.value}</dd>
+                <dd className="fact-cell__detail">{fact.detail}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="about-grid">
+            <div className="about-bio">
+              <h3 className="about-bio__heading">Profile &amp; speaking</h3>
+              <p className="about-bio__text">
+                I am {profile.fullName}, a Class XI Software Engineering (RPL)
+                student at {profile.school} in Malang, Indonesia. I focus on
+                readable relational schemas, concurrency-safe backends, and fast
+                interfaces that stay clear under real load.
+              </p>
+              <p className="about-bio__text">
+                Outside editors and terminals, I compete in English Storytelling
+                and News Anchor stage events. Presenting scripts live shapes how
+                I structure case studies, UI copy, and team handoffs.
+              </p>
+
+              <dl className="stage-notes">
+                {profile.competitions.map((comp) => (
+                  <div key={comp.name} className="stage-notes__row">
+                    <dt className="stage-notes__term">{comp.name}</dt>
+                    <dd className="stage-notes__def">{comp.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="about-toolbox">
+              <h3 className="about-bio__heading">Daily toolbox</h3>
+              <ToolboxConsole items={profile.toolbox} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Archive Index: Side Builds with Floating Pointer Preview */}
+      <section
+        id="archive"
+        className="stage-band archive-section"
+        aria-labelledby="archive-heading"
+      >
+        <div className="band-wrap">
+          <header className="section-head">
+            <div>
+              <h2 id="archive-heading" className="section-title" data-split="lines">
+                Side builds
+              </h2>
+            </div>
+            <p className="section-note">
+              Smaller mobile and browser experiments shipped between school and
+              client work.
+            </p>
+          </header>
+
+          <ul className="archive-list" data-archive-index>
+            {secondaryProjects.map((item, i) => {
               const primaryHref = item.liveUrl ?? item.repoUrl;
               return (
-                <li key={item.title} className="side-row">
-                  <a
-                    href={primaryHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="side-row__thumb"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                  >
+                <li
+                  key={item.title}
+                  className="archive-row"
+                  data-preview={item.thumb.src}
+                  data-preview-alt={item.thumb.alt}
+                >
+                  <div className="archive-row__thumb-mobile">
                     <img
                       src={item.thumb.src}
                       width={item.thumb.width}
                       height={item.thumb.height}
                       alt=""
-                      className="side-row__img"
                       loading="lazy"
                       decoding="async"
                     />
-                  </a>
+                  </div>
 
-                  <div className="side-row__meta">
-                    <h3 className="side-row__title">
+                  <span className="archive-row__idx tabular">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+
+                  <div className="archive-row__main">
+                    <h3 className="archive-row__title">
                       <a
                         href={primaryHref}
                         target="_blank"
-                        rel="noreferrer"
-                        className="side-row__title-link"
+                        rel="noopener noreferrer"
+                        className="archive-row__link"
+                        data-cursor="Open"
                       >
-                        {item.title}
+                        <span>{item.title}</span>
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     </h3>
-                    <p className="side-row__desc">{item.shortLine}</p>
-                    <div className="side-row__links">
+                    <p className="archive-row__desc">{item.shortLine}</p>
+                  </div>
+
+                  <span className="archive-row__stack">{item.stackCompact}</span>
+
+                  <div className="archive-row__links">
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link text-link--dark"
+                    >
+                      <span>Source</span>
+                      <ArrowUpRightIcon width={13} height={13} />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    {item.liveUrl ? (
                       <a
-                        href={item.repoUrl}
+                        href={item.liveUrl}
                         target="_blank"
-                        rel="noreferrer"
-                        className="inline-link"
+                        rel="noopener noreferrer"
+                        className="text-link text-link--dark"
                       >
-                        <span>Source</span>
+                        <span>Live</span>
                         <ArrowUpRightIcon width={13} height={13} />
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>
-                      {item.liveUrl ? (
-                        <a
-                          href={item.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-link inline-link--muted"
-                        >
-                          <span>Live app</span>
-                          <ArrowUpRightIcon width={13} height={13} />
-                          <span className="sr-only">
-                            {" "}
-                            (opens in a new tab)
-                          </span>
-                        </a>
-                      ) : null}
-                    </div>
+                    ) : null}
                   </div>
-
-                  <span className="side-row__stack">{item.stackCompact}</span>
                 </li>
               );
             })}
           </ul>
         </div>
-      </section>
 
-      {/* Section 5: Closing PKL & Resume Band */}
-      <section className="closing-band" aria-labelledby="closing-heading">
-        <div className="band-inner closing-band__inner">
-          <div>
-            <h2 id="closing-heading" className="closing-band__title">
-              Hiring for a PKL internship or junior full-stack role?
-            </h2>
-            <p className="closing-band__desc">
-              Available from Malang (WIB) for remote or on-site web engineering
-              teams. Grab the one-page PDF resume or copy my email directly.
-            </p>
-          </div>
-
-          <div className="closing-band__actions">
-            <Link
-              href="/resume/"
-              prefetch={false}
-              className="btn btn--primary"
-            >
-              Open printable resume
-            </Link>
-            <CopyAction
-              value={profile.email}
-              label={`Copy ${profile.email}`}
-              ariaLabel="Copy email address"
-              copiedLabel="Email copied"
-              variant="secondary"
-              mono
-            />
-            <a href={PKL_INQUIRY_MAILTO} className="inline-link">
-              Open email app
-            </a>
-          </div>
+        <div className="archive-preview" aria-hidden="true">
+          <img
+            src={secondaryProjects[0].thumb.src}
+            width={384}
+            height={240}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </section>
     </main>

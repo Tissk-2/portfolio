@@ -4,29 +4,25 @@ import { PrinterIcon } from "./Icons";
 
 interface PrintResumeButtonProps {
   size?: "md" | "sm";
-  variant?: "primary" | "secondary";
-  className?: string;
+  variant?: "sheet-secondary" | "sheet-primary" | "secondary";
 }
 
 export function PrintResumeButton({
-  size = "md",
-  variant = "secondary",
-  className = "",
+  size = "sm",
+  variant = "sheet-secondary",
 }: PrintResumeButtonProps) {
-  const classes = [
-    "btn",
-    variant === "primary" ? "btn--primary" : "btn--secondary",
-    size === "sm" ? "btn--sm" : "",
-    "no-print",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <button type="button" className={classes} onClick={() => window.print()}>
-      <PrinterIcon width={15} height={15} />
-      <span>Print page</span>
+    <button
+      type="button"
+      onClick={() => window.print()}
+      className={`btn btn--${variant}${size === "sm" ? " btn--sm" : ""}`}
+      data-fill
+    >
+      <span className="btn__fill" aria-hidden="true" />
+      <span className="btn__content">
+        <PrinterIcon width={14} height={14} />
+        <span>Print / Save PDF</span>
+      </span>
     </button>
   );
 }

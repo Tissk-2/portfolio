@@ -8,13 +8,13 @@ interface CopyActionProps {
   label: string;
   ariaLabel?: string;
   copiedLabel?: string;
-  variant?: "dark" | "soft" | "secondary";
+  variant?: "primary" | "secondary" | "sheet-primary" | "sheet-secondary" | "quiet";
   size?: "md" | "sm";
   mono?: boolean;
   className?: string;
 }
 
-type CopyState = "idle" | "copied" | "failed";
+type CopyState = "idle" | "copied" | "error";
 
 export function CopyAction({
   value,
@@ -26,117 +26,83 @@ export function CopyAction({
   mono = false,
   className = "",
 }: CopyActionProps) {
-  const [state, setState] = useState<CopyState>("idle");
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [status, setStatus] = useState<CopyState>("idle");
+  const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     };
   }, []);
 
   async function handleCopy() {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    let ok = false;
-
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(value);
-        ok = true;
-      }
+      await navigator.clipboard.writeText(value);
+      setStatus("copied");
     } catch {
-      ok = false;
-    }
-
-    if (!ok) {
       try {
-        const helper = document.createElement("textarea");
-        helper.value = value;
-        helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.opacity = "0";
-        document.body.appendChild(helper);
-        helper.select();
-        ok = document.execCommand("copy");
-        document.body.removeChild(helper);
+        const input = document.createElement("textarea");
+        input.value = value;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(input);
+        setStatus(ok ? "copied" : "error");
       } catch {
-        ok = false;
+        setStatus("error");
       }
     }
-
-    if (ok) {
-      setState("copied");
-      timerRef.current = setTimeout(() => setState("idle"), 2400);
-    } else {
-      setState("failed");
-      timerRef.current = setTimeout(() => setState("idle"), 6000);
-    }
+    timerRef.current = window.setTimeout(() => setStatus("idle"), 2400);
   }
 
-  const stateClass =
-    state === "copied"
-      ? "btn--copied"
-      : state === "failed"
-        ? "btn--error"
-        : `btn--${variant}`;
-
-  const classes = [
-    "btn",
-    stateClass,
-    size === "sm" ? "btn--sm" : "",
-    mono ? "btn--mono" : "",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const text =
-    state === "copied"
+  const display =
+    status === "copied"
       ? copiedLabel
-      : state === "failed"
-        ? "Copy failed"
+      : status === "error"
+        ? "Copy blocked"
         : label;
 
-  const buttonAriaLabel = ariaLabel ?? `Copy ${label}`;
-  const readableTarget = ariaLabel
-    ? ariaLabel.replace(/^Copy\s+/i, "")
-    : label;
+  const isQuiet = variant === "quiet";
+  const classes = isQuiet
+    ? `copy-quiet${status !== "idle" ? ` is-${status}` : ""}${
+        className ? ` ${className}` : ""
+      }`
+    : `btn btn--${variant}${size === "sm" ? " btn--sm" : ""}${
+        mono ? " is-mono" : ""
+      }${status !== "idle" ? ` is-${status}` : ""}${
+        className ? ` ${className}` : ""
+      }`;
 
   return (
-    <>
-      <button
-        type="button"
-        className={classes}
-        onClick={handleCopy}
-        aria-label={buttonAriaLabel}
-      >
-        {state === "copied" ? (
+    <button
+      type="button"
+      className={classes}
+      onClick={handleCopy}
+      aria-label={ariaLabel}
+      data-fill={!isQuiet ? "" : undefined}
+    >
+      {!isQuiet ? <span className="btn__fill" aria-hidden="true" /> : null}
+      <span className={isQuiet ? "copy-quiet__inner" : "btn__content"}>
+        {status === "copied" ? (
           <CheckIcon width={14} height={14} />
-        ) : state === "failed" ? (
+        ) : status === "error" ? (
           <AlertIcon width={14} height={14} />
         ) : (
           <CopyIcon width={14} height={14} />
         )}
-        <span>{text}</span>
-        <span className="sr-only" aria-live="polite">
-          {state === "copied"
-            ? `${readableTarget} copied to clipboard.`
-            : state === "failed"
-              ? `Copy failed for ${readableTarget}. Select and copy manually.`
-              : ""}
-        </span>
-      </button>
-      {state === "failed" ? (
-        <p className="copy-fallback" role="status">
-          {value.length <= 60 ? (
-            <>
-              Select manually: <code>{value}</code>
-            </>
-          ) : (
-            "Clipboard blocked. Select text manually."
-          )}
-        </p>
-      ) : null}
-    </>
+        <span>{display}</span>
+      </span>
+      <span className="sr-only" role="status" aria-live="polite">
+        {status === "copied"
+          ? `${copiedLabel}: ${value}`
+          : status === "error"
+            ? `Clipboard blocked. Value is ${value}`
+            : ""}
+      </span>
+    </button>
   );
 }

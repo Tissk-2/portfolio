@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ActionButton } from "@/components/ActionButton";
 import { CodeSnippetCard } from "@/components/CodeSnippetCard";
 import {
   ArrowLeftIcon,
@@ -10,6 +11,8 @@ import {
 import { profile } from "@/data/profile";
 import { featuredProjects, getFeaturedProject } from "@/data/projects";
 import { absoluteUrl, serializeJsonLd } from "@/lib/site";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return featuredProjects.map((project) => ({ slug: project.slug }));
@@ -22,19 +25,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = getFeaturedProject(slug);
-  if (!project) {
-    return { title: "Project not found" };
-  }
+  if (!project) return { title: "Project not found" };
   const pagePath = `/projects/${project.slug}/`;
   return {
     title: project.title,
-    description: project.oneLiner,
-    alternates: {
-      canonical: pagePath,
-    },
+    description: project.seoDescription,
+    alternates: { canonical: pagePath },
     openGraph: {
-      title: `${project.title} · ${profile.fullName}`,
-      description: project.oneLiner,
+      title: `${project.title} | ${profile.fullName}`,
+      description: project.seoDescription,
       url: pagePath,
       type: "article",
       images: [
@@ -48,8 +47,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} · ${profile.fullName}`,
-      description: project.oneLiner,
+      title: `${project.title} | ${profile.fullName}`,
+      description: project.seoDescription,
       images: [project.cover.src],
     },
   };
@@ -68,8 +67,10 @@ export default async function ProjectCaseStudyPage({
   const nextProject =
     featuredProjects[(currentIndex + 1) % featuredProjects.length];
   const heroShot = project.gallery[0] ?? project.cover;
-  const hasLongPills = project.highlightCard.pills.some((p) => p.length > 6);
+  const chNum = String(currentIndex + 1).padStart(2, "0");
+  const nextChNum = String(((currentIndex + 1) % featuredProjects.length) + 1).padStart(2, "0");
   const projectUrl = absoluteUrl(`/projects/${project.slug}/`);
+
   const projectJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -93,92 +94,74 @@ export default async function ProjectCaseStudyPage({
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: absoluteUrl("/"),
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Projects",
-            item: absoluteUrl("/#projects"),
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: project.title,
-            item: projectUrl,
-          },
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/#work") },
+          { "@type": "ListItem", position: 3, name: project.title, item: projectUrl },
         ],
       },
     ],
   };
 
   return (
-    <main id="main" tabIndex={-1} className="shell-main">
+    <main id="main" tabIndex={-1} className="page-main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectJsonLd) }}
       />
-      {/* Split Case Study Header + 2x2 Spec Ledger */}
-      <header className="case-hero">
-        <div className="band-inner">
-          <Link href="/#projects" prefetch={false} className="case-back">
-            <ArrowLeftIcon width={15} height={15} />
-            <span>Back to projects</span>
-          </Link>
+
+      {/* Obsidian Case Header + GL Hero Plate */}
+      <header className="stage-band case-hero">
+        <div className="band-wrap">
+          <div className="case-hero__top">
+            <Link href="/#work" prefetch={false} className="case-back" data-cue="Work">
+              <ArrowLeftIcon width={15} height={15} />
+              <span>Back to selected work</span>
+            </Link>
+            <span className="cue-code tabular">
+              CH {chNum} / 04 · {project.period}
+            </span>
+          </div>
 
           <div className="case-hero__grid">
             <div>
-              <h1 className="case-hero__title">{project.title}</h1>
-              <p className="case-hero__lead">{project.oneLiner}</p>
+              <h1 className="case-hero__title" data-split="lines" data-intro>
+                {project.title}
+              </h1>
+              <p className="case-hero__lead" data-reveal="up" data-intro data-delay="0.1">
+                {project.oneLiner}
+              </p>
 
-              <div className="case-hero__actions">
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn--primary"
-                >
-                  <span>Inspect source on GitHub</span>
-                  <ArrowUpRightIcon width={15} height={15} />
-                </a>
-
+              <div className="case-hero__actions" data-reveal="up" data-intro data-delay="0.16">
+                <ActionButton href={project.repoUrl} external variant="primary">
+                  <span>Inspect source</span>
+                  <ArrowUpRightIcon width={14} height={14} />
+                </ActionButton>
                 {project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn--secondary"
-                  >
+                  <ActionButton href={project.liveUrl} external variant="secondary">
                     <span>Open live site</span>
-                    <ArrowUpRightIcon width={15} height={15} />
-                  </a>
+                    <ArrowUpRightIcon width={14} height={14} />
+                  </ActionButton>
                 ) : (
-                  <a href="#architecture" className="btn btn--secondary">
-                    Skip to architecture code
-                  </a>
+                  <ActionButton href="#architecture" variant="secondary">
+                    Architecture code
+                  </ActionButton>
                 )}
-
                 {project.secondaryRepoUrl ? (
                   <a
                     href={project.secondaryRepoUrl}
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-link"
+                    rel="noopener noreferrer"
+                    className="text-link text-link--dark"
                   >
-                    <span>
-                      {project.secondaryRepoLabel ?? "Companion repository"}
-                    </span>
-                    <ArrowUpRightIcon width={14} height={14} />
+                    <span>{project.secondaryRepoLabel ?? "Companion repo"}</span>
+                    <ArrowUpRightIcon width={13} height={13} />
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : null}
               </div>
             </div>
 
-            <dl className="spec-ledger" aria-label={`${project.title} specs`}>
+            <dl className="spec-ledger" aria-label={`${project.title} specifications`}>
               {project.specs.map((spec) => (
                 <div key={spec.label} className="spec-ledger__cell">
                   <dt className="spec-ledger__label">{spec.label}</dt>
@@ -187,38 +170,32 @@ export default async function ProjectCaseStudyPage({
               ))}
             </dl>
           </div>
-        </div>
-      </header>
 
-      {/* Soft Ice-Sky Hero Stage */}
-      <section
-        className="case-stage"
-        aria-label={`${project.title} primary screenshot`}
-      >
-        <div className="band-inner">
-          <figure>
-            <div className="case-stage__frame">
+          <figure className="case-hero__stage">
+            <div className="case-hero__frame" data-gl data-gl-instant>
               <img
                 src={heroShot.src}
                 srcSet={heroShot.srcSet}
-                sizes="(max-width: 1080px) 92vw, 1080px"
+                sizes="(max-width: 1080px) 94vw, 1320px"
                 width={heroShot.width}
                 height={heroShot.height}
                 alt={heroShot.alt}
                 fetchPriority="high"
-                className="case-stage__img"
+                loading="eager"
+                data-critical
+                className="case-hero__img"
               />
             </div>
-            <figcaption className="case-stage__caption">
+            <figcaption className="case-hero__caption">
               {heroShot.caption}
             </figcaption>
           </figure>
         </div>
-      </section>
+      </header>
 
-      {/* 8 / 4 Deep-Dive Body + Verification Sidebar */}
-      <section className="case-body" aria-label="Engineering deep dive">
-        <div className="band-inner case-body__grid">
+      {/* Mineral Paper Technical Deep-Dive */}
+      <section className="sheet-band case-body" aria-label="Engineering deep dive">
+        <div className="band-wrap case-body__grid">
           <div className="case-narrative">
             {project.deepDive.map((block) => {
               const shot =
@@ -230,19 +207,17 @@ export default async function ProjectCaseStudyPage({
                 <section
                   key={block.id}
                   id={block.id}
+                  className="case-block"
                   aria-labelledby={`heading-${block.id}`}
                 >
-                  <h2
-                    id={`heading-${block.id}`}
-                    className="case-block__heading"
-                  >
+                  <h2 id={`heading-${block.id}`} className="case-block__heading">
                     {block.heading}
                   </h2>
                   <p className="case-block__body">{block.body}</p>
 
                   {shot ? (
                     shot.compact ? (
-                      <figure className="case-figure case-figure__emblem">
+                      <figure className="case-emblem">
                         <img
                           src={shot.src}
                           width={shot.width}
@@ -257,15 +232,13 @@ export default async function ProjectCaseStudyPage({
                       <figure className="case-figure">
                         <div
                           className={`case-figure__frame${
-                            shot.height > shot.width
-                              ? " case-figure__frame--tall"
-                              : ""
+                            shot.height > shot.width ? " is-tall" : ""
                           }`}
                         >
                           <img
                             src={shot.src}
                             srcSet={shot.srcSet}
-                            sizes="(max-width: 1080px) 92vw, 720px"
+                            sizes="(max-width: 1080px) 92vw, 760px"
                             width={shot.width}
                             height={shot.height}
                             alt={shot.alt}
@@ -292,7 +265,7 @@ export default async function ProjectCaseStudyPage({
               );
             })}
 
-            <section aria-labelledby="heading-shipped">
+            <section className="case-block" aria-labelledby="heading-shipped">
               <h2 id="heading-shipped" className="case-block__heading">
                 Scope shipped
               </h2>
@@ -307,9 +280,9 @@ export default async function ProjectCaseStudyPage({
             </section>
           </div>
 
-          <aside className="case-sidebar" aria-label="Verification and stack notes">
-            <section className="verify-card" aria-labelledby="verify-heading">
-              <h2 id="verify-heading" className="verify-card__title">
+          <aside className="case-sidebar" aria-label="Verification and highlights">
+            <section className="verify-panel" aria-labelledby="verify-heading">
+              <h2 id="verify-heading" className="verify-panel__title">
                 {project.verificationHeading}
               </h2>
               <ul className="verify-list">
@@ -323,12 +296,13 @@ export default async function ProjectCaseStudyPage({
                       <p className="verify-item__detail">
                         {item.href ? (
                           <a
-                            className="verify-item__link"
                             href={item.href}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
+                            className="text-link text-link--sheet"
                           >
                             {item.linkLabel ?? item.detail}
+                            <span className="sr-only"> (opens in a new tab)</span>
                           </a>
                         ) : (
                           item.detail
@@ -340,23 +314,16 @@ export default async function ProjectCaseStudyPage({
               </ul>
             </section>
 
-            <section
-              className="highlight-card"
-              aria-labelledby="highlight-heading"
-            >
-              <h2 id="highlight-heading" className="highlight-card__title">
+            <section className="signal-panel" aria-labelledby="highlight-heading">
+              <h2 id="highlight-heading" className="signal-panel__title">
                 {project.highlightCard.title}
               </h2>
-              <p className="highlight-card__desc">
+              <p className="signal-panel__desc">
                 {project.highlightCard.description}
               </p>
-              <ul
-                className={`highlight-card__pills${
-                  hasLongPills ? " highlight-card__pills--two" : ""
-                }`}
-              >
+              <ul className="signal-pills">
                 {project.highlightCard.pills.map((pill) => (
-                  <li key={pill} className="highlight-pill">
+                  <li key={pill} className="signal-pill tabular">
                     {pill}
                   </li>
                 ))}
@@ -366,56 +333,48 @@ export default async function ProjectCaseStudyPage({
         </div>
       </section>
 
-      {/* Cool Mist Next Case Study Visual Banner */}
-      <nav className="next-banner" aria-label="Next case study">
-        <div className="band-inner next-banner__grid">
-          <div>
-            <h2 className="next-banner__title">
-              Next case study: {nextProject.title}
-            </h2>
-            <p className="next-banner__desc">{nextProject.nextSummary}</p>
-            <div className="next-banner__actions">
-              <Link
+      {/* Next Broadcast Segment */}
+      <nav className="stage-band next-segment" aria-label="Next case study">
+        <div className="band-wrap next-segment__grid">
+          <div className="next-segment__copy">
+            <span className="cue-code tabular">NEXT · CH {nextChNum}</span>
+            <h2 className="next-segment__title">{nextProject.title}</h2>
+            <p className="next-segment__desc">{nextProject.nextSummary}</p>
+            <div className="next-segment__actions">
+              <ActionButton
                 href={`/projects/${nextProject.slug}/`}
-                prefetch={false}
-                className="btn btn--primary"
+                variant="primary"
+                cue={nextProject.title}
               >
-                Read {nextProject.title} case study
-              </Link>
-              <Link
-                href="/#projects"
-                prefetch={false}
-                className="btn btn--secondary"
-              >
-                Back to all projects
-              </Link>
-              <Link
-                href="/resume/"
-                prefetch={false}
-                className="inline-link"
-              >
-                Open printable resume
-              </Link>
+                Read {nextProject.title}
+              </ActionButton>
+              <ActionButton href="/#work" variant="secondary" cue="Work">
+                All work
+              </ActionButton>
             </div>
           </div>
 
           <Link
             href={`/projects/${nextProject.slug}/`}
             prefetch={false}
-            className="lifted-plate"
-            aria-label={`Preview ${nextProject.title}`}
+            className="next-segment__plate"
+            data-cursor="Next"
+            data-cue={nextProject.title}
+            aria-label={`Open ${nextProject.title} case study`}
           >
-            <img
-              src={nextProject.cover.src}
-              srcSet={nextProject.cover.srcSet}
-              sizes="(max-width: 1080px) 92vw, 480px"
-              width={nextProject.cover.width}
-              height={nextProject.cover.height}
-              alt={nextProject.cover.alt}
-              loading="lazy"
-              decoding="async"
-              className="lifted-plate__img"
-            />
+            <figure className="monitor-screen" data-gl data-gl-duration="0.9">
+              <img
+                src={nextProject.cover.src}
+                srcSet={nextProject.cover.srcSet}
+                sizes="(max-width: 960px) 94vw, 44vw"
+                width={nextProject.cover.width}
+                height={nextProject.cover.height}
+                alt={nextProject.cover.alt}
+                loading="lazy"
+                decoding="async"
+                className="monitor-screen__img"
+              />
+            </figure>
           </Link>
         </div>
       </nav>

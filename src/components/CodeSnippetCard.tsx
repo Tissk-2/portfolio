@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { CopyAction } from "./CopyAction";
+import { useEffect, useRef, useState } from "react";
+import { CheckIcon, CopyIcon } from "./Icons";
 
 interface CodeSnippetCardProps {
   filename: string;
@@ -14,64 +14,46 @@ export function CodeSnippetCard({
   meta,
   code,
 }: CodeSnippetCardProps) {
-  const preRef = useRef<HTMLPreElement | null>(null);
-  const [atEnd, setAtEnd] = useState(false);
-
-  const syncScrollEnd = useCallback(() => {
-    const el = preRef.current;
-    if (!el) return;
-    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2);
-  }, []);
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const el = preRef.current;
-    if (!el) return;
-
-    const frame = window.requestAnimationFrame(syncScrollEnd);
-    const resizeObserver =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(syncScrollEnd)
-        : null;
-    resizeObserver?.observe(el);
-    window.addEventListener("resize", syncScrollEnd);
-
     return () => {
-      window.cancelAnimationFrame(frame);
-      resizeObserver?.disconnect();
-      window.removeEventListener("resize", syncScrollEnd);
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     };
-  }, [syncScrollEnd, code]);
+  }, []);
+
+  async function onCopy() {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
-    <div className="code-sheet">
-      <div className="code-sheet__head">
-        <span className="code-sheet__file">{filename}</span>
-        <div className="code-sheet__right">
-          <span className="code-sheet__meta">{meta}</span>
-          <CopyAction
-            value={code}
-            label="Copy"
-            ariaLabel={`Copy ${filename} code`}
-            copiedLabel="Copied"
-            variant="secondary"
-            size="sm"
-          />
+    <figure className="code-sheet" aria-label={filename}>
+      <figcaption className="code-sheet__head">
+        <div className="code-sheet__meta">
+          <span className="code-sheet__file">{filename}</span>
+          <span className="code-sheet__tag">{meta}</span>
         </div>
-      </div>
-      <div
-        className={`code-sheet__body${atEnd ? " code-sheet__body--at-end" : ""}`}
-      >
-        <pre
-          ref={preRef}
-          tabIndex={0}
-          role="region"
-          aria-label={`${filename} code`}
-          className="code-sheet__pre"
-          onScroll={syncScrollEnd}
+        <button
+          type="button"
+          className={`code-sheet__copy${copied ? " is-copied" : ""}`}
+          onClick={onCopy}
+          aria-label={`Copy ${filename} snippet`}
         >
-          <code>{code}</code>
-        </pre>
-      </div>
-    </div>
+          {copied ? <CheckIcon width={13} height={13} /> : <CopyIcon width={13} height={13} />}
+          <span>{copied ? "Copied" : "Copy"}</span>
+        </button>
+      </figcaption>
+      <pre className="code-sheet__pre" tabIndex={0}>
+        <code>{code}</code>
+      </pre>
+    </figure>
   );
 }

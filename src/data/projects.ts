@@ -52,6 +52,7 @@ export interface FeaturedProject {
   role: string;
   context: string;
   oneLiner: string;
+  seoDescription: string;
   nextSummary: string;
   repoUrl: string;
   secondaryRepoUrl?: string;
@@ -93,7 +94,7 @@ export const featuredProjects: FeaturedProject[] = [
     slug: "shin-joy-spa",
     title: "Shin Joy Spa",
     year: "2026",
-    period: "Aug-Dec 2026",
+    period: "Aug to Dec 2026",
     cardContext: "Solo full-stack · Built for a real Malang spa",
     category: "Full-stack booking platform",
     stackSummary: "PHP 8.4 · Laravel · Inertia · Vue 3 · MySQL · Playwright",
@@ -112,6 +113,8 @@ export const featuredProjects: FeaturedProject[] = [
       "Solo client build for a real Malang spa: bilingual reservation platform, admin scheduling, and Telegram actions",
     oneLiner:
       "Solo full-stack reservation and operations platform built for a real Malang spa, using MySQL REPEATABLE-READ room locks, a 2s transactional outbox, and verified two-way Telegram staff webhooks.",
+    seoDescription:
+      "Solo Laravel and Vue 3 booking platform for a Malang spa, with MySQL room locks, a 2s transactional outbox, and Telegram staff webhooks.",
     nextSummary:
       "Solo client build for a real Malang spa: Laravel and Vue 3 booking engine with MySQL REPEATABLE-READ locks, 2s outbox, and two-way Telegram webhooks.",
     repoUrl: "https://github.com/Tissk-2/Shin-Joy-Spa-Website",
@@ -239,7 +242,7 @@ export const featuredProjects: FeaturedProject[] = [
     slug: "grafidu",
     title: "Grafidu",
     year: "2026",
-    period: "Sep-Oct 2026",
+    period: "Sep to Oct 2026",
     cardContext: "Team of 5 · Competition entry · Self-hosted 9Router AI",
     category: "Vocational LMS with AI guidance",
     stackSummary: "Next.js · TypeScript · PostgreSQL · 9Router · Server Actions",
@@ -255,6 +258,8 @@ export const featuredProjects: FeaturedProject[] = [
     context: "5-person competition entry for a vocational LMS with self-hosted 9Router AI guidance",
     oneLiner:
       "5-person software competition LMS for XI RPL classes, combining PostgreSQL grade tracking, hashed sessions, and a loopback-only 9Router AI gateway with per-user rate limits.",
+    seoDescription:
+      "Team of 5 vocational competition LMS using Next.js, PostgreSQL, hashed sessions, and a loopback 9Router AI gateway with rate limiting per user.",
     nextSummary:
       "5-person vocational competition LMS built with Next.js App Router, shared postgres.js pool, hashed sessions, and a loopback-only 9Router AI gateway.",
     repoUrl: "https://github.com/Tissk-2/Grafidu",
@@ -386,7 +391,7 @@ try {
     slug: "sinom-ara",
     title: "Sinom ARA",
     year: "2026",
-    period: "Aug-Oct 2026",
+    period: "Aug to Oct 2026",
     cardContext: "Solo build · Unlaunched storefront + live Vercel motion lab",
     category: "Storefront & reseller site",
     stackSummary: "Next.js 16 · React 19 · Framer Motion · Vitest · Playwright",
@@ -402,6 +407,8 @@ try {
     context: "Solo storefront build and separate live Vercel motion experiment for a Malang herbal drink brand",
     oneLiner:
       "Solo retail and reseller storefront for a Malang herbal drink brand (unlaunched), paired with a separate live Framer Motion choreography lab on Vercel.",
+    seoDescription:
+      "Solo Next.js 16 and React 19 storefront for a Malang herbal drink brand (unlaunched), paired with a live Framer Motion lab on Vercel.",
     nextSummary:
       "Solo Next.js 16 and React 19 storefront (unlaunched) paired with a live Framer Motion choreography lab on Vercel.",
     repoUrl: "https://github.com/Tissk-2/ara-sinom-website",
@@ -512,6 +519,8 @@ pnpm lint
     context: "2-person school catalog extended with a live GitHub Pages showcase and standalone PHP/SQL backend",
     oneLiner:
       "2-person Indonesian flora and fauna catalog live on GitHub Pages with wildlife audio, extended by a separate PHP and SQL backend for auth, uploads, likes, comments, and quizzes.",
+    seoDescription:
+      "Team of 2 Indonesian flora and fauna catalog on GitHub Pages with wildlife audio, plus a separate PHP and SQL backend for auth, uploads, and quizzes.",
     nextSummary:
       "2-person Indonesian flora and fauna archive live on GitHub Pages with wildlife audio and a separate PHP/SQL backend.",
     repoUrl: "https://github.com/Tissk-2/ALNU-",

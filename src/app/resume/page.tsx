@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ActionButton } from "@/components/ActionButton";
 import { CopyAction } from "@/components/CopyAction";
 import { PrintResumeButton } from "@/components/PrintResumeButton";
 import { profile } from "@/data/profile";
@@ -10,15 +11,28 @@ export const metadata: Metadata = {
   title: "Resume",
   description:
     "ATS-friendly one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
-  alternates: {
-    canonical: "/resume/",
-  },
+  alternates: { canonical: "/resume/" },
   openGraph: {
-    title: `Resume · ${profile.fullName}`,
+    title: `Resume | ${profile.fullName}`,
     description:
       "ATS-friendly one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
     url: "/resume/",
     type: "profile",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Arfan Akbar Dwinarta resume and full-stack software portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Resume | ${profile.fullName}`,
+    description:
+      "ATS-friendly one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
+    images: ["/og.png"],
   },
 };
 
@@ -28,7 +42,7 @@ export default function ResumePage() {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: absoluteUrl("/resume/"),
-    name: `Resume · ${profile.fullName}`,
+    name: `Resume | ${profile.fullName}`,
     description:
       "ATS-friendly one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
     mainEntity: {
@@ -47,24 +61,26 @@ export default function ResumePage() {
   };
 
   return (
-    <main id="main" tabIndex={-1} className="shell-main">
+    <main id="main" tabIndex={-1} className="page-main sheet-band resume-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(resumeJsonLd) }}
       />
-      {/* Identity Header + Action Controls + Summary */}
-      <header className="resume-header">
-        <div className="band-inner">
-          <div className="resume-header__top">
+
+      <div className="band-wrap resume-sheet">
+        <header className="resume-head">
+          <div className="resume-head__top">
             <div>
-              <h1 className="resume-header__name">{profile.fullName}</h1>
-              <p className="resume-header__sub">
+              <h1 className="resume-head__name">{profile.fullName}</h1>
+              <p className="resume-head__sub">
                 {profile.role} | {profile.location} | {profile.availability}
               </p>
               <p className="print-only resume-print-contact">
                 <a href={`mailto:${profile.email}`}>{profile.email}</a> |{" "}
                 <a href={SITE_URL}>{displayDomain}</a> |{" "}
-                <a href={profile.githubUrl}>github.com/{profile.githubUsername}</a>{" "}
+                <a href={profile.githubUrl}>
+                  github.com/{profile.githubUsername}
+                </a>{" "}
                 |{" "}
                 <a href={profile.linkedinUrl}>
                   linkedin.com/in/arfan-akbar-dwinarta-8b068a399
@@ -72,44 +88,41 @@ export default function ResumePage() {
               </p>
             </div>
 
-            <div className="resume-header__actions no-print">
+            <div className="resume-head__actions no-print">
+              <ActionButton
+                href="/arfan-akbar-dwinarta-resume.pdf"
+                download="Arfan-Akbar-Dwinarta-Resume.pdf"
+                variant="sheet-primary"
+                size="sm"
+              >
+                Download PDF
+              </ActionButton>
               <CopyAction
                 value={profile.email}
                 label="Copy email"
-                ariaLabel="Copy email address"
                 copiedLabel="Email copied"
-                variant="secondary"
+                variant="sheet-secondary"
                 size="sm"
               />
-              <PrintResumeButton size="sm" variant="secondary" />
-              <a
-                href="/arfan-akbar-dwinarta-resume.pdf"
-                download="Arfan-Akbar-Dwinarta-Resume.pdf"
-                className="btn btn--primary btn--sm"
-              >
-                Download PDF
-              </a>
+              <PrintResumeButton size="sm" variant="sheet-secondary" />
             </div>
           </div>
 
-          <section className="resume-summary" aria-labelledby="summary-heading">
-            <h2 id="summary-heading" className="resume-section-label">
+          <section className="resume-block" aria-labelledby="summary-heading">
+            <h2 id="summary-heading" className="resume-sec-label">
               Summary
             </h2>
-            <p className="resume-summary__text">{profile.resumeSummary}</p>
+            <p className="resume-summary-text">{profile.resumeSummary}</p>
           </section>
 
           <dl className="resume-ledger no-print" aria-label="Candidate summary">
             <div className="resume-ledger__cell">
-              <dt className="resume-ledger__label resume-ledger__label--open">
-                Availability
-              </dt>
+              <dt className="resume-ledger__label">Availability</dt>
               <dd className="resume-ledger__value">{profile.availability}</dd>
               <dd className="resume-ledger__meta">
                 {profile.availabilityDetail}
               </dd>
             </div>
-
             <div className="resume-ledger__cell">
               <dt className="resume-ledger__label">Education</dt>
               <dd className="resume-ledger__value">
@@ -119,7 +132,6 @@ export default function ResumePage() {
                 Software Engineering (RPL), Present
               </dd>
             </div>
-
             <div className="resume-ledger__cell">
               <dt className="resume-ledger__label">Stage competitions</dt>
               <dd className="resume-ledger__value">
@@ -130,16 +142,13 @@ export default function ResumePage() {
               </dd>
             </div>
           </dl>
-        </div>
-      </header>
+        </header>
 
-      {/* Section 2: Technical Skills (ATS-standard categories placed directly below Summary) */}
-      <section className="resume-skills-band" aria-labelledby="skills-heading">
-        <div className="band-inner">
-          <h2 id="skills-heading" className="section-heading">
+        <section className="resume-block" aria-labelledby="skills-heading">
+          <h2 id="skills-heading" className="resume-sec-heading">
             Technical Skills
           </h2>
-          <dl className="resume-skills-grid">
+          <dl className="resume-skills">
             {profile.stack.map((group) => (
               <div key={group.area} className="resume-skill-row">
                 <dt className="resume-skill-row__label">{group.area}:</dt>
@@ -147,41 +156,30 @@ export default function ResumePage() {
               </div>
             ))}
           </dl>
-        </div>
-      </section>
+        </section>
 
-      {/* Section 3: Projects (Chronological Engineering Projects + Additional Projects) */}
-      <section className="resume-builds" aria-labelledby="builds-heading">
-        <div className="band-inner">
-          <h2 id="builds-heading" className="section-heading">
+        <section className="resume-block" aria-labelledby="builds-heading">
+          <h2 id="builds-heading" className="resume-sec-heading">
             Projects
           </h2>
-
           <ol className="resume-list">
             {featuredProjects.map((project) => (
               <li key={project.slug} className="resume-row">
                 <div className="resume-row__meta no-print">
-                  <span className="resume-row__year tabular">
+                  <span className="resume-row__period tabular">
                     {project.period}
                   </span>
                   <span className="resume-row__role">{project.role}</span>
                 </div>
-
                 <div>
                   <div className="resume-row__head">
                     <Link
                       href={`/projects/${project.slug}/`}
                       prefetch={false}
                       className="resume-row__title"
+                      data-cue={project.title}
                     >
                       {project.title}
-                      <span
-                        className="resume-link-arrow no-print"
-                        aria-hidden="true"
-                      >
-                        {" "}
-                        →
-                      </span>
                     </Link>
                     <span className="print-only resume-print-meta">
                       {project.role} | {project.period}
@@ -190,7 +188,6 @@ export default function ResumePage() {
                       {project.stackSummary}
                     </span>
                   </div>
-
                   <ul className="resume-row__bullets">
                     {project.resumeBullets.map((bullet) => (
                       <li key={bullet} className="resume-row__bullet">
@@ -211,10 +208,11 @@ export default function ResumePage() {
                   <a
                     href={item.liveUrl ?? item.repoUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="resume-additional__title"
                   >
                     {item.title}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>{" "}
                   <span className="resume-additional__stack">
                     ({item.stack}
@@ -225,16 +223,13 @@ export default function ResumePage() {
               ))}
             </ul>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Section 4: Education and Achievements (Single-column ATS-clean footer section) */}
-      <section
-        className="resume-bottom"
-        aria-labelledby="education-heading"
-      >
-        <div className="band-inner">
-          <h2 id="education-heading" className="section-heading">
+        <section
+          className="resume-block resume-block--last"
+          aria-labelledby="education-heading"
+        >
+          <h2 id="education-heading" className="resume-sec-heading">
             Education and Achievements
           </h2>
           <ul className="resume-edu-list">
@@ -249,8 +244,7 @@ export default function ResumePage() {
               </div>
               <p className="resume-edu-item__detail">
                 Software Engineering (Rekayasa Perangkat Lunak / RPL) ·{" "}
-                {profile.location}. Availability: {profile.availability} (
-                {profile.availabilityDetail}).
+                {profile.location}.
               </p>
             </li>
             <li className="resume-edu-item">
@@ -268,8 +262,8 @@ export default function ResumePage() {
               </p>
             </li>
           </ul>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

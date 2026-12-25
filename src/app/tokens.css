@@ -1,57 +1,67 @@
+/* Broadcast Desk / Cue Sheet design tokens */
 :root {
-  /* Cool Daylight Blue & White palette (all pairs WCAG AA verified 4.62:1 to 16.22:1) */
-  --bg-page: #f6f8fb;
-  --bg-surface: #ffffff;
-  --bg-mist: #edf1f7;
-  --bg-sky-wash: #e2eaf6;
+  /* Control room (dark polarity) */
+  --c-bg: #0a0b0e;
+  --c-bg-elev: #12141a;
+  --c-fg: #f1f2ee;
+  --c-muted: #b2bac7;
+  --c-line: rgb(241 242 238 / 0.14);
+  --c-line-strong: rgb(241 242 238 / 0.28);
 
-  --blue-primary: #4e6fa8;
-  --blue-hover: #3f5d91;
-  --blue-active: #344f7e;
-  --blue-ink: #3b5789;
-  --blue-soft-ink: #f2f5fa;
-  --blue-tint: #eef3fa;
+  /* Mineral cue sheet (light polarity for reading prose, toolbox, resume) */
+  --c-sheet: #edeee9;
+  --c-sheet-card: #f7f8f5;
+  --c-sheet-ink: #0d0f12;
+  --c-sheet-muted: #474f5c;
+  --c-sheet-line: rgb(13 15 18 / 0.15);
+  --c-sheet-line-strong: rgb(13 15 18 / 0.34);
 
-  --ink-primary: #151b26;
-  --ink-sky: #1c2b45;
-  --ink-secondary: #434d5e;
-  --ink-muted: #586478;
+  /* Broadcast cobalt accent (AA+ verified on both grounds) */
+  --c-accent: #2e58ff;
+  --c-accent-hover: #2147e0;
+  --c-accent-text: #8ca8ff;
+  --c-accent-sheet: #1a3fd1;
+  --c-accent-sheet-hover: #1330a6;
 
-  --rule: #dce3ee;
-  --rule-strong: #c5d0e0;
-  --control-border: #7a8aa5;
-  --rule-sky: rgba(28, 43, 69, 0.14);
+  /* Live tally status */
+  --c-live: #34d399;
+  --c-live-sheet: #14532d;
+  --c-error: #fca5a5;
+  --c-error-sheet: #991b1b;
 
-  --sage-ink: #15573c;
-  --sage-bg: #e2f3eb;
-
-  --error-bg: #fef2f2;
-  --error-ink: #b91c1c;
+  /* Curtain transition */
+  --c-curtain: #0f1218;
 
   /* Typography */
-  --font-display: var(--font-onest), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-body: var(--font-fira-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --f-display: var(--font-archivo), system-ui, -apple-system, sans-serif;
+  --f-body: var(--font-archivo), system-ui, -apple-system, sans-serif;
+  --f-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
-  /* Radii */
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 20px;
-  --r-pill: 999px;
+  /* Fluid scale */
+  --t-mega: clamp(2.5rem, 10.2vw, 9.6rem);
+  --t-finale: clamp(2.3rem, 9.2vw, 8.6rem);
+  --t-xl: clamp(2rem, 1.15rem + 3.6vw, 4.5rem);
+  --t-l: clamp(1.4rem, 1.05rem + 1.45vw, 2.35rem);
+  --t-m: clamp(1.12rem, 1.02rem + 0.42vw, 1.4rem);
+  --t-body: clamp(1rem, 0.96rem + 0.16vw, 1.08rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.75rem;
 
-  /* Elevation (used exclusively on borderless lifted surfaces - never paired with 1px borders) */
-  --shadow-pill: 0 8px 22px -8px rgba(21, 27, 38, 0.12), 0 1px 4px rgba(21, 27, 38, 0.05);
-  --shadow-lift: 0 10px 26px -10px rgba(21, 27, 38, 0.12), 0 2px 6px rgba(21, 27, 38, 0.04);
-  --shadow-stage: 0 20px 42px -18px rgba(28, 43, 69, 0.22), 0 4px 12px rgba(28, 43, 69, 0.06);
+  /* Spacing and grid */
+  --u: clamp(0.5rem, 0.35rem + 0.55vw, 0.95rem);
+  --gutter: clamp(1rem, 0.55rem + 1.9vw, 2.75rem);
+  --max-wrap: 1680px;
+  --header-h: 4.1rem;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 160ms;
-  --dur-mid: 240ms;
+  /* One shape rule */
+  --radius: 2px;
 
-  /* Layout metrics */
-  --shell-max: 1280px;
-  --rail-w: 32px;
-  --header-h: 68px;
+  /* Stacking layers */
+  --z-gl: 0;
+  --z-content: 1;
+  --z-header: 50;
+  --z-menu: 65;
+  --z-cursor: 80;
+  --z-curtain: 90;
+  --z-loader: 100;
 }
