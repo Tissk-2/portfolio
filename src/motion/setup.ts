@@ -80,20 +80,59 @@ function registerArchivePreview() {
     if (!list || !box || isTouch() || prefersReducedMotion()) return;
     const img = box.querySelector<HTMLImageElement>("img");
     if (!img) return;
-    const x = gsap.quickTo(box, "x", { duration: 0.45, ease: "power3.out" });
-    const y = gsap.quickTo(box, "y", { duration: 0.45, ease: "power3.out" });
-    const rot = gsap.quickTo(box, "rotate", { duration: 0.6, ease: "power3.out" });
+    const x = gsap.quickTo(box, "x", { duration: 0.42, ease: "power3.out" });
+    const y = gsap.quickTo(box, "y", { duration: 0.42, ease: "power3.out" });
+    const rot = gsap.quickTo(box, "rotate", { duration: 0.55, ease: "power3.out" });
     let lastX = 0;
     let px = 0;
     let py = 0;
     let active = false;
+    let activeRow: HTMLElement | null = null;
+
+    const computeCoords = (row: HTMLElement, pointerX: number | null, pointerY: number | null) => {
+      const boxW = box.offsetWidth || Math.min(window.innerWidth * 0.24, 340);
+      const boxH = box.offsetHeight || boxW * 0.625;
+      const rowRect = row.getBoundingClientRect();
+      const titleEl = row.querySelector<HTMLElement>(".archive-row__link") ?? row.querySelector<HTMLElement>(".archive-row__title");
+      const mainEl = row.querySelector<HTMLElement>(".archive-row__main");
+      const titleRight = titleEl ? titleEl.getBoundingClientRect().right : rowRect.left + 260;
+      const mainRight = mainEl ? mainEl.getBoundingClientRect().right : titleRight;
+      const pad = 28;
+      // Always clear the row wordmark completely; on wider screens prefer the open lane past the description too.
+      const minClearTitle = titleRight + 48;
+      const maxX = Math.max(minClearTitle, window.innerWidth - boxW - pad);
+      const preferredBase =
+        window.innerWidth >= 1220 && mainRight + 32 <= maxX
+          ? mainRight + 32
+          : minClearTitle;
+      const desiredX =
+        pointerX !== null
+          ? pointerX > preferredBase
+            ? pointerX - boxW * 0.55
+            : preferredBase + (pointerX - rowRect.left) * 0.08
+          : preferredBase + 24;
+      const targetX = gsap.utils.clamp(minClearTitle, maxX, desiredX);
+
+      const headerEl = document.querySelector<HTMLElement>(".site-header");
+      const minY = (headerEl ? headerEl.getBoundingClientRect().bottom : 66) + 16;
+      const maxY = Math.max(minY, window.innerHeight - boxH - 16);
+      const rowCenterY = rowRect.top + rowRect.height * 0.5 - boxH * 0.5;
+      const driftY =
+        pointerY !== null
+          ? gsap.utils.clamp(-14, 14, (pointerY - (rowRect.top + rowRect.height * 0.5)) * 0.25)
+          : 0;
+      const targetY = gsap.utils.clamp(minY, maxY, rowCenterY + driftY);
+      return { targetX, targetY };
+    };
 
     const move = (e: PointerEvent) => {
       px = e.clientX;
       py = e.clientY;
-      x(px);
-      y(py);
-      rot(gsap.utils.clamp(-8, 8, (px - lastX) * 0.45));
+      if (!active || !activeRow) return;
+      const { targetX, targetY } = computeCoords(activeRow, px, py);
+      x(targetX);
+      y(targetY);
+      rot(gsap.utils.clamp(-4, 4, (px - lastX) * 0.22));
       lastX = px;
     };
 
@@ -104,13 +143,28 @@ function registerArchivePreview() {
       if (!src) return;
       if (img.getAttribute("src") !== src) img.src = src;
       img.alt = alt;
+      const wasActive = active;
       active = true;
-      gsap.to(box, { autoAlpha: 1, scale: 1, duration: 0.35, ease: ease.out, overwrite: true });
+      activeRow = target;
+      const isFocus = e.type === "focusin";
+      const { targetX, targetY } = computeCoords(
+        target,
+        isFocus ? null : px || null,
+        isFocus ? null : py || null,
+      );
+      if (!wasActive) {
+        gsap.set(box, { x: targetX, y: targetY, rotate: 0 });
+      } else {
+        x(targetX);
+        y(targetY);
+      }
+      gsap.to(box, { autoAlpha: 1, scale: 1, duration: 0.34, ease: ease.out, overwrite: "auto" });
     };
 
     const hide = () => {
       active = false;
-      gsap.to(box, { autoAlpha: 0, scale: 0.9, duration: 0.28, ease: ease.soft, overwrite: true });
+      activeRow = null;
+      gsap.to(box, { autoAlpha: 0, scale: 0.94, rotate: 0, duration: 0.26, ease: ease.soft, overwrite: "auto" });
     };
 
     const rows = list.querySelectorAll<HTMLElement>("[data-preview]");
@@ -118,13 +172,22 @@ function registerArchivePreview() {
       row.addEventListener("pointerenter", show);
       row.addEventListener("focusin", show);
     });
-    list.addEventListener("pointerleave", hide);
-    list.addEventListener("focusout", (e) => {
+    const onFocusOut = (e: FocusEvent) => {
       if (!list.contains(e.relatedTarget as Node | null)) hide();
-    });
+    };
+    list.addEventListener("pointerleave", hide);
+    list.addEventListener("focusout", onFocusOut);
     window.addEventListener("pointermove", move, { passive: true });
     const offScroll = onScroll(() => {
-      if (active && !list.contains(document.elementFromPoint(px, py))) hide();
+      if (!active || !activeRow) return;
+      const hit = px || py ? document.elementFromPoint(px, py) : null;
+      if (hit && !list.contains(hit) && !list.contains(document.activeElement)) {
+        hide();
+        return;
+      }
+      const { targetX, targetY } = computeCoords(activeRow, px || null, py || null);
+      x(targetX);
+      y(targetY);
     });
 
     return () => {
@@ -133,6 +196,7 @@ function registerArchivePreview() {
         row.removeEventListener("focusin", show);
       });
       list.removeEventListener("pointerleave", hide);
+      list.removeEventListener("focusout", onFocusOut);
       window.removeEventListener("pointermove", move);
       offScroll();
     };

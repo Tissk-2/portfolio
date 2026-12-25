@@ -20,10 +20,19 @@ export interface ProjectVerificationItem {
   linkLabel?: string;
 }
 
+export interface SignalCadenceStep {
+  pill: string;
+  attemptLabel: string;
+  elapsed: string;
+  state: string;
+  detail: string;
+}
+
 export interface ProjectHighlightCard {
   title: string;
   description: string;
   pills: string[];
+  cadenceSteps?: SignalCadenceStep[];
 }
 
 export interface ProjectCodeSnippet {
@@ -145,7 +154,7 @@ export const featuredProjects: FeaturedProject[] = [
         height: 1019,
         alt: "Shin Joy Spa admin booking creation screen showing package selection, therapist count, and approval toggle",
         caption:
-          "Automated Playwright E2E fixture capture of front-desk reservation intake supporting walk-in, phone, and WhatsApp bookings alongside online requests.",
+          "Admin front-desk reservation intake supporting walk-in, phone, and WhatsApp bookings alongside online requests (demo staff account).",
       },
       {
         src: "/images/shin-joy-schedule.webp",
@@ -153,7 +162,7 @@ export const featuredProjects: FeaturedProject[] = [
         height: 1082,
         alt: "Shin Joy Spa daily room schedule showing Anggrek and Melati room reservations, cleaning windows, and maintenance blocks",
         caption:
-          "Automated Playwright E2E fixture capture (using the 01/12/2099 test fixture date) of the daily room schedule tracking Anggrek and Melati suite assignments, cleaning buffers, and maintenance windows.",
+          "Daily room schedule captured with sample Indonesian demo bookings on 01/12/2026 tracking Anggrek and Melati suite assignments, cleaning buffers, and maintenance windows.",
       },
     ],
     specs: [
@@ -229,8 +238,42 @@ export const featuredProjects: FeaturedProject[] = [
     highlightCard: {
       title: "Outbox retry cadence",
       description:
-        "A 2-second Laravel scheduler dispatches due deliveries under a 5-minute worker lease.",
+        "A 2-second Laravel scheduler dispatches due deliveries under a 5-minute worker lease (max 5 attempts).",
       pills: ["60s", "5m", "15m", "1h"],
+      cadenceSteps: [
+        {
+          pill: "60s",
+          attemptLabel: "Retry 1 of 4",
+          elapsed: "+1m 00s",
+          state: "OutboxDeliveryState::Retry",
+          detail:
+            "First retryable failure (SMTP or Telegram error). Clears lease token and sets available_at +60s.",
+        },
+        {
+          pill: "5m",
+          attemptLabel: "Retry 2 of 4",
+          elapsed: "+6m 00s",
+          state: "OutboxDeliveryState::Retry",
+          detail:
+            "Second backoff delay (300s). Dispatched on the next 2s scheduler poll once available_at passes.",
+        },
+        {
+          pill: "15m",
+          attemptLabel: "Retry 3 of 4",
+          elapsed: "+21m 00s",
+          state: "OutboxDeliveryState::Retry",
+          detail:
+            "Third backoff delay (900s). Avoids hammering rate-limited Telegram or mail relays during brief outages.",
+        },
+        {
+          pill: "1h",
+          attemptLabel: "Retry 4 of 4",
+          elapsed: "+1h 21m",
+          state: "Final retry before Failed",
+          detail:
+            "Fourth backoff delay (3600s). Once attempts hits max_attempts (5), DeliverOutboxMessage marks the row Failed.",
+        },
+      ],
     },
     resumeBullets: [
       "Architected a solo bilingual (ID/EN) reservation platform for a real Malang spa using Laravel, Inertia.js, and Vue 3, unifying online bookings with walk-in, phone, and WhatsApp intake.",

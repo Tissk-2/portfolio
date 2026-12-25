@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionButton } from "@/components/ActionButton";
 import { CodeSnippetCard } from "@/components/CodeSnippetCard";
+import { SignalPanel } from "@/components/SignalPanel";
 import {
   ArrowLeftIcon,
   ArrowUpRightIcon,
@@ -195,141 +196,178 @@ export default async function ProjectCaseStudyPage({
 
       {/* Mineral Paper Technical Deep-Dive */}
       <section className="sheet-band case-body" aria-label="Engineering deep dive">
-        <div className="band-wrap case-body__grid">
-          <div className="case-narrative">
-            {project.deepDive.map((block) => {
-              const shot =
-                typeof block.galleryIndex === "number"
-                  ? project.gallery[block.galleryIndex]
-                  : undefined;
-
-              return (
-                <section
+        <div className="band-wrap">
+          <div className="sheet-masthead case-masthead">
+            <span className="sheet-masthead__tag tabular" aria-hidden="true">
+              <span className="sheet-masthead__tick" />
+              CUE SHEET · CH {chNum} / 04 · RUN OF SHOW
+            </span>
+            <nav className="case-rundown" aria-label="Jump to section">
+              {project.deepDive.map((block, idx) => (
+                <a
                   key={block.id}
-                  id={block.id}
-                  className="case-block"
-                  aria-labelledby={`heading-${block.id}`}
+                  href={`#${block.id}`}
+                  className="case-rundown__link tabular"
                 >
-                  <h2 id={`heading-${block.id}`} className="case-block__heading">
-                    {block.heading}
-                  </h2>
-                  <p className="case-block__body">{block.body}</p>
+                  <span className="case-rundown__num">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span>
+                    {block.id.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase())}
+                  </span>
+                </a>
+              ))}
+              <a href="#shipped" className="case-rundown__link tabular">
+                <span className="case-rundown__num">
+                  {String(project.deepDive.length + 1).padStart(2, "0")}
+                </span>
+                <span>Scope shipped</span>
+              </a>
+            </nav>
+          </div>
 
-                  {shot ? (
-                    shot.compact ? (
-                      <figure className="case-emblem">
-                        <img
-                          src={shot.src}
-                          width={shot.width}
-                          height={shot.height}
-                          alt={shot.alt}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <figcaption>{shot.caption}</figcaption>
-                      </figure>
-                    ) : (
-                      <figure className="case-figure">
-                        <div
-                          className={`case-figure__frame${
-                            shot.height > shot.width ? " is-tall" : ""
-                          }`}
-                        >
+          <div className="case-body__grid">
+            <div className="case-narrative">
+              {project.deepDive.map((block, idx) => {
+                const shot =
+                  typeof block.galleryIndex === "number"
+                    ? project.gallery[block.galleryIndex]
+                    : undefined;
+
+                return (
+                  <section
+                    key={block.id}
+                    id={block.id}
+                    className="case-block"
+                    aria-labelledby={`heading-${block.id}`}
+                  >
+                    <div className="case-block__cue tabular" aria-hidden="true">
+                      <span>CUE {chNum}.{String(idx + 1).padStart(2, "0")}</span>
+                      {block.showSnippet ? <span>CODE SHEET</span> : null}
+                    </div>
+                    <h2 id={`heading-${block.id}`} className="case-block__heading">
+                      {block.heading}
+                    </h2>
+                    <p className="case-block__body">{block.body}</p>
+
+                    {shot ? (
+                      shot.compact ? (
+                        <figure className="case-emblem">
                           <img
                             src={shot.src}
-                            srcSet={shot.srcSet}
-                            sizes="(max-width: 1080px) 92vw, 760px"
                             width={shot.width}
                             height={shot.height}
                             alt={shot.alt}
                             loading="lazy"
                             decoding="async"
-                            className="case-figure__img"
                           />
-                        </div>
-                        <figcaption className="case-figure__caption">
-                          {shot.caption}
-                        </figcaption>
-                      </figure>
-                    )
-                  ) : null}
-
-                  {block.showSnippet ? (
-                    <CodeSnippetCard
-                      filename={project.codeSnippet.filename}
-                      meta={project.codeSnippet.meta}
-                      code={project.codeSnippet.code}
-                    />
-                  ) : null}
-                </section>
-              );
-            })}
-
-            <section className="case-block" aria-labelledby="heading-shipped">
-              <h2 id="heading-shipped" className="case-block__heading">
-                Scope shipped
-              </h2>
-              <p className="case-block__body">{project.overview}</p>
-              <ul className="case-checklist">
-                {project.whatWasBuilt.map((point) => (
-                  <li key={point} className="case-checklist__item">
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
-
-          <aside className="case-sidebar" aria-label="Verification and highlights">
-            <section className="verify-panel" aria-labelledby="verify-heading">
-              <h2 id="verify-heading" className="verify-panel__title">
-                {project.verificationHeading}
-              </h2>
-              <ul className="verify-list">
-                {project.verificationItems.map((item) => (
-                  <li key={item.title} className="verify-item">
-                    <span className="verify-item__icon" aria-hidden="true">
-                      <CheckIcon width={13} height={13} />
-                    </span>
-                    <div>
-                      <p className="verify-item__title">{item.title}</p>
-                      <p className="verify-item__detail">
-                        {item.href ? (
-                          <a
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-link text-link--sheet"
+                          <figcaption>{shot.caption}</figcaption>
+                        </figure>
+                      ) : (
+                        <figure className="case-figure">
+                          <div
+                            className={`case-figure__frame${
+                              shot.height > shot.width ? " is-tall" : ""
+                            }`}
                           >
-                            {item.linkLabel ?? item.detail}
-                            <span className="sr-only"> (opens in a new tab)</span>
-                          </a>
-                        ) : (
-                          item.detail
-                        )}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
+                            <img
+                              src={shot.src}
+                              srcSet={shot.srcSet}
+                              sizes="(max-width: 1080px) 92vw, 760px"
+                              width={shot.width}
+                              height={shot.height}
+                              alt={shot.alt}
+                              loading="lazy"
+                              decoding="async"
+                              className="case-figure__img"
+                            />
+                          </div>
+                          <figcaption className="case-figure__caption">
+                            {shot.caption}
+                          </figcaption>
+                        </figure>
+                      )
+                    ) : null}
 
-            <section className="signal-panel" aria-labelledby="highlight-heading">
-              <h2 id="highlight-heading" className="signal-panel__title">
-                {project.highlightCard.title}
-              </h2>
-              <p className="signal-panel__desc">
-                {project.highlightCard.description}
-              </p>
-              <ul className="signal-pills">
-                {project.highlightCard.pills.map((pill) => (
-                  <li key={pill} className="signal-pill tabular">
-                    {pill}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </aside>
+                    {block.showSnippet ? (
+                      <CodeSnippetCard
+                        filename={project.codeSnippet.filename}
+                        meta={project.codeSnippet.meta}
+                        code={project.codeSnippet.code}
+                      />
+                    ) : null}
+                  </section>
+                );
+              })}
+
+              <section id="shipped" className="case-block" aria-labelledby="heading-shipped">
+                <div className="case-block__cue tabular" aria-hidden="true">
+                  <span>
+                    CUE {chNum}.{String(project.deepDive.length + 1).padStart(2, "0")}
+                  </span>
+                  <span>DELIVERABLES</span>
+                </div>
+                <h2 id="heading-shipped" className="case-block__heading">
+                  Scope shipped
+                </h2>
+                <p className="case-block__body">{project.overview}</p>
+                <ul className="case-checklist">
+                  {project.whatWasBuilt.map((point, idx) => (
+                    <li key={point} className="case-checklist__item">
+                      <span className="case-checklist__idx tabular" aria-hidden="true">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+
+            <aside className="case-sidebar" aria-label="Verification and highlights">
+              <section className="verify-panel" aria-labelledby="verify-heading">
+                <div className="verify-panel__cue tabular" aria-hidden="true">
+                  <span>CHECK LOG · CH {chNum}</span>
+                  <span>{String(project.verificationItems.length).padStart(2, "0")} PASS</span>
+                </div>
+                <h2 id="verify-heading" className="verify-panel__title">
+                  {project.verificationHeading}
+                </h2>
+                <ul className="verify-list">
+                  {project.verificationItems.map((item) => (
+                    <li key={item.title} className="verify-item">
+                      <span className="verify-item__icon" aria-hidden="true">
+                        <CheckIcon width={13} height={13} />
+                      </span>
+                      <div>
+                        <p className="verify-item__title">{item.title}</p>
+                        <p className="verify-item__detail">
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-link text-link--sheet"
+                            >
+                              {item.linkLabel ?? item.detail}
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          ) : (
+                            item.detail
+                          )}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <SignalPanel
+                card={project.highlightCard}
+                cueTag={`TELEMETRY · CH ${chNum}`}
+              />
+            </aside>
+          </div>
         </div>
       </section>
 

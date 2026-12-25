@@ -168,6 +168,15 @@ export default function HomePage() {
       >
         <div className="band-wrap">
           <div className="sheet-top">
+            <div className="sheet-masthead" aria-hidden="true">
+              <span className="sheet-masthead__tag tabular">
+                <span className="sheet-masthead__tick" />
+                SHEET 03 · ENGINEERING BRIEF
+              </span>
+              <span className="sheet-masthead__meta tabular">
+                {site.coordinates} · {site.timezone} · VERIFIED REPOS
+              </span>
+            </div>
             <h2 id="about-heading" className="sr-only">
               Engineering approach and stack
             </h2>
@@ -180,9 +189,14 @@ export default function HomePage() {
           </div>
 
           <dl className="facts-strip" aria-label="Verified engineering highlights">
-            {site.facts.map((fact) => (
+            {site.facts.map((fact, idx) => (
               <div key={fact.label} className="fact-cell" data-reveal="up">
-                <dt className="fact-cell__label">{fact.label}</dt>
+                <dt className="fact-cell__label">
+                  <span className="fact-cell__idx tabular" aria-hidden="true">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span>{fact.label}</span>
+                </dt>
                 <dd className="fact-cell__value tabular">{fact.value}</dd>
                 <dd className="fact-cell__detail">{fact.detail}</dd>
               </div>
@@ -191,7 +205,12 @@ export default function HomePage() {
 
           <div className="about-grid">
             <div className="about-bio">
-              <h3 className="about-bio__heading">Profile &amp; speaking</h3>
+              <div className="sheet-subhead">
+                <h3 className="about-bio__heading">Profile &amp; speaking</h3>
+                <span className="sheet-subhead__code tabular" aria-hidden="true">
+                  CUE 03.A
+                </span>
+              </div>
               <p className="about-bio__text">
                 I am {profile.fullName}, a Class XI Software Engineering (RPL)
                 student at {profile.school} in Malang, Indonesia. I focus on
@@ -205,9 +224,14 @@ export default function HomePage() {
               </p>
 
               <dl className="stage-notes">
-                {profile.competitions.map((comp) => (
+                {profile.competitions.map((comp, idx) => (
                   <div key={comp.name} className="stage-notes__row">
-                    <dt className="stage-notes__term">{comp.name}</dt>
+                    <dt className="stage-notes__term">
+                      <span className="stage-notes__num tabular" aria-hidden="true">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span>{comp.name}</span>
+                    </dt>
                     <dd className="stage-notes__def">{comp.detail}</dd>
                   </div>
                 ))}
@@ -215,7 +239,12 @@ export default function HomePage() {
             </div>
 
             <div className="about-toolbox">
-              <h3 className="about-bio__heading">Daily toolbox</h3>
+              <div className="sheet-subhead">
+                <h3 className="about-bio__heading">Daily toolbox</h3>
+                <span className="sheet-subhead__code tabular" aria-hidden="true">
+                  CUE 03.B
+                </span>
+              </div>
               <ToolboxConsole items={profile.toolbox} />
             </div>
           </div>

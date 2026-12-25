@@ -79,7 +79,10 @@ export function ToolboxConsole({ items }: ToolboxConsoleProps) {
       >
         <div className="toolbox-panel__head">
           <h3 className="toolbox-panel__title">{active.label}</h3>
-          <span className="toolbox-panel__code">{active.code}</span>
+          <span className="toolbox-panel__code tabular">
+            TRACK {String(activeIndex + 1).padStart(2, "0")} /{" "}
+            {String(items.length).padStart(2, "0")} · {active.code}
+          </span>
         </div>
 
         <p className="toolbox-panel__summary">{active.summary}</p>

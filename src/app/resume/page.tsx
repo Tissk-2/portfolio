@@ -68,6 +68,16 @@ export default function ResumePage() {
       />
 
       <div className="band-wrap resume-sheet">
+        <div className="sheet-masthead resume-masthead no-print" aria-hidden="true">
+          <span className="sheet-masthead__tag tabular">
+            <span className="sheet-masthead__tick" />
+            SHEET · RESUME / A4 READY
+          </span>
+          <span className="sheet-masthead__meta tabular">
+            SMKN 4 MALANG · CLASS XI RPL · REV 2026
+          </span>
+        </div>
+
         <header className="resume-head">
           <div className="resume-head__top">
             <div>
@@ -110,6 +120,9 @@ export default function ResumePage() {
 
           <section className="resume-block" aria-labelledby="summary-heading">
             <h2 id="summary-heading" className="resume-sec-label">
+              <span className="resume-sec-idx tabular no-print" aria-hidden="true">
+                01 /{" "}
+              </span>
               Summary
             </h2>
             <p className="resume-summary-text">{profile.resumeSummary}</p>
@@ -146,6 +159,9 @@ export default function ResumePage() {
 
         <section className="resume-block" aria-labelledby="skills-heading">
           <h2 id="skills-heading" className="resume-sec-heading">
+            <span className="resume-sec-idx tabular no-print" aria-hidden="true">
+              02 /{" "}
+            </span>
             Technical Skills
           </h2>
           <dl className="resume-skills">
@@ -160,6 +176,9 @@ export default function ResumePage() {
 
         <section className="resume-block" aria-labelledby="builds-heading">
           <h2 id="builds-heading" className="resume-sec-heading">
+            <span className="resume-sec-idx tabular no-print" aria-hidden="true">
+              03 /{" "}
+            </span>
             Projects
           </h2>
           <ol className="resume-list">
@@ -230,6 +249,9 @@ export default function ResumePage() {
           aria-labelledby="education-heading"
         >
           <h2 id="education-heading" className="resume-sec-heading">
+            <span className="resume-sec-idx tabular no-print" aria-hidden="true">
+              04 /{" "}
+            </span>
             Education and Achievements
           </h2>
           <ul className="resume-edu-list">
