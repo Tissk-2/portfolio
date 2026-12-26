@@ -110,6 +110,9 @@ p {
   left: var(--gutter);
   top: var(--gutter);
   z-index: calc(var(--z-loader) + 5);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   padding: 0.65rem 1.05rem;
   background: var(--c-accent);
   color: #ffffff;

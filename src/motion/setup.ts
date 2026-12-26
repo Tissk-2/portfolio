@@ -82,35 +82,46 @@ function registerArchivePreview() {
     if (!img) return;
     const x = gsap.quickTo(box, "x", { duration: 0.42, ease: "power3.out" });
     const y = gsap.quickTo(box, "y", { duration: 0.42, ease: "power3.out" });
-    const rot = gsap.quickTo(box, "rotate", { duration: 0.55, ease: "power3.out" });
+    const rot = gsap.quickTo(box, "rotation", { duration: 0.55, ease: "power3.out" });
     let lastX = 0;
     let px = 0;
     let py = 0;
     let active = false;
     let activeRow: HTMLElement | null = null;
 
+    const setActiveRowClass = (next: HTMLElement | null) => {
+      if (activeRow && activeRow !== next) {
+        activeRow.classList.remove("is-preview-active");
+      }
+      if (next) next.classList.add("is-preview-active");
+    };
+
     const computeCoords = (row: HTMLElement, pointerX: number | null, pointerY: number | null) => {
-      const boxW = box.offsetWidth || Math.min(window.innerWidth * 0.24, 340);
+      const boxW = box.offsetWidth || Math.min(window.innerWidth * 0.22, 310);
       const boxH = box.offsetHeight || boxW * 0.625;
       const rowRect = row.getBoundingClientRect();
       const titleEl = row.querySelector<HTMLElement>(".archive-row__link") ?? row.querySelector<HTMLElement>(".archive-row__title");
       const mainEl = row.querySelector<HTMLElement>(".archive-row__main");
+      const linksEl = row.querySelector<HTMLElement>(".archive-row__links");
       const titleRight = titleEl ? titleEl.getBoundingClientRect().right : rowRect.left + 260;
       const mainRight = mainEl ? mainEl.getBoundingClientRect().right : titleRight;
+      const linksLeft = linksEl ? linksEl.getBoundingClientRect().left : window.innerWidth - 28;
       const pad = 28;
-      // Always clear the row wordmark completely; on wider screens prefer the open lane past the description too.
-      const minClearTitle = titleRight + 48;
-      const maxX = Math.max(minClearTitle, window.innerWidth - boxW - pad);
+      const minClearTitle = titleRight + 40;
+      const maxBeforeLinks = linksLeft - boxW - 24;
+      const maxX = Math.max(minClearTitle, Math.min(window.innerWidth - boxW - pad, maxBeforeLinks >= minClearTitle ? maxBeforeLinks : window.innerWidth - boxW - pad));
       const preferredBase =
-        window.innerWidth >= 1220 && mainRight + 32 <= maxX
-          ? mainRight + 32
-          : minClearTitle;
+        maxBeforeLinks >= mainRight + 24
+          ? (mainRight + 24 + maxBeforeLinks) * 0.5
+          : window.innerWidth >= 1220 && mainRight + 32 <= maxX
+            ? mainRight + 32
+            : minClearTitle;
       const desiredX =
         pointerX !== null
-          ? pointerX > preferredBase
-            ? pointerX - boxW * 0.55
-            : preferredBase + (pointerX - rowRect.left) * 0.08
-          : preferredBase + 24;
+          ? pointerX > mainRight
+            ? preferredBase + (pointerX - mainRight) * 0.06
+            : preferredBase + (pointerX - rowRect.left) * 0.04
+          : preferredBase;
       const targetX = gsap.utils.clamp(minClearTitle, maxX, desiredX);
 
       const headerEl = document.querySelector<HTMLElement>(".site-header");
@@ -119,7 +130,7 @@ function registerArchivePreview() {
       const rowCenterY = rowRect.top + rowRect.height * 0.5 - boxH * 0.5;
       const driftY =
         pointerY !== null
-          ? gsap.utils.clamp(-14, 14, (pointerY - (rowRect.top + rowRect.height * 0.5)) * 0.25)
+          ? gsap.utils.clamp(-10, 10, (pointerY - (rowRect.top + rowRect.height * 0.5)) * 0.18)
           : 0;
       const targetY = gsap.utils.clamp(minY, maxY, rowCenterY + driftY);
       return { targetX, targetY };
@@ -132,7 +143,7 @@ function registerArchivePreview() {
       const { targetX, targetY } = computeCoords(activeRow, px, py);
       x(targetX);
       y(targetY);
-      rot(gsap.utils.clamp(-4, 4, (px - lastX) * 0.22));
+      rot(gsap.utils.clamp(-3.5, 3.5, (px - lastX) * 0.18));
       lastX = px;
     };
 
@@ -145,6 +156,7 @@ function registerArchivePreview() {
       img.alt = alt;
       const wasActive = active;
       active = true;
+      setActiveRowClass(target);
       activeRow = target;
       const isFocus = e.type === "focusin";
       const { targetX, targetY } = computeCoords(
@@ -153,7 +165,7 @@ function registerArchivePreview() {
         isFocus ? null : py || null,
       );
       if (!wasActive) {
-        gsap.set(box, { x: targetX, y: targetY, rotate: 0 });
+        gsap.set(box, { x: targetX, y: targetY, rotation: 0 });
       } else {
         x(targetX);
         y(targetY);
@@ -162,9 +174,10 @@ function registerArchivePreview() {
     };
 
     const hide = () => {
+      setActiveRowClass(null);
       active = false;
       activeRow = null;
-      gsap.to(box, { autoAlpha: 0, scale: 0.94, rotate: 0, duration: 0.26, ease: ease.soft, overwrite: "auto" });
+      gsap.to(box, { autoAlpha: 0, scale: 0.94, rotation: 0, duration: 0.26, ease: ease.soft, overwrite: "auto" });
     };
 
     const rows = list.querySelectorAll<HTMLElement>("[data-preview]");
@@ -191,6 +204,7 @@ function registerArchivePreview() {
     });
 
     return () => {
+      setActiveRowClass(null);
       rows.forEach((row) => {
         row.removeEventListener("pointerenter", show);
         row.removeEventListener("focusin", show);

@@ -4,7 +4,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const LAST_MODIFIED = new Date("2026-12-13");
+const LAST_MODIFIED = new Date("2026-12-26");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectEntries: MetadataRoute.Sitemap = featuredProjects.map(

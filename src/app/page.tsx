@@ -34,7 +34,7 @@ export default function HomePage() {
         name: profile.fullName,
         alternateName: profile.handle,
         url: absoluteUrl("/"),
-        image: absoluteUrl("/og.png"),
+        image: absoluteUrl("/og.jpg"),
         email: `mailto:${profile.email}`,
         jobTitle: profile.role,
         affiliation: {
@@ -119,13 +119,13 @@ export default function HomePage() {
           </div>
         </div>
 
-        <figure className="hero-figure" data-reveal="up" data-intro data-delay="0.16">
+        <figure className="hero-figure">
           <img
             src="/images/arfan-cutout.webp"
             srcSet="/images/arfan-cutout-540.webp 540w, /images/arfan-cutout.webp 768w"
-            sizes="(max-width: 767px) 92vw, (max-width: 1080px) 46vw, 44vw"
+            sizes="(max-width: 767px) 92vw, (max-width: 1080px) 46vw, 41vw"
             width={768}
-            height={893}
+            height={868}
             alt="Portrait of Arfan Akbar Dwinarta wearing glasses and a striped shirt, flashing a peace sign"
             fetchPriority="high"
             loading="eager"
@@ -324,8 +324,8 @@ export default function HomePage() {
         <div className="archive-preview" aria-hidden="true">
           <img
             src={secondaryProjects[0].thumb.src}
-            width={384}
-            height={240}
+            width={secondaryProjects[0].thumb.width}
+            height={secondaryProjects[0].thumb.height}
             alt=""
             loading="lazy"
             decoding="async"

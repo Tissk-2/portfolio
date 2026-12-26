@@ -687,8 +687,8 @@ export const secondaryProjects: SecondaryProject[] = [
     repoUrl: "https://github.com/Tissk-2/SuaRasa",
     thumb: {
       src: "/images/suarasa-cover.webp",
-      width: 384,
-      height: 174,
+      width: 328,
+      height: 140,
       alt: "SuaRasa folklore story illustration for Timun Mas",
     },
   },

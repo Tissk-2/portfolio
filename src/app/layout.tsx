@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: "Arfan Akbar Dwinarta portfolio featuring shipped full-stack software built in Malang",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: `${site.name} | ${site.role}`,
     description:
       "Full-stack Laravel, Next.js, Vue 3, PostgreSQL, and Flutter builds from Malang, Indonesia.",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

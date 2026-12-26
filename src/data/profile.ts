@@ -24,7 +24,7 @@ export interface ToolboxItem {
 }
 
 export const PKL_INQUIRY_MAILTO =
-  "mailto:Ajaarpan2@gmail.com?subject=PKL%20%2F%20Junior%20Developer%20Inquiry";
+  "mailto:ajaarpan2@gmail.com?subject=PKL%20%2F%20Junior%20Developer%20Inquiry";
 
 export const profile = {
   fullName: "Arfan Akbar Dwinarta",
@@ -39,7 +39,7 @@ export const profile = {
   school: "SMKN 4 Malang",
   program: "Software Engineering (RPL), Class XI",
   classLabel: "SMKN 4 Malang (Class XI RPL)",
-  email: "Ajaarpan2@gmail.com",
+  email: "ajaarpan2@gmail.com",
   discord: "tissk2",
   githubUrl: "https://github.com/Tissk-2",
   linkedinUrl: "https://www.linkedin.com/in/arfan-akbar-dwinarta-8b068a399/",
@@ -157,9 +157,9 @@ export const profile = {
     },
     {
       label: "Email",
-      handle: "Ajaarpan2@gmail.com",
-      href: "mailto:Ajaarpan2@gmail.com",
-      copyValue: "Ajaarpan2@gmail.com",
+      handle: "ajaarpan2@gmail.com",
+      href: "mailto:ajaarpan2@gmail.com",
+      copyValue: "ajaarpan2@gmail.com",
       group: "primary",
     },
     {

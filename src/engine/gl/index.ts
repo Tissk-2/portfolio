@@ -36,6 +36,7 @@ let vh = 0;
 let time = 0;
 let velocity = 0;
 let bg: { scene: Transform; program: Program } | null = null;
+let contextLost = false;
 const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
 
 const hex = (h: string) => {
@@ -85,6 +86,16 @@ export function initGL() {
   gl.canvas.style.width = "100%";
   gl.canvas.style.height = "100%";
   gl.canvas.setAttribute("aria-hidden", "true");
+  gl.canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    contextLost = true;
+    document.documentElement.classList.remove("gl-on");
+  });
+  gl.canvas.addEventListener("webglcontextrestored", () => {
+    contextLost = false;
+    document.documentElement.classList.add("gl-on");
+    resize();
+  });
   (document.getElementById("gl") || document.body).appendChild(gl.canvas);
   camera = new Camera(gl, { near: -10, far: 10 });
   camera.position.z = 1;
@@ -133,6 +144,7 @@ export function setBackground(
 }
 
 export function clearBackground() {
+  bg?.program.remove();
   bg = null;
 }
 
@@ -303,7 +315,7 @@ export function hideGL(duration = 0.45) {
 }
 
 function render(t: number) {
-  if (!renderer || document.hidden) return;
+  if (!renderer || contextLost || document.hidden) return;
   time = t;
   const target = Math.max(-40, Math.min(40, scrollState().velocity));
   velocity += (target - velocity) * 0.12;

@@ -198,7 +198,7 @@ export function ProgramStage({ projects }: ProgramStageProps) {
                         width={project.cover.width}
                         height={project.cover.height}
                         alt={project.cover.alt}
-                        loading={i === 0 ? "eager" : "lazy"}
+                        loading="lazy"
                         decoding="async"
                         className="monitor-screen__img"
                       />

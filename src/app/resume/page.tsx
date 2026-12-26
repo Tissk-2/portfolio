@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "profile",
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: "Arfan Akbar Dwinarta resume and full-stack software portfolio",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: `Resume | ${profile.fullName}`,
     description:
       "ATS-friendly one-page software engineering resume for Arfan Akbar Dwinarta (SMKN 4 Malang, Class XI RPL).",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

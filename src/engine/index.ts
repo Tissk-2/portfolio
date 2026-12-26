@@ -135,5 +135,8 @@ export async function enter({
   intro?.play();
   if (!transition || seen) snapIntro();
   if (transition) await playEnter();
+  if (scrollTop) {
+    document.getElementById("main")?.focus({ preventScroll: true });
+  }
   startScroll();
 }
