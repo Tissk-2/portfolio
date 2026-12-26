@@ -86,7 +86,7 @@ export default function HomePage() {
         as="image"
         type="image/avif"
         imageSrcSet="/images/arfan-cutout-540.avif 540w, /images/arfan-cutout.avif 768w"
-        imageSizes="(max-width: 767px) 92vw, (max-width: 1080px) 46vw, 41vw"
+        imageSizes="(max-width: 767px) 100vw, (max-width: 1080px) 52vw, 48vw"
         fetchPriority="high"
       />
       <section className="stage-band hero-band" aria-labelledby="hero-heading">
@@ -132,12 +132,12 @@ export default function HomePage() {
             <source
               type="image/avif"
               srcSet="/images/arfan-cutout-540.avif 540w, /images/arfan-cutout.avif 768w"
-              sizes="(max-width: 767px) 92vw, (max-width: 1080px) 46vw, 41vw"
+              sizes="(max-width: 767px) 100vw, (max-width: 1080px) 52vw, 48vw"
             />
             <img
               src="/images/arfan-cutout.webp"
               srcSet="/images/arfan-cutout-540.webp 540w, /images/arfan-cutout.webp 768w"
-              sizes="(max-width: 767px) 92vw, (max-width: 1080px) 46vw, 41vw"
+              sizes="(max-width: 767px) 100vw, (max-width: 1080px) 52vw, 48vw"
               width={768}
               height={868}
               alt="Portrait of Arfan Akbar Dwinarta wearing glasses and a striped shirt, flashing a peace sign"
