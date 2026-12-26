@@ -115,38 +115,24 @@ export default function HomePage() {
               </div>
             </div>
 
-            <a
-              href="#about"
-              className="hero-monitor hero-monitor--portrait"
-              data-cursor="Profile"
-              data-reveal="clip"
-              data-intro
-              data-delay="0.18"
-            >
-              <div className="hero-monitor__bar">
-                <span className="hero-monitor__ch tabular">CAM 01 · ON AIR</span>
-                <span className="hero-monitor__name">
-                  {site.firstName} · {site.school}
-                  <span className="sr-only"> profile and bio</span>
-                </span>
-              </div>
-              <figure className="hero-monitor__screen hero-monitor__screen--portrait">
-                <img
-                  src="/images/arfan-cutout.webp"
-                  srcSet="/images/arfan-cutout-540.webp 540w, /images/arfan-cutout.webp 768w"
-                  sizes="(max-width: 767px) 92vw, 400px"
-                  width={768}
-                  height={893}
-                  alt="Portrait of Arfan Akbar Dwinarta wearing glasses and a striped shirt, flashing a peace sign"
-                  fetchPriority="high"
-                  loading="eager"
-                  data-critical
-                  className="hero-monitor__img hero-monitor__img--portrait"
-                />
-              </figure>
-            </a>
+            {/* Portrait lives directly on the hero canvas behind text layers */}
           </div>
         </div>
+
+        <figure className="hero-figure" data-reveal="up" data-intro data-delay="0.16">
+          <img
+            src="/images/arfan-cutout.webp"
+            srcSet="/images/arfan-cutout-540.webp 540w, /images/arfan-cutout.webp 768w"
+            sizes="(max-width: 767px) 92vw, (max-width: 1080px) 46vw, 44vw"
+            width={768}
+            height={893}
+            alt="Portrait of Arfan Akbar Dwinarta wearing glasses and a striped shirt, flashing a peace sign"
+            fetchPriority="high"
+            loading="eager"
+            data-critical
+            className="hero-figure__img"
+          />
+        </figure>
       </section>
 
       {/* 2. Sticky Program Stage: Signature Scroll + Hover Switcher */}

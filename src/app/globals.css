@@ -711,6 +711,8 @@ html[data-theme="light"] .theme-toggle__text--dark {
 /* -------------------------------------------------------------------------- */
 
 .hero-band {
+  position: relative;
+  overflow: clip;
   min-height: 100svh;
   display: flex;
   align-items: stretch;
@@ -720,6 +722,8 @@ html[data-theme="light"] .theme-toggle__text--dark {
 }
 
 .hero-layout {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -845,59 +849,56 @@ html[data-theme="light"] .theme-toggle__text--dark {
   .hero-monitor:hover .hero-monitor__screen {
     border-color: var(--c-accent);
   }
-  html:not(.gl-on) .hero-monitor:hover .hero-monitor__img,
-  .hero-monitor--portrait:hover .hero-monitor__img--portrait {
+  html:not(.gl-on) .hero-monitor:hover .hero-monitor__img {
     transform: scale(1.03);
   }
 }
 
-.hero-monitor--portrait {
-  grid-column: 8 / -1;
-  justify-self: end;
-  width: min(100%, clamp(310px, 34svh + 90px, 400px));
+/* Unboxed hero portrait seated directly on the broadcast background */
+.hero-figure {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  width: min(46vw, calc(clamp(28rem, 76svh, 46rem) * 0.86));
+  aspect-ratio: 768 / 893;
+  pointer-events: none;
+  user-select: none;
 }
 
-.hero-monitor__screen--portrait {
-  aspect-ratio: 768 / 780;
-  border: 1px solid var(--c-line-strong);
-  background:
-    radial-gradient(ellipse 74% 68% at 52% 42%, rgb(46 88 255 / 0.28), rgb(24 31 48 / 0.86) 56%, var(--c-bg-elev) 100%);
-}
-
-html[data-theme="light"] .hero-monitor__screen--portrait {
-  background:
-    radial-gradient(ellipse 74% 68% at 52% 42%, rgb(26 63 209 / 0.12), rgb(232 235 242 / 0.72) 58%, #ffffff 100%);
-}
-
-.hero-monitor__screen--portrait::before,
-.hero-monitor__screen--portrait::after {
+.hero-figure::before {
   content: "";
   position: absolute;
-  top: 0.55rem;
-  width: 0.75rem;
-  height: 0.75rem;
-  z-index: 2;
+  inset: -16% -12% 0 -28%;
+  z-index: -1;
   pointer-events: none;
-  border-color: var(--c-accent-text);
-  border-style: solid;
-  opacity: 0.85;
+  background: radial-gradient(
+    ellipse 54% 56% at 64% 42%,
+    rgb(46 88 255 / 0.28),
+    rgb(26 38 68 / 0.24) 44%,
+    transparent 74%
+  );
 }
 
-.hero-monitor__screen--portrait::before {
-  left: 0.55rem;
-  border-width: 2px 0 0 2px;
+html[data-theme="light"] .hero-figure::before {
+  background: radial-gradient(
+    ellipse 54% 56% at 64% 42%,
+    rgb(26 63 209 / 0.1),
+    rgb(218 228 248 / 0.18) 46%,
+    transparent 74%
+  );
 }
 
-.hero-monitor__screen--portrait::after {
-  right: 0.55rem;
-  border-width: 2px 2px 0 0;
-}
-
-.hero-monitor__img--portrait {
-  object-fit: cover;
-  object-position: 50% 0%;
+.hero-figure__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
   filter: saturate(0.92) contrast(1.03);
-  transform-origin: center bottom;
+  /* Subtle feather strictly on the far-left elbow cut (keeps peace fingers sharp). */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 100%);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -3127,8 +3128,8 @@ html.gl-on .site-footer {
   .hero-monitor {
     grid-column: 7 / -1;
   }
-  .hero-monitor--portrait {
-    width: min(100%, 340px);
+  .hero-figure {
+    width: min(50vw, 440px);
   }
   .toolbox-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3242,8 +3243,10 @@ html.gl-on .site-footer {
   }
   .hero-band {
     min-height: auto;
+    flex-direction: column;
+    gap: 1.5rem;
     padding-top: calc(var(--header-h) + 1.1rem);
-    padding-bottom: 2.25rem;
+    padding-bottom: 0;
   }
   .hero-layout {
     gap: 1.15rem;
@@ -3265,9 +3268,13 @@ html.gl-on .site-footer {
   .hero-monitor {
     grid-column: 1 / -1;
   }
-  .hero-monitor--portrait {
-    width: 100%;
-    justify-self: stretch;
+  .hero-figure {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: flex-end;
+    width: min(92vw, 380px);
+    max-width: 100%;
   }
   .monitor-card__title-link {
     display: inline-flex;
