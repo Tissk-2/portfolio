@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { isTouch, prefersReducedMotion } from "./env";
+import { onScroll } from "./scroll";
 
 export function initMagnetic(root: ParentNode = document) {
   if (isTouch() || prefersReducedMotion()) return;
@@ -30,25 +31,42 @@ export function initCursor() {
   const label = follower.querySelector<HTMLElement>("[data-cursor-label]");
   const x = gsap.quickTo(follower, "x", { duration: 0.35, ease: "power3.out" });
   const y = gsap.quickTo(follower, "y", { duration: 0.35, ease: "power3.out" });
+  let hasPointer = false;
+  let lastX = 0;
+  let lastY = 0;
+
+  const setCursorTarget = (el: Element | null) => {
+    const target = el?.closest<HTMLElement>("[data-cursor]");
+    const text = target?.dataset.cursor || "";
+    follower?.classList.toggle("is-active", Boolean(text));
+    if (label && label.textContent !== text) {
+      label.textContent = text;
+    }
+  };
 
   window.addEventListener(
     "pointermove",
     (e) => {
-      x(e.clientX);
-      y(e.clientY);
-      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
-        "[data-cursor]",
-      );
-      const text = target?.dataset.cursor || "";
-      follower?.classList.toggle("is-active", Boolean(text));
-      if (label && label.textContent !== text) {
-        label.textContent = text;
-      }
+      hasPointer = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      x(lastX);
+      y(lastY);
+      setCursorTarget(e.target as Element | null);
     },
     { passive: true },
   );
 
+  onScroll(() => {
+    if (!hasPointer || !follower?.classList.contains("is-active")) return;
+    setCursorTarget(document.elementFromPoint(lastX, lastY));
+  });
+
   document.addEventListener("pointerleave", () => {
+    follower?.classList.remove("is-active");
+  });
+
+  window.addEventListener("blur", () => {
     follower?.classList.remove("is-active");
   });
 

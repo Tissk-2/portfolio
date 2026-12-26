@@ -464,8 +464,9 @@ try {
         "/images/ara-sinom-home-720.webp 720w, /images/ara-sinom-home.webp 1280w",
       width: 1280,
       height: 800,
-      alt: "Sinom ARA live website hero showing chilled herbal drink photography",
-      caption: "Full-bleed drink photography opening the scroll-driven experiment build live on Vercel.",
+      alt: "Sinom ARA packaging comparison grid showing 10 pcs and 24 pcs box formats with floating WhatsApp ordering dock",
+      caption:
+        "Packaging tiers and floating WhatsApp ordering dock inside the live scroll-driven build on Vercel.",
     },
     gallery: [
       {
@@ -474,8 +475,9 @@ try {
           "/images/ara-sinom-home-720.webp 720w, /images/ara-sinom-home.webp 1280w",
         width: 1280,
         height: 800,
-        alt: "Sinom ARA live website hero showing chilled herbal drink photography",
-        caption: "Full-bleed drink photography opening the scroll-driven experiment build live on Vercel.",
+        alt: "Sinom ARA packaging comparison grid showing 10 pcs and 24 pcs box formats with floating WhatsApp ordering dock",
+        caption:
+          "Packaging tiers and floating WhatsApp ordering dock inside the live scroll-driven build on Vercel.",
       },
     ],
     specs: [
@@ -575,9 +577,9 @@ pnpm lint
       srcSet: "/images/alnu-live-720.webp 720w, /images/alnu-live.webp 1280w",
       width: 1280,
       height: 800,
-      alt: "ALNU Alam Nusantara homepage showing Komodo dragons and species search bar",
+      alt: "ALNU Alam Nusantara flora catalog with sorting, species search, and IUCN conservation status badges",
       caption:
-        "ALNU public landing page hosted on GitHub Pages featuring Nusantara wildlife and direct species search.",
+        "ALNU flora catalog hosted on GitHub Pages with alphabetical sorting, search, and IUCN conservation badges.",
     },
     gallery: [
       {
@@ -585,9 +587,9 @@ pnpm lint
         srcSet: "/images/alnu-live-720.webp 720w, /images/alnu-live.webp 1280w",
         width: 1280,
         height: 800,
-        alt: "ALNU Alam Nusantara homepage showing Komodo dragons and species search bar",
+        alt: "ALNU Alam Nusantara flora catalog with sorting, species search, and IUCN conservation status badges",
         caption:
-          "ALNU public landing page hosted on GitHub Pages featuring Nusantara wildlife and direct species search.",
+          "ALNU flora catalog hosted on GitHub Pages with alphabetical sorting, search, and IUCN conservation badges.",
       },
       {
         src: "/images/alnu-detail.webp",
