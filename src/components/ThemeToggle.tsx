@@ -36,8 +36,14 @@ function subscribeTheme(onChange: () => void) {
 
 function applyTheme(next: Theme) {
   const root = document.documentElement;
+  root.classList.add("theme-switching");
   root.dataset.theme = next;
   root.style.colorScheme = next;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      root.classList.remove("theme-switching");
+    });
+  });
   try {
     localStorage.setItem(STORAGE_KEY, next);
   } catch {

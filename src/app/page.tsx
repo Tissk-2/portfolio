@@ -81,6 +81,14 @@ export default function HomePage() {
       />
 
       {/* 1. Poster Hero: Monumental Broadcast Masthead + Live Program Monitor 01 */}
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        imageSrcSet="/images/arfan-cutout-540.avif 540w, /images/arfan-cutout.avif 768w"
+        imageSizes="(max-width: 767px) 92vw, (max-width: 1080px) 46vw, 41vw"
+        fetchPriority="high"
+      />
       <section className="stage-band hero-band" aria-labelledby="hero-heading">
         <div className="band-wrap hero-layout">
           <div className="hero-meta">
@@ -120,18 +128,25 @@ export default function HomePage() {
         </div>
 
         <figure className="hero-figure">
-          <img
-            src="/images/arfan-cutout.webp"
-            srcSet="/images/arfan-cutout-540.webp 540w, /images/arfan-cutout.webp 768w"
-            sizes="(max-width: 767px) 92vw, (max-width: 1080px) 46vw, 41vw"
-            width={768}
-            height={868}
-            alt="Portrait of Arfan Akbar Dwinarta wearing glasses and a striped shirt, flashing a peace sign"
-            fetchPriority="high"
-            loading="eager"
-            data-critical
-            className="hero-figure__img"
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/images/arfan-cutout-540.avif 540w, /images/arfan-cutout.avif 768w"
+              sizes="(max-width: 767px) 92vw, (max-width: 1080px) 46vw, 41vw"
+            />
+            <img
+              src="/images/arfan-cutout.webp"
+              srcSet="/images/arfan-cutout-540.webp 540w, /images/arfan-cutout.webp 768w"
+              sizes="(max-width: 767px) 92vw, (max-width: 1080px) 46vw, 41vw"
+              width={768}
+              height={868}
+              alt="Portrait of Arfan Akbar Dwinarta wearing glasses and a striped shirt, flashing a peace sign"
+              decoding="async"
+              loading="eager"
+              data-critical
+              className="hero-figure__img"
+            />
+          </picture>
         </figure>
       </section>
 
